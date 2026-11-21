@@ -1,0 +1,64 @@
+{
+  "ten": "demo-dung",
+  "khung": [1280, 720],
+  "fps": 24,
+  "dat": 0.80,
+  "canh": [
+    {
+      "nen": {"kieu": "anh", "file": "du-an/tay-du-ky/_ref/nen_danh_nhau.png", "cam": "kenburns", "zoom": 1.06},
+      "dur": 2.5,
+      "loi": "Ngộ Không đại chiến Trư Bát Giới!",
+      "nguoi": "dan",
+      "nhan_vat": {
+        "ngo-khong": {"x": 0.34, "h": 196, "bc": "quyet", "mi": "o"},
+        "bat-gioi":  {"x": 0.66, "h": 210, "bc": "quyet", "mi": "o", "flip": true}
+      },
+      "dong_tac": [
+        {"lam": "idle", "nv": ["ngo-khong", "bat-gioi"], "lac": 6}
+      ]
+    },
+    {
+      "nen": {"kieu": "anh", "file": "du-an/tay-du-ky/_ref/nen_danh_nhau.png"},
+      "dur": 2.2,
+      "loi": "Lao vào nhau!",
+      "nguoi": "dan",
+      "vao": "mo",
+      "nhan_vat": {
+        "ngo-khong": {"x": 0.34, "h": 196, "bc": "quyet", "mi": "o"},
+        "bat-gioi":  {"x": 0.66, "h": 210, "bc": "quyet", "mi": "o", "flip": true}
+      },
+      "dong_tac": [
+        {"lam": "dash_clash", "a": "ngo-khong", "b": "bat-gioi", "tai": 0.2, "dur": 2.0, "chu": "BỐP!"}
+      ]
+    },
+    {
+      "nen": {"kieu": "anh", "file": "du-an/tay-du-ky/_ref/nen_danh_nhau.png"},
+      "dur": 2.6,
+      "loi": "Trời long đất lở, đánh ba trăm hiệp!",
+      "nguoi": "dan",
+      "vao": "mo",
+      "nhan_vat": {
+        "ngo-khong": {"x": 0.42, "h": 196, "bc": "quyet", "mi": "o"},
+        "bat-gioi":  {"x": 0.58, "h": 210, "bc": "quyet", "mi": "o", "flip": true}
+      },
+      "dong_tac": [
+        {"lam": "cuon_khoi", "nv": ["ngo-khong", "bat-gioi"], "r": 100}
+      ]
+    },
+    {
+      "nen": {"kieu": "anh", "file": "du-an/tay-du-ky/_ref/nen_danh_nhau.png"},
+      "dur": 3.2,
+      "loi": "Lão Tôn — phân thân!",
+      "nguoi": "dan",
+      "vao": "mo",
+      "nhan_vat": {
+        "ngo-khong": {"x": 0.28, "h": 196, "bc": "quyet", "mi": "o"},
+        "bat-gioi":  {"x": 0.70, "h": 210, "bc": "quyet", "mi": "o", "flip": true}
+      },
+      "dong_tac": [
+        {"lam": "phan_than", "nv": "ngo-khong", "so": 5, "moc": 0.5, "rong": 230, "dur": 3.2},
+        {"lam": "do_don", "nv": "bat-gioi", "huong": "phai", "tai": 1.9, "dur": 0.8, "chu": "KENG!"}
+      ]
+    }
+  ]
+}

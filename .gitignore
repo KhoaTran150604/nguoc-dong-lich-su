@@ -24,3 +24,6 @@ du-an/tay-du-ky/output/**/*.mp4
 
 # Nhạc nền OST bên thứ ba (nặng, không commit)
 du-an/tay-du-ky/nhac-nen/
+
+# Video clip tham khao (nang, khong commit)
+du-an/tay-du-ky/_ref/*.mp4

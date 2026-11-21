@@ -168,20 +168,13 @@ def wind(bg, src_x, src_y, dst_x, dst_y, inten, phase):
     bg.alpha_composite(lay)
 
 
-def draw_hand(bg, cx, cy, a=255, r=19):
-    """MỘT bàn tay tròn (da khỉ) đè lên cán gậy, có ngón cái gợi đang nắm. a = độ mờ."""
-    if a <= 2:
-        return
+def draw_hand(bg, cx, cy, r=15):
+    """Bàn tay = MỘT chấm tròn trắng (găng chibi) đè lên cán gậy, viền đen mảnh."""
     lay = Image.new('RGBA', (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(lay)
-    da = (247, 213, 194)
-    vien = (120, 78, 58)
-    sh = (214, 176, 150)
-    d.ellipse([cx - r - 2, cy - r - 2, cx + r + 2, cy + r + 2], fill=vien + (a,))   # viền ngoài
-    d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=da + (a,))                     # lòng tay
-    d.ellipse([cx - r * 0.3, cy + r * 0.1, cx + r, cy + r], fill=sh + (int(a * 0.6),))  # bóng dưới-phải
-    # ngón cái cong (nét nắm)
-    d.arc([cx - r * 0.5, cy - r * 1.0, cx + r * 0.9, cy + r * 0.2], 200, 350, fill=vien + (a,), width=4)
+    d.ellipse([cx - r - 3, cy - r - 3, cx + r + 3, cy + r + 3], fill=(40, 34, 30, 255))   # viền đen
+    d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(255, 255, 255, 255))                # chấm trắng
+    d.ellipse([cx - r * 0.55, cy - r * 0.55, cx - r * 0.05, cy - r * 0.05], fill=(226, 226, 226, 255))  # bóng nhẹ
     bg.alpha_composite(lay)
 
 
@@ -302,25 +295,26 @@ def render():
         jx = (1 - fall) * (0.6 + pull) * math.sin(s * 40) * 2.2
         shadow(bg, ngo_x, 90 + 20 * fall, 90)
 
+        # Ngộ Không (vẽ THÂN trước, rồi gậy + tay ĐÈ LÊN phía trước)
+        paste_feet(bg, spr, ngo_x + jx, feet_fall, ang=lean)
+
         # GẬY: bám tay khi còn giữ; tuột bay vào hồ lô khi lose/fall
-        hand_x = ngo_x + 22 + jx          # gậy mọc ra từ tay (trước thân)
+        hand_x = ngo_x + 46 + jx          # gậy cầm trước thân
         hand_y = feet - 150
         detach = seg(s, 7.4, 8.4)      # 0→1: gậy rời tay bay vào miệng hồ lô
         gx = lerp(hand_x, mouth_x, smooth(detach))
         gyy = lerp(hand_y, mouth_y + bob, smooth(detach))
         gscale = lerp(1.0, 0.16, detach)
         gang = lerp(0 + 10 * pull, -35, detach)     # hơi chếch khi bị kéo
-        if s < 8.42:                                 # sau "tụp" thì gậy biến mất
+        if s < 8.42 and fall < 0.3:                  # sau "tụp" / lúc ngã thì gậy biến mất
             g = gay.resize((max(1, int(gay.width * gscale)), max(1, int(gay.height * gscale))), Image.LANCZOS)
             g = rot(g, gang)
             bg.alpha_composite(g, (int(gx - g.width * 0.06), int(gyy - g.height / 2)))
-        # bàn tay nắm cán (đè lên gậy, mờ dần khi tuột tay)
-        if fall < 0.1:
-            hand_a = int(255 * (1 - smooth(max(0.0, (detach - 0.15) / 0.5))))
-            draw_hand(bg, hand_x, hand_y, hand_a)
-
-        # Ngộ Không
-        paste_feet(bg, spr, ngo_x + jx, feet_fall, ang=lean)
+        # bàn tay = chấm trắng: nắm cán khi còn giữ; gậy bị hút thì tay BUÔNG VỀ THƯỜNG (không bị hút theo)
+        back = seg(s, 8.35, 8.9)                       # sau "tụp": tay rụt về bên thân
+        hx = lerp(hand_x, ngo_x + 34 + jx, back)
+        hy = lerp(hand_y, feet_fall - 118, back)
+        draw_hand(bg, hx, hy)
 
         # gió (vẽ ĐÈ nhẹ phía trước để thấy luồng hút)
         wind(bg, hand_x, hand_y, mouth_x, mouth_y + bob, wind_i * (1 - seg(s, 9.0, 9.6)), s * 0.9)
