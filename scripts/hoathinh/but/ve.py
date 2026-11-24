@@ -20,16 +20,22 @@ sys.path.insert(0, HERE)
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 
 import bo_phan as bp  # noqa: E402
+import bo_phan_vn as vn  # noqa: E402
 from but import Buc, gop  # noqa: E402
 from khung import Khung, KhungNgua  # noqa: E402
 
 # (khoá spec cần có, hàm vẽ) – None = luôn vẽ
 LOP = [
+    ('bui', bp.bui_toc),
     ('toc_dai', bp.toc_dai),
     ('duoi', bp.duoi_xoan),
     ('mu', bp.day_mu),
     (None, bp.tai),
     ('ao', bp.ao_giao_linh),
+    ('ao_cuc', bp.ao_cuc),
+    ('ao_vay', vn.ao_vay),                          # Nhu: áo cánh + yếm + váy đen (thay quần)
+    ('ao_gile', vn.ao_gile),
+    ('khan_caro', vn.khan_caro),
     ('chuoi_so', bp.chuoi_so),
     ('khan', bp.khan_co),
     ('huy_hieu', bp.huy_hieu),
@@ -37,6 +43,8 @@ LOP = [
     (None, bp.dau_da),
     ('mat_na', bp.mat_na),
     ('toc', bp.toc_chom),
+    ('khan_tran', vn.khan_tran),
+    ('tai_noi', vn.tai_noi),
     ('sung_yeu', bp.sung_yeu),
     ('tram', bp.tram_xuong),
     ('mien', bp.mien_phuong),
@@ -44,6 +52,8 @@ LOP = [
     ('mu', bp.mu),
     ('rau', bp.rau_quai_non),
     ('mat', bp.mat),
+    ('mat_vn', bp.mat_vn),
+    ('mat_ct', vn.mat_ct),
     ('vu_khi', bp.ban_tay),
 ]
 
@@ -73,12 +83,16 @@ def tao_khung(NV, head_c=None):
     head_c = head_c or NV.get('head_c', (413, 399))
     if NV.get('dang') == 'ngua':
         return KhungNgua(head_c, K=NV.get('K')), LOP_NGUA
+    if NV.get('R'):                    # đầu to hơn chuẩn (dự án văn học VN)
+        return Khung(head_c, R=NV['R'], dang=NV.get('dang', 'chuan'), K=NV.get('K')), LOP
     return Khung(head_c, dang=NV.get('dang', 'chuan'), K=NV.get('K')), LOP
 
 
 def ve(NV, ra, scale=1.0, head_c=None, canvas=(800, 1000), nen='#F6F3EC', bong_den=False):
     k, lop = tao_khung(NV, head_c)
     b = Buc(*canvas, nen=nen, D=k.D(), scale=scale)
+    b.rung = NV.get('rung')
+    b.phang = NV.get('phang', False)
     for khoa, ham in lop:
         if khoa is None or NV.get(khoa):
             ham(b, k, NV)

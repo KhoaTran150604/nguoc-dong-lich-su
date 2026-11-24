@@ -56,14 +56,21 @@ class Khung:
 
     # ── khối khung ──
     def dau(self):
-        return tron(self.hx, self.hy, self.R)
+        """Đầu tròn chuẩn; K['dau_hinh'] = nửa phải bao đầu (điểm R, từ đỉnh xuống cằm) → lật đối xứng
+        thành đầu 'bánh bao' (rộng hơn cao, má phình thấp) cho dự án văn học VN."""
+        P = self.K.get('dau_hinh')
+        if not P:
+            return tron(self.hx, self.hy, self.R)
+        phai = [self.H(x, y) for x, y in P]
+        trai = [self.H(-x, y) for x, y in reversed(P[1:-1])]
+        return cong(phai + trai)
 
     def than(self):
         """Thân 'bia mộ': hình thang loe đáy, góc trên bo nhỏ, góc dưới bo lớn – cạnh hơi phồng."""
         K, R = self.K, self.R
         x, t, b, ht, hb = self.bx, self.top, self.bot, self.ht, self.hb
         rt, rb = K['than_bo_tren'] * R, K['than_bo_duoi'] * R
-        ph = 0.035 * R                                            # cạnh bên phồng nhẹ (bớt cứng)
+        ph = K.get('than_phinh', 0.035) * R                       # cạnh bên phồng (mặc định nhẹ; văn học VN phình hơn)
         pts = [
             (x - ht + rt * 0.3, t), (x, t - 0.01 * R), (x + ht - rt * 0.3, t),          # vai
             (x + ht + 0.02 * R, t + rt * 0.9),

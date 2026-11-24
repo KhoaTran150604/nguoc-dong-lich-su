@@ -63,7 +63,141 @@ def _bg_phang(MW, MH, top=(224, 196, 150), bot=(206, 184, 146)):
     return im
 
 
-BG_CODE = {'toi': _bg_toi, 'phang': _bg_phang}
+def _bg_chien(MW, MH):
+    """Chiến trường hoàng hôn — cel-shaded phẳng: trời dải màu, vầng dương sau núi, mây & núi bóng, đất đá."""
+    im = Image.new('RGBA', (MW, MH), (27, 22, 48, 255))
+    d = ImageDraw.Draw(im)
+    hz = int(MH * 0.80)
+    bands = [(0.00, (24, 19, 44)), (0.32, (58, 35, 82)), (0.54, (124, 56, 66)), (0.70, (198, 96, 50))]
+    for i, (ty, col) in enumerate(bands):
+        y0 = int(MH * ty)
+        y1 = int(MH * bands[i + 1][0]) if i + 1 < len(bands) else hz
+        d.rectangle([0, y0, MW, y1], fill=col + (255,))
+    sr = int(MH * 0.17)
+    d.ellipse([MW // 2 - sr, int(MH * 0.54) - sr, MW // 2 + sr, int(MH * 0.54) + sr], fill=(245, 182, 98, 255))
+    for cx, cy, cw in [(int(MW * 0.15), int(MH * 0.20), 300), (int(MW * 0.83), int(MH * 0.15), 360), (int(MW * 0.33), int(MH * 0.10), 210)]:
+        d.ellipse([cx - cw, cy - cw // 5, cx + cw, cy + cw // 5], fill=(30, 23, 52, 150))
+    for poly in [[(0, hz), (int(MW * 0.22), int(MH * 0.52)), (int(MW * 0.44), hz)],
+                 [(int(MW * 0.56), hz), (int(MW * 0.80), int(MH * 0.50)), (MW, hz)]]:
+        d.polygon(poly, fill=(46, 34, 66, 255))
+    for poly in [[(0, hz), (int(MW * 0.30), int(MH * 0.63)), (int(MW * 0.62), hz)],
+                 [(int(MW * 0.50), hz), (int(MW * 0.82), int(MH * 0.60)), (MW, hz)]]:
+        d.polygon(poly, fill=(25, 19, 38, 255))
+    d.rectangle([0, hz, MW, MH], fill=(46, 35, 56, 255))
+    d.line([0, hz, MW, hz], fill=(150, 120, 90), width=5)
+    for rx0, rw in [(int(MW * 0.12), 95), (int(MW * 0.86), 125), (int(MW * 0.46), 70)]:
+        ry = hz + int(MH * 0.06)
+        d.ellipse([rx0 - rw, ry - rw // 2, rx0 + rw, ry + rw // 2], fill=(36, 28, 46, 255))
+    return im
+
+
+def _bg_thien(MW, MH):
+    """Thiên Đình hoành tráng (theo mô tả) — cel-shaded phẳng: cổng Nam Thiên Môn, hệ cung điện mái vàng cột đỏ,
+    tháp nhiều tầng, biển mây dày, sen & cây, tiên nữ bay, ánh vàng ấm từ trên."""
+    im = Image.new('RGBA', (MW, MH), (90, 151, 200, 255))
+    d = ImageDraw.Draw(im)
+    hz = int(MH * 0.82)
+    GOLD, GHI, RIDGE = (232, 184, 74), (242, 206, 110), (150, 104, 36)
+    RED, REDD = (176, 58, 46), (138, 42, 34)
+    STONE, STOND = (236, 232, 222), (205, 198, 182)
+
+    for ty, col in [(0.00, (54, 104, 160)), (0.26, (82, 150, 196)), (0.52, (150, 198, 228))]:
+        d.rectangle([0, int(MH * ty), MW, hz], fill=col + (255,))
+    sun_cx, sun_cy, sr = MW // 2, int(MH * 0.23), int(MH * 0.12)
+    for rr, al in [(int(sr * 1.8), 36), (int(sr * 1.35), 55)]:
+        d.ellipse([sun_cx - rr, sun_cy - rr, sun_cx + rr, sun_cy + rr], fill=(250, 232, 172, al))
+    d.ellipse([sun_cx - sr, sun_cy - sr, sun_cx + sr, sun_cy + sr], fill=(250, 226, 150, 255))
+    for mx, mw, pk in [(0.22, 0.40, 0.66), (0.62, 0.46, 0.61), (0.92, 0.34, 0.68)]:
+        cx0, w2 = int(MW * mx), int(MW * mw)
+        d.polygon([(cx0 - w2, hz), (cx0, int(MH * pk)), (cx0 + w2, hz)], fill=(130, 158, 192, 255))
+
+    def roof(x0, x1, yb, yt):
+        x0, x1, yb, yt = int(x0), int(x1), int(yb), int(yt)
+        ov, inn = int((x1 - x0) * 0.14), int((x1 - x0) * 0.16)
+        d.polygon([(x0 - ov, yb), (x0 - ov - 10, yb - 16), (x0 + inn, yt),
+                   (x1 - inn, yt), (x1 + ov + 10, yb - 16), (x1 + ov, yb)], fill=GOLD + (255,))
+        d.polygon([(x0 + inn, yt), (x1 - inn, yt), (x1 - inn - 8, (yt + yb) // 2), (x0 + inn + 8, (yt + yb) // 2)], fill=GHI + (255,))
+        d.line([(x0 - ov, yb), (x1 + ov, yb)], fill=RIDGE + (255,), width=5)
+
+    def hall(cx, w, top, base):
+        cx, w, top, base = int(cx), int(w), int(top), int(base)
+        bt = top + (base - top) // 3
+        d.rectangle([cx - w // 2, bt, cx + w // 2, base], fill=RED + (255,))
+        for i in range(5):
+            px = int(cx - w // 2 + (i + 0.5) * w / 5)
+            d.rectangle([px - 6, bt, px + 6, base], fill=REDD + (255,))
+        roof(cx - w // 2, cx + w // 2, bt + 6, top)
+
+    tx = int(MW * 0.80)
+    for wf, yb, yt in [(230, 0.60, 0.50), (176, 0.50, 0.42), (122, 0.42, 0.35)]:
+        yb, yt = int(MH * yb), int(MH * yt)
+        d.rectangle([tx - wf // 2 + 14, yt, tx + wf // 2 - 14, yb], fill=RED + (255,))
+        roof(tx - wf // 2, tx + wf // 2, yt + 6, yt - 24)
+    hall(MW * 0.20, 270, MH * 0.50, hz - 4)
+    hall(MW * 0.50, 320, MH * 0.46, hz - 4)
+
+    for i in range(-80, MW + 80, 150):
+        d.ellipse([i - 80, hz - 56, i + 120, hz + 54], fill=(224, 236, 248, 235))
+    for i in range(-120, MW + 120, 210):
+        d.ellipse([i - 110, hz - 24, i + 150, hz + 86], fill=(244, 249, 254, 255))
+
+    gx0, gx1, gb = int(MW * 0.02), int(MW * 0.26), hz + 24
+    d.rectangle([gx0, int(MH * 0.52), gx1, gb], fill=RED + (255,))
+    for px in [gx0 + 22, (gx0 + gx1) // 2 - 12, (gx0 + gx1) // 2 + 12, gx1 - 22]:
+        d.rectangle([px - 9, int(MH * 0.52), px + 9, gb], fill=REDD + (255,))
+    roof(gx0, gx1, int(MH * 0.52) + 6, int(MH * 0.40))
+    roof(gx0 + 26, gx1 - 26, int(MH * 0.455) + 6, int(MH * 0.37))
+    bcx, bw = (gx0 + gx1) // 2, int((gx1 - gx0) * 0.46)
+    d.rectangle([bcx - bw // 2, int(MH * 0.475), bcx + bw // 2, int(MH * 0.515)], fill=(62, 30, 26, 255))
+    d.rectangle([bcx - bw // 2 + 5, int(MH * 0.48), bcx + bw // 2 - 5, int(MH * 0.51)], outline=GOLD + (255,), width=3)
+    for i in range(3):
+        xh = bcx - bw // 4 + i * (bw // 4)
+        d.line([xh, int(MH * 0.484), xh, int(MH * 0.506)], fill=GOLD + (255,), width=4)
+
+    d.rectangle([0, hz, MW, MH], fill=STONE + (255,))
+    d.line([0, hz, MW, hz], fill=STOND + (255,), width=4)
+    ry = hz + int(MH * 0.016)
+    d.line([0, ry, MW, ry], fill=STOND + (255,), width=5)
+    for bx in range(40, MW, 72):
+        d.rectangle([bx - 5, ry, bx + 5, ry + 26], fill=(222, 216, 202, 255))
+    for s in range(3):
+        yy = hz + int(MH * 0.08) + s * int(MH * 0.035)
+        d.rectangle([int(MW * 0.32), yy, int(MW * 0.68), yy + int(MH * 0.03)], fill=(STOND if s % 2 else STONE) + (255,))
+
+    def lotus(cx, cy):
+        cx, cy = int(cx), int(cy)
+        for dx in (-18, -9, 0, 9, 18):
+            d.ellipse([cx + dx - 9, cy - 22, cx + dx + 9, cy + 4], fill=(240, 150, 186, 255))
+        d.ellipse([cx - 9, cy - 6, cx + 9, cy + 10], fill=(248, 210, 120, 255))
+
+    def tree(cx, cy):
+        cx, cy = int(cx), int(cy)
+        d.rectangle([cx - 7, cy, cx + 7, cy + 54], fill=(96, 64, 40, 255))
+        d.ellipse([cx - 46, cy - 70, cx + 46, cy + 8], fill=(70, 140, 82, 255))
+        d.ellipse([cx - 30, cy - 86, cx + 30, cy - 20], fill=(90, 160, 100, 255))
+
+    tree(MW * 0.07, hz - 44)
+    tree(MW * 0.94, hz - 34)
+    for lx in (0.03, 0.10, 0.90, 0.97):
+        lotus(MW * lx, hz + int(MH * 0.085))
+
+    def tien(cx, cy, s):
+        cx, cy = int(cx), int(cy)
+        d.ellipse([cx - int(6 * s), cy - int(18 * s), cx + int(6 * s), cy + int(6 * s)], fill=(246, 234, 220, 255))
+        d.ellipse([cx - int(5 * s), cy - int(28 * s), cx + int(5 * s), cy - int(18 * s)], fill=(238, 206, 176, 255))
+        d.line([(cx + int(6 * s), cy - int(10 * s)), (cx + int(40 * s), cy - int(24 * s)), (cx + int(72 * s), cy - int(4 * s))],
+               fill=(250, 216, 232, 230), width=max(2, int(5 * s)))
+
+    tien(MW * 0.17, MH * 0.15, 1.3)
+    tien(MW * 0.82, MH * 0.12, 1.0)
+
+    glow = Image.new('RGBA', (MW, MH), (0, 0, 0, 0))
+    ImageDraw.Draw(glow).ellipse([int(MW * 0.08), -int(MH * 0.32), int(MW * 0.92), int(MH * 0.5)], fill=(255, 226, 150, 16))
+    im.alpha_composite(glow)
+    return im
+
+
+BG_CODE = {'toi': _bg_toi, 'phang': _bg_phang, 'chien': _bg_chien, 'thien': _bg_thien}
 
 # cache nền ảnh (khỏi mở file mỗi khung)
 _BGC = {}
@@ -259,10 +393,15 @@ def render(timeline, outpath, work, chi_canh=None, giong=True):
         for ma, cfg in canh.get('nhan_vat', {}).items():
             h = cfg.get('h', 200)
             drop = tuple(cfg.get('drop', ()))
-            fx.sprite(ma, cfg.get('bc', 'quyet'), cfg.get('mi', 'mim'), h, drop=drop)
+            anh = cfg.get('anh')                          # nhân vật = ẢNH NGOÀI (không Bộ Bút)
+            if anh:
+                fx.sprite_anh(anh, h)
+            else:
+                fx.sprite(ma, cfg.get('bc', 'quyet'), cfg.get('mi', 'mim'), h, drop=drop)
             base[ma] = {'x': M + cfg.get('x', 0.5) * W, 'feet': GY + cfg.get('dy', 4), 'h': h,
                         'scale': cfg.get('scale', 1.0), 'flip': cfg.get('flip', False),
-                        'bc': cfg.get('bc', 'quyet'), 'mi': cfg.get('mi', 'mim'), 'ma': ma, 'drop': drop}
+                        'bc': cfg.get('bc', 'quyet'), 'mi': cfg.get('mi', 'mim'), 'ma': ma,
+                        'drop': drop, 'anh': anh, 'mieng_anh': cfg.get('mieng_anh')}
 
         # đạo cụ rời (prop)
         prop_base = {}
@@ -332,9 +471,22 @@ def render(timeline, outpath, work, chi_canh=None, giong=True):
                 if pr['truoc'] and pr['show']:
                     _dat_prop(fr, prop_spr[name], pr['x'], pr['y'], pr['scale'], pr['ang'], pr['alpha'])
             for ma, n in st.nv.items():
-                spr = fx.sprite(ma, n['bc'], n['mi'], n['h'], drop=n.get('drop', ()))
+                if n.get('anh'):
+                    mc = n.get('mieng_anh')
+                    if mc:
+                        spr = fx.sprite_anh_mieng(n['anh'], n['h'], n['mi'],
+                                                  mc.get('x', 0.5), mc.get('y', 0.52), mc.get('w', 0.115))
+                    else:
+                        spr = fx.sprite_anh(n['anh'], n['h'])
+                else:
+                    spr = fx.sprite(ma, n['bc'], n['mi'], n['h'], drop=n.get('drop', ()))
                 if n['show']:
                     fx.shadow(fr, n['x'], GY, int(60 * n['scale']), 90 if n['alpha'] >= 255 else 60)
+                    sm = n.get('smear', 0.0)
+                    if sm > 0.04:                                 # SMEAR: vài bản mờ lệch góc → cú vung nhoè tốc độ
+                        for da, al in ((-30, 95), (30, 95), (-15, 130), (15, 130)):
+                            fx.place(fr, spr, n['x'], n['feet'], ang=n['ang'] + da * sm,
+                                     scale=n['scale'], alpha=int(al * sm), flip=n['flip'])
                     fx.place(fr, spr, n['x'], n['feet'], ang=n['ang'], scale=n['scale'], alpha=n['alpha'], flip=n['flip'])
                 for cxc, sc, al, cb in n['clones']:
                     fx.shadow(fr, cxc, GY, int(54 * sc), int(al * 0.35))

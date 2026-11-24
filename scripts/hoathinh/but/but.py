@@ -270,6 +270,8 @@ class Buc:
             self.c.clear(skia.ColorTRANSPARENT)
         self.dang = []            # khối thuộc bóng dáng ngoài (để chốt viền ngoài)
         self.lo = []              # lỗ rỗng (lòng vòng trượng…) – khoét trắng trong ảnh bóng dáng
+        self.rung = None          # (đoạn px, lệch px): nét rung tay (dự án văn học VN) – None = nét vector mượt
+        self.phang = False        # True: bỏ mọi mảng bóng (màu phẳng hoàn toàn)
         self.dang_phu = []        # chi tiết mảnh (răng cào…) chỉ góp vào phép thử bóng dáng, không ăn viền ngoài dày
 
     # ── tô / kẻ ──
@@ -278,9 +280,13 @@ class Buc:
 
     def ke(self, h_or_path, day, m=None):
         p = h_or_path.p if isinstance(h_or_path, Hinh) else h_or_path
-        self.c.drawPath(p, skia.Paint(AntiAlias=True, Color=mau(m or self.muc), Style=skia.Paint.kStroke_Style,
-                                      StrokeWidth=day, StrokeCap=skia.Paint.kRound_Cap,
-                                      StrokeJoin=skia.Paint.kRound_Join))
+        pt = skia.Paint(AntiAlias=True, Color=mau(m or self.muc), Style=skia.Paint.kStroke_Style,
+                        StrokeWidth=day, StrokeCap=skia.Paint.kRound_Cap, StrokeJoin=skia.Paint.kRound_Join)
+        bb = p.getBounds()
+        if self.rung and max(bb.width(), bb.height()) > 40:   # nét tay (bỏ qua chi tiết nhỏ như cúc áo): gãy/nhám nhẹ, seed cố định → không nhảy giữa khung
+            seg, lech = self.rung
+            pt.setPathEffect(skia.DiscretePathEffect.Make(seg, lech * min(1.0, day / 4.0), 7))
+        self.c.drawPath(p, pt)
 
     def khoi(self, h, m, vien='trong', dang=True):
         """Tô khối + viền cấp `vien` ('ngoai'/'trong'/'ct'/số px/None). dang=True: góp vào bóng dáng."""
@@ -302,6 +308,8 @@ class Buc:
     def bong(self, h, m, dx, dy, trong=None):
         """Mảng bóng mép cứng = h − h dịch (−dx, −dy): bóng nằm phía (dx, dy) so với nguồn sáng.
         trong: chỉ giữ phần bóng nằm trong khối này (vd bóng đầu đổ lên thân)."""
+        if self.phang:
+            return Hinh()
         s = h - h.dich(-dx, -dy)
         if trong is not None:
             s = s & trong

@@ -7,7 +7,7 @@ Thêm bộ phận mới: viết hàm `ten(b, k, S)` theo cùng mẫu, đăng ký
 """
 import math
 
-from but import (Hinh, cong, da_giac, elip, gop, hop, mau_diem, net_thuon, sang, thanh,  # noqa: F401
+from but import (Hinh, cong, da_giac, duong, elip, gop, hop, mau_diem, net_thuon, sang, thanh,  # noqa: F401
                  toi, tron)
 
 SANG = (-1, -1)      # hướng nguồn sáng (đơn vị) – chỉ để nhớ: bóng dịch (+dx, +dy)
@@ -142,7 +142,9 @@ def toc_chom(b, k, S):
     chan = _pts(k, T['chan'])
     vung = cong(chan + [k.H(1.8, -0.2, )[:2] + (0,), k.H(1.8, -2.0)[:2] + (0,),
                         k.H(-1.8, -2.0)[:2] + (0,), k.H(-1.8, -0.2)[:2] + (0,)])
-    if T.get('bup'):
+    if T.get('vom'):                                           # đường bao vòm tóc tự do (điểm R, vòng kín)
+        hair = (cong(_pts(k, T['vom'])) + k.dau()) & vung
+    elif T.get('bup'):
         hair = (k.dau() + _bup(k, T['bup'], T.get('bup_r', 0.18), T.get('bup_d', 0.95))) & vung
     else:
         hair = k.dau().phong(no) & vung
@@ -154,11 +156,12 @@ def toc_chom(b, k, S):
     with b.cat(hair):
         bx_, by_ = T.get('bong', (0.10, 0.12))
         b.bong(hair, toi(c, 0.10), k.r(bx_), k.r(by_))
-        sx, sy = k.H(-0.35, -0.72)
-        vs = elip(sx, sy, k.r(0.42), k.r(0.13), -28)
-        b.to(vs - vs.dich(k.r(0.04), k.r(0.07)), sang(c, 0.10))
+        if not b.phang:
+            sx, sy = k.H(-0.35, -0.72)
+            vs = elip(sx, sy, k.r(0.42), k.r(0.13), -28)
+            b.to(vs - vs.dich(k.r(0.04), k.r(0.07)), sang(c, 0.10))
     for seg in T.get('soi', []):
-        b.net(_pts(k, seg), 'ct', toi(c, 0.22))
+        b.net(_pts(k, seg), k.r(T['soi_day']) if T.get('soi_day') else 'ct', T.get('mau_soi') or toi(c, 0.22))
     return hair
 
 
@@ -258,7 +261,11 @@ def mat(b, k, S):
     for i, (dx, dy) in enumerate(M['vt']):
         x, y = k.H(dx, dy)
         f = 0.88 if i == 1 else 1.0                        # mắt phía xa hẹp hơn (3/4)
-        if M.get('mo', 1.0) < 0.2 or bc == 'cuoi_nham':    # nhắm / cười híp: cung ∩
+        if bc == 'choang':                                 # mắt hoa: dấu X (trúng đòn / ngất)
+            r = rx * f
+            b.net([(x - r, y - ry * 0.9), (x + r, y + ry * 0.9)], k.r(0.055))
+            b.net([(x - r, y + ry * 0.9), (x + r, y - ry * 0.9)], k.r(0.055))
+        elif M.get('mo', 1.0) < 0.2 or bc == 'cuoi_nham':  # nhắm / cười híp: cung ∩
             b.net([(x - rx * f, y + ry * 0.15), (x, y - ry * 0.45), (x + rx * f, y + ry * 0.15)], k.r(0.05), thuon=True)
         else:
             mo = M.get('mo', 1.0) * (1.2 if bc == 'ngac' else 1.0)
@@ -1433,3 +1440,214 @@ def giao_tua(b, k, S):
 
 
 VU_KHI_KIEU['giao_tua'] = giao_tua
+
+
+# ═══════════════════════════ VĂN HỌC VN (Ở hiền – Nhu) ═══════════════════════════
+def bui_toc(b, k, S):
+    """Búi tóc thấp sau gáy (lớp đầu tiên, nằm SAU đầu): S['bui'] = dict(vt=(dx, dy), r, dai).
+    Mặt 3/4 quay phải → gáy ở bên TRÁI ảnh. Khối búi + vòng xoắn chi tiết."""
+    U = S['bui']
+    c = S['mau']['toc']
+    x, y = k.H(*U.get('vt', (-0.92, 0.30)))
+    r = k.r(U.get('r', 0.30))
+    h = elip(x, y, r * U.get('det', 1.05), r, U.get('xoay', -20))
+    b.khoi(h, c)
+    with b.cat(h):
+        b.bong(h, toi(c, 0.10), r * 0.25, r * 0.22)
+    b.net([(x - r * 0.55, y - r * 0.15), (x - r * 0.10, y - r * 0.55), (x + r * 0.45, y - r * 0.30)], 'ct', toi(c, 0.25))
+    b.net([(x - r * 0.45, y + r * 0.30), (x + r * 0.05, y + r * 0.05), (x + r * 0.40, y + r * 0.35)], 'ct', toi(c, 0.25))
+    return h
+
+
+def ao_cuc(b, k, S):
+    """Áo cánh cúc giữa (thân áo dài tới hông) + quần đen dài chia hai ống + giày + MỘT bàn tay
+    khoanh trước bụng (người hiền, tay không cầm gì). S['ao_cuc'] = dict(gau, khe, cuc, tay)."""
+    A, m = S['ao_cuc'], S['mau']
+    R = k.R
+    c, cq = m['ao'], m['quan']
+    # khe giữa 2 ống quần: khoét từ đáy thân lên
+    kx, _ = k.B(A.get('khe_x', 0.0), 0)
+    ky = k.top + k.r(A.get('khe', 1.72))
+    khe = cong([(kx - k.r(0.03), ky, 0), (kx + k.r(0.03), ky, 0), (kx + k.r(0.10), k.bot + R, 0),
+                (kx - k.r(0.10), k.bot + R, 0)])
+    body = k.than() - khe if A.get('chan', True) else k.than()
+    b.khoi(body, c)
+    gy = k.top + k.r(A.get('gau', 1.25))
+    with b.cat(body):
+        b.bong(body, toi(c, 0.09), k.r(0.24), 0)                               # bóng cạnh phải
+        if not b.phang:
+            b.to(elip(k.hx + k.r(0.15), k.top - k.r(0.02), k.r(0.80), k.r(0.24)), toi(c, 0.13))  # bóng đầu đổ xuống
+        quan = body & hop(k.bx - 3 * R, gy, k.bx + 3 * R, k.bot + R)
+        b.to(quan, cq)                                                          # quần
+        if not b.phang:
+            b.to(quan - quan.dich(-k.r(0.20), 0), sang(cq, 0.05))              # mảng tối/sáng phẳng ống phải
+            b.to(hop(k.bx - 3 * R, gy, k.bx + 3 * R, gy + k.r(0.07)), toi(cq, 0.25))   # bóng gấu áo đổ lên quần
+        # nẹp áo + hàng cúc (lệch phải vì mặt 3/4)
+        nx = A.get('nep_x', 0.16)
+        b.net([k.B(nx, 0.06), k.B(nx + 0.01, A.get('gau', 1.25) - 0.02)], 'ct', toi(c, 0.25), thuon=False)
+        for dy in A.get('cuc', (0.22, 0.48, 0.74, 1.00)):
+            x, y = k.B(nx + 0.07, dy)
+            b.khoi(tron(x, y, k.r(0.045)), m.get('cuc', toi(c, 0.30)), 'ct', dang=False)
+        # nếp áo
+        for seg in A.get('nep', []):
+            b.net(_pts_b(k, seg), 'ct', toi(c, 0.20))
+    with b.cat(body):
+        b.ke(duong([(k.bx - 2 * R, gy), (k.bx, gy + k.r(0.04)), (k.bx + 2 * R, gy)]), b.D['trong'])   # gấu áo
+    # giày đen nhỏ ở đáy 2 ống quần
+    for dx in (A.get('giay', (-0.42, 0.40)) if A.get('chan', True) else ()):
+        x, y = k.B(dx, 2.12)
+        g = elip(x, y, k.r(0.30), k.r(0.12))
+        b.khoi(g, m.get('giay', '#141418'))
+        with b.cat(g):
+            b.to(elip(x - k.r(0.08), y - k.r(0.05), k.r(0.12), k.r(0.04)), sang(m.get('giay', '#141418'), 0.18))
+    b.dang.append(body)
+    if not A.get('tay'):
+        return body
+    # bàn tay khoanh trước bụng: tay áo (ống tay) + bàn tay tròn
+    tx, ty = k.B(*A.get('tay', (0.08, 0.92)))
+    ong = cong([k.B(-0.70, 0.12), k.B(-0.42, 0.10), k.B(-0.26, 0.55), (tx - k.r(0.02), ty - k.r(0.16)),
+                (tx + k.r(0.02), ty + k.r(0.14)), (tx - k.r(0.30), ty + k.r(0.16)), k.B(-0.66, 0.72)])
+    b.khoi(ong, c, 'trong', dang=False)
+    with b.cat(ong):
+        b.bong(ong, toi(c, 0.09), k.r(0.07), k.r(0.07))
+    b.net([(tx - k.r(0.14), ty - k.r(0.14)), (tx - k.r(0.10), ty + k.r(0.12))], 'ct', toi(c, 0.25))   # cổ tay áo
+    da = m.get('tay', m['da'])
+    h = elip(tx + k.r(0.08), ty - k.r(0.02), k.r(0.20), k.r(0.17))
+    b.khoi(h, da, dang=False)
+    with b.cat(h):
+        b.bong(h, toi(da, 0.07), k.r(0.05), k.r(0.05))
+    b.net([(tx - k.r(0.02), ty - k.r(0.10)), (tx + k.r(0.12), ty - k.r(0.14)), (tx + k.r(0.22), ty - k.r(0.06))], 'ct')
+    return body
+
+
+
+# Lông mày theo biểu cảm: (vòm, lệch đầu TRONG (+ xuống / − lên), cao so với mắt) – đơn vị R
+MAY_VN = dict(hien=(0.03, 0.00, -0.27), vui=(0.06, 0.02, -0.29), buon=(0.01, -0.09, -0.27),
+              gian=(0.00, 0.10, -0.22), ngac=(0.07, -0.02, -0.36), lo=(0.02, -0.07, -0.30))
+
+
+def mat_vn(b, k, S):
+    """MẶT CHI TIẾT nhìn thẳng (dự án văn học VN, đầu to): lòng trắng có viền + con ngươi đen + đốm sáng,
+    mí trên đậm, lông mày dày theo biểu cảm, mũi móc nhỏ, nếp má/nếp nhăn tuỳ chọn, râu lún phún tuỳ chọn,
+    má hồng, miệng (dùng lại `mieng`). Biểu cảm: hien/vui/buon/gian/ngac/lo; `nhin` = hướng ngươi."""
+    M = S['mat_vn']
+    ink = b.muc
+    bc = M.get('bieu_cam', 'hien')
+    da = S['mau']['da']
+    rx, ry = k.r(M.get('rx', 0.15)), k.r(M.get('ry', 0.17))
+    vt = M.get('vt', [(-0.36, 0.02), (0.36, 0.02)])
+    # má hồng
+    ma = M.get('mau_ma') or sang(_tron_mau(da, '#E0645A', 0.50), 0.02)
+    for i, (dx, dy) in enumerate(vt):
+        x, y = k.H(dx + (-0.12 if i == 0 else 0.12), dy + 0.27)
+        b.to(elip(x, y, k.r(0.13), k.r(0.07)), ma)
+    # râu lún phún (chấm) – tuỳ chọn
+    for dx, dy in M.get('rau_cham', []):
+        x, y = k.H(dx, dy)
+        b.to(tron(x, y, k.r(0.018)), _tron_mau(da, '#3A2A24', 0.70))
+    nhin = M.get('nhin', (0.0, 0.0))
+    mo = M.get('mo', 1.0) * (1.15 if bc == 'ngac' else 1.0)
+    for i, (dx, dy) in enumerate(vt):
+        x, y = k.H(dx, dy)
+        s = -1 if i == 0 else 1
+        if M.get('kieu', 'net') == 'net':                      # mắt nét (mặc định) – kiểu hoạt hình Chí Phèo
+            _mat_net(b, k, M, x, y, s, bc, da, ink)
+        elif bc == 'nham' or mo < 0.2:                         # nhắm: cung ∪ cụp
+            b.net([(x - rx, y), (x, y + ry * 0.35), (x + rx, y)], k.r(0.045))
+        else:
+            eye = elip(x, y, rx, ry * mo)
+            b.to(eye, '#FFFFFF')
+            with b.cat(eye):
+                px, py = x + nhin[0] * rx * 0.45, y + nhin[1] * ry * 0.40 + ry * 0.12
+                b.to(tron(px, py, rx * M.get('nguoi', 0.62)), ink)
+                b.to(tron(px - rx * 0.20, py - rx * 0.22, rx * 0.17), '#FFFFFF')
+                if bc in ('buon', 'lo'):                       # mí trên trĩu phía ngoài
+                    yo, yi = y + ry * mo * 0.05, y - ry * mo * 0.60
+                    xo, xi = x + s * rx * 1.2, x - s * rx * 1.2
+                    b.to(da_giac([(xo, y - ry * 2), (xi, y - ry * 2), (xi, yi), (xo, yo)]), da)
+                    b.ke(duong([(xi, yi), (xo, yo)]), k.r(0.045))
+                elif bc == 'gian':                             # mí trên trĩu phía trong (cau mày)
+                    yi, yo = y - ry * mo * 0.05, y - ry * mo * 0.65
+                    xo, xi = x + s * rx * 1.2, x - s * rx * 1.2
+                    b.to(da_giac([(xo, y - ry * 2), (xi, y - ry * 2), (xi, yi), (xo, yo)]), da)
+                    b.ke(duong([(xi, yi), (xo, yo)]), k.r(0.045))
+                elif bc == 'vui':                              # má đẩy lên: cắt đáy mắt
+                    b.to(elip(x, y + ry * 1.25, rx * 1.4, ry * 0.6), da)
+            b.ke(eye, b.D['ct'])
+            # mí trên đậm (nét trên mắt, đuôi ngoài dày hơn)
+            mi = net_thuon([(x - s * rx * 0.80, y - ry * mo * 0.62), (x - s * rx * 0.30, y - ry * mo * 0.97),
+                            (x + s * rx * 0.35, y - ry * mo * 0.95), (x + s * rx * 0.92, y - ry * mo * 0.42)],
+                           k.r(0.010), k.r(0.032), k.r(0.040))
+            b.to(mi, ink)
+        # lông mày dày
+        vom, ng, cao = MAY_VN.get(bc, MAY_VN['hien'])
+        w = k.r(M.get('may_rong', 0.34))
+        y0 = y + k.r(cao + M.get('may_cao', 0))
+        pts = [(x - w / 2, y0), (x, y0 - k.r(vom)), (x + w / 2, y0)]
+        if s < 0:
+            pts[2] = (pts[2][0], pts[2][1] + k.r(ng))
+        else:
+            pts[0] = (pts[0][0], pts[0][1] + k.r(ng))
+        if not M.get('khong_may'):
+            b.to(net_thuon(pts, k.r(0.03), k.r(M.get('may_day', 0.07)), k.r(0.025)), M.get('mau_may', ink))
+    # mũi móc nhỏ
+    if M.get('mui', True):
+        x, y = k.H(*M.get('mui_vt', (0.02, 0.22)))
+        b.net([(x - k.r(0.01), y - k.r(0.10)), (x + k.r(0.06), y + k.r(0.03)), (x - k.r(0.04), y + k.r(0.06))],
+              'ct', M.get('mau_net', _tron_mau(da, '#4A2A20', 0.65)))
+    # nếp má / nếp nhăn (danh sách đường, toạ độ đầu)
+    for seg in M.get('nep', []):
+        b.net(_pts(k, seg), 'ct', M.get('mau_net', _tron_mau(da, '#4A2A20', 0.55)))
+    for dx, dy in M.get('seo', []):                              # sẹo chữ # trên má
+        x, y = k.H(dx, dy)
+        w = k.r(0.07)
+        for o in (-0.35, 0.35):
+            b.net([(x + w * o - w * 0.2, y - w), (x + w * o + w * 0.2, y + w)], k.r(0.03), ink)
+            b.net([(x - w, y + w * o + w * 0.1), (x + w, y + w * o - w * 0.1)], k.r(0.03), ink)
+    if M.get('ria'):                                             # ria mép rủ hai bên
+        R_ = M['ria']
+        x0, y0 = k.H(*R_.get('vt', (0.0, 0.44)))
+        for sg in (-1, 1):
+            b.to(net_thuon([(x0 + sg * k.r(0.02), y0), (x0 + sg * k.r(0.16), y0 - k.r(0.02)),
+                            (x0 + sg * k.r(0.26), y0 + k.r(0.10)), (x0 + sg * k.r(0.24), y0 + k.r(R_.get('dai', 0.24)))],
+                           k.r(0.04), k.r(R_.get('day', 0.075)), k.r(0.015)), R_.get('mau', ink))
+    mieng(b, k, {'mat': M})
+
+
+# Mí trên theo biểu cảm: (cao đầu TRONG, cao đầu NGOÀI, độ vòm) – đơn vị ry, âm = cao hơn tâm mắt
+MI_VN = dict(hien=(-0.45, -0.45, 0.30), buon=(-0.85, -0.10, 0.10), lo=(-0.90, -0.20, 0.25),
+             gian=(-0.05, -0.80, 0.00), ngac=(-1.00, -1.00, 0.40), meo=(-0.05, -0.05, 0.05),
+             gia=(-0.30, 0.00, 0.20))
+
+
+def _mat_net(b, k, M, x, y, s, bc, da, ink):
+    """Mắt NÉT (kiểu hoạt hình Chí Phèo): mí trên dày kẻ ngang, con ngươi đen bị mí cắt, mí dưới mảnh,
+    túi mắt tuỳ chọn. Biểu cảm = độ nghiêng mí; 'vui'/'nham' = cung nhắm. `mi` ép kiểu mí riêng (vd 'gia')."""
+    rx, ry = k.r(M.get('rx', 0.14)), k.r(M.get('ry', 0.12))
+    mt = M.get('mau_net', _tron_mau(da, '#4A2A20', 0.55))
+    if bc in ('vui', 'nham'):
+        cao = -0.45 if bc == 'vui' else 0.25
+        b.to(net_thuon([(x - rx, y + ry * 0.25), (x, y + ry * cao), (x + rx, y + ry * 0.25)],
+                       k.r(0.015), k.r(M.get('mi_day', 0.045)), k.r(0.015)), ink)
+    else:
+        a_in, a_out, vom = MI_VN.get(bc if bc in ('ngac', 'gian', 'buon', 'lo') else M.get('mi', bc),
+                                     MI_VN['hien'])
+        xi, xo = x - s * rx, x + s * rx * 1.05
+        pi, po = (xi, y + ry * a_in), (xo, y + ry * a_out)
+        pm = (x + s * rx * 0.1, y + ry * (min(a_in, a_out) - vom))
+        vung = cong([pi + (0,), pm, po + (0,), (xo, y + ry * 3, 0), (xi, y + ry * 3, 0)])
+        nx, ny = M.get('nhin', (0.0, 0.0))
+        nr = 0.36 if bc == 'ngac' else M.get('nguoi', 0.50)
+        nguoi = elip(x + nx * rx * 0.35, y + ry * (0.25 + ny * 0.3), rx * nr, ry * nr * 1.45)
+        b.to(nguoi & vung, ink)
+        if M.get('dom'):
+            b.to(tron(x + nx * rx * 0.35 - rx * 0.15, y + ry * 0.05, rx * 0.12) & vung, '#FFFFFF')
+        b.to(net_thuon([pi, pm, po, (xo + s * rx * 0.18, y + ry * (a_out + 0.30))],
+                       k.r(0.015), k.r(M.get('mi_day', 0.045)), k.r(0.02)), ink)
+        if M.get('mi_duoi', True):
+            b.net([(x - rx * 0.45, y + ry * 1.05), (x, y + ry * 1.18), (x + rx * 0.45, y + ry * 1.05)], 'ct', ink)
+    for j in range(M.get('tui', 0)):                             # túi mắt + vết chân chim (người già)
+        yy = y + ry * (1.55 + 0.40 * j)
+        b.net([(x - rx * 0.55, yy), (x, yy + ry * 0.25), (x + rx * 0.55, yy)], 'ct', mt)
+        b.net([(x + s * rx * 1.30, y - ry * 0.1 + j * ry * 0.40), (x + s * rx * 1.65, y + ry * 0.05 + j * ry * 0.40)],
+              'ct', mt)

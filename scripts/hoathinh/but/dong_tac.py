@@ -143,6 +143,43 @@ def vung_vu_khi(st, s, dur, p):
                                         fx.boom(c, cx, st.GY - 160, p.get('chu', 'VÙ!'), g)))
 
 
+# ───────────────────────── VUNG CÓ SMEAR (đòn đánh mượt: lấy đà → bung nhoè → chạm) ─────────────────────────
+def vung_bong(st, s, dur, p):
+    """Vung vũ khí 'xịn': LẤY ĐÀ ngả ngược → BUNG cực nhanh có SMEAR (bóng mờ nhiều lớp) + vệt → CHẠM.
+
+    smear = cường độ nhoè (0..1); renderer đọc 'smear' để vẽ vài bản mờ lệch góc → cảm giác tốc độ.
+    Tham số: goc (độ bung, âm=ra trước), lay_da (tỉ lệ thời gian lấy đà), cham (giây chạm), dx, chu.
+    """
+    nv = p['nv']
+    n = st.nv.get(nv)
+    if not n:
+        return
+    t = s / dur if dur else 0.0
+    wind = p.get('lay_da', 0.38)
+    goc = p.get('goc', -52)
+    if t < wind:                                   # LẤY ĐÀ: ngả ngược lại
+        k = fx.sm(t / wind)
+        n['ang'] += -goc * 0.34 * k
+    else:                                          # BUNG: quét tới nhanh + smear
+        k = fx.sm((t - wind) / (1 - wind))
+        n['ang'] += fx.lerp(-goc * 0.34, goc, k)
+        g = math.sin(math.pi * k)                  # đỉnh nhoè ở giữa cú vung
+        n['smear'] = max(n.get('smear', 0.0), g)
+        if 0.08 < k < 0.82:                        # vệt tốc độ ngang tầm gậy
+            xx, yy = n['x'], st.GY - n['h'] * 0.62
+            st.fx_truoc.append(lambda c, xx=xx, yy=yy, g=g: fx.streak(c, xx - 150 * g, xx + 150 * g, yy, int(150 * g), w=16))
+    cham = p.get('cham')
+    if cham is not None:
+        gg = fx.pulse(s, cham - 0.12, cham + 0.22)
+        if gg > 0.05:
+            cx = st.CX + p.get('dx', 0)
+            st.cam['shx'] += random.uniform(-15, 15) * gg
+            st.cam['shy'] += random.uniform(-11, 11) * gg
+            st.cam['zoom'] = max(st.cam['zoom'], 1.0 + 0.13 * gg)
+            st.fx_sau.append(lambda c, cx=cx, gg=gg: (fx.flash(c, cx, st.GY - 90, 115, 190 * gg),
+                                                      fx.boom(c, cx, st.GY - 160, p.get('chu', 'BỐP!'), gg)))
+
+
 # ───────────────────────── VĂNG RA (TRÚNG ĐÒN) ─────────────────────────
 def vang_ra(st, s, dur, p):
     """Bị hất văng về 1 hướng + lảo đảo rồi gượng dậy."""
@@ -156,6 +193,31 @@ def vang_ra(st, s, dur, p):
     g4 = fx.seg(s, dur * 0.5, dur * 0.9)          # gượng lại
     n['x'] = st.base[nv]['x'] + huong * xa * kb
     n['ang'] += huong * -22 * kb * (1 - g4)
+
+
+# ───────────────────────── NGÃ NGỬA (trúng đòn nặng: mắt X + ngã bật ngửa, nằm luôn) ─────────────────────────
+def nga_ngua(st, s, dur, p):
+    """Trúng đòn: mắt hoa dấu X (choang) + NGÃ NGỬA ra sau rồi ngồi bệt, KHÔNG gượng dậy. Bụi tung lúc chạm đất."""
+    nv = p['nv']
+    n = st.nv.get(nv)
+    if not n:
+        return
+    huong = _sign(p.get('huong', 'phai'))
+    xa = p.get('xa', 120)
+    goc = p.get('goc', 80)
+    t = s / dur if dur else 1.0
+    k = fx.sm(min(1.0, t / 0.55))                   # ngã trong ~nửa đầu rồi nằm yên
+    n['x'] = st.base[nv]['x'] + huong * xa * k
+    n['ang'] += huong * -goc * k                    # bật ngửa về hướng trúng đòn
+    n['feet'] += p.get('tut', 40) * k               # tụt thấp (ngồi bệt)
+    if t > 0.55:                                    # nảy nhẹ 1 cái khi đập đất rồi tắt dần
+        n['feet'] -= 13 * math.exp(-(t - 0.55) * 7) * abs(math.sin((t - 0.55) * 20))
+    n['bc'] = p.get('mat', 'choang')                # mắt dấu X
+    n['mi'] = p.get('mieng', 'o')
+    if 0.42 < t < 0.64:                             # bụi tung lúc đập đất
+        g = 1 - abs(t - 0.53) / 0.11
+        xx = n['x']
+        st.fx_sau.append(lambda c, xx=xx, g=g: fx.dust_ball(c, xx, st.GY - 28, int(74 * g), s, seed=4, fist=False))
 
 
 # ───────────────────────── ĐỠ ĐÒN (chiêu MỚI mẫu — chứng minh dễ thêm) ─────────────────────────
@@ -288,8 +350,55 @@ def trao_dao_cu(st, s, dur, p):
             st.fx_truoc.append(lambda c: fx.streak(c, xx - 70, xx + 20, yy, int(150 * g)))
 
 
-# ───────────────────────── biến hình: TODO (buổi sau) ─────────────────────────
-# def bien_hinh(st, s, dur, p):  # cross-fade sprite A→B + phụt khói — thêm ở task "biến hình"
+# ───────────────────────── HỎA NHÃN KIM TINH (soi lộ nguyên hình yêu quái) ─────────────────────────
+def hoa_nhan(st, s, dur, p):
+    """Mắt Ngộ Không rực lửa + luồng soi → nguỵ trang 'gia' mờ đi, nguyên hình 'that' hiện ra; hết phép thu lại.
+
+    Tham số: nv (người soi), gia (nv nguỵ trang), that (nv nguyên hình), dx (hướng luồng soi).
+    Cả 'gia' và 'that' đặt CÙNG vị trí trong nhan_vat; action này lo việc hiện/ẩn bằng alpha.
+    """
+    w = st.nv.get(p['nv'])
+    if w:
+        ex = w['x'] + (8 if not w.get('flip') else -8)
+        ey = st.GY - w['h'] * 0.82
+        gl = 0.6 + 0.4 * math.sin(s * 16)
+        st.fx_sau.append(lambda c, ex=ex, ey=ey, gl=gl: (fx.flash(c, ex - 12, ey, 15, 150 * gl),
+                                                          fx.flash(c, ex + 20, ey, 15, 150 * gl)))
+        if s > 0.25:
+            tx, x0, yb = st.CX + p.get('dx', 150), w['x'], ey
+            st.fx_truoc.append(lambda c, x0=x0, tx=tx, yb=yb: fx.streak(c, x0, tx, yb, 95, w=9))
+    k = fx.seg(s, 0.3, 0.7) * (1 - fx.seg(s, dur - 0.55, dur - 0.15))
+    gia, that = st.nv.get(p.get('gia')), st.nv.get(p.get('that'))
+    if gia is not None:
+        gia['alpha'] = int(255 * (1 - k))
+        gia['show'] = gia['alpha'] > 8
+    if that is not None:
+        that['alpha'] = int(255 * k)
+        that['show'] = that['alpha'] > 8
+
+
+# ───────────────────────── BIẾN HÌNH (khói phụt → đổi sang hình khác, to hơn) ─────────────────────────
+def bien_hinh(st, s, dur, p):
+    """Phụt khói che → đổi nhân vật 'tu' (hình cũ) sang 'thanh' (hình mới) ngay giữa làn khói.
+
+    Cả 'tu' và 'thanh' đặt CÙNG vị trí trong nhan_vat ('thanh' thường để h lớn hơn). moc = mốc đổi (0..1).
+    """
+    tu, thanh = st.nv.get(p['tu']), st.nv.get(p.get('thanh'))
+    ref = tu or thanh
+    if ref is None:
+        return
+    t = min(1.0, s / dur) if dur else 1.0
+    m = p.get('moc', 0.5)
+    cx = ref['x']
+    r = int(p.get('r', 170) * math.sin(math.pi * min(1.0, t / 0.85)))
+    if r > 4:
+        st.fx_sau.append(lambda c, cx=cx, r=r: fx.dust_ball(c, cx, st.GY - 80, r, s, seed=7, fist=False))
+    if tu is not None:
+        tu['alpha'] = int(255 * max(0.0, 1 - t / m)) if t < m else 0
+        tu['show'] = t < m
+    if thanh is not None:
+        thanh['alpha'] = int(255 * min(1.0, max(0.0, (t - m) / max(0.01, 1 - m)))) if t >= m else 0
+        thanh['show'] = t >= m
 
 
 DONG_TAC = {
@@ -299,9 +408,13 @@ DONG_TAC = {
     'cuon_khoi': cuon_khoi,
     'phan_than': phan_than,
     'vung_vu_khi': vung_vu_khi,
+    'vung_bong': vung_bong,
     'vang_ra': vang_ra,
+    'nga_ngua': nga_ngua,
     'do_don': do_don,
     'nhao_giang': nhao_giang,
     'theo_path': theo_path,
     'trao_dao_cu': trao_dao_cu,
+    'hoa_nhan': hoa_nhan,
+    'bien_hinh': bien_hinh,
 }

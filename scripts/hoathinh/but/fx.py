@@ -87,6 +87,95 @@ def sprite(ma, bc='quyet', mi='mim', h=460, flip=False, drop=()):
     return im
 
 
+_ANH = {}
+
+
+def _xoa_nen(im, nguong=42):
+    """Xoá nền phẳng: bỏ vùng gần màu NỀN VÀ nối liền với viền ảnh (giữ vùng sáng BÊN TRONG)."""
+    import numpy as np
+    from scipy import ndimage
+    rgb = np.asarray(im.convert('RGB')).astype(int)
+    goc = rgb[1, 1]
+    d = np.abs(rgb - goc).sum(2)
+    nen = d < nguong
+    lbl, _ = ndimage.label(nen)
+    vien = set(lbl[0, :]) | set(lbl[-1, :]) | set(lbl[:, 0]) | set(lbl[:, -1])
+    vien.discard(0)
+    bo = np.isin(lbl, list(vien))
+    out = np.asarray(im.convert('RGBA')).copy()
+    out[..., 3] = np.where(bo, 0, out[..., 3])
+    return Image.fromarray(out, 'RGBA')
+
+
+def sprite_anh(path, h=210, flip=False, nguong=42):
+    """Nạp 1 ẢNH NGOÀI (AI/vẽ tay) làm sprite nhân vật: xoá nền + crop + scale về cao h px.
+    KHÔNG vector hoá — bê thẳng ảnh vào video. Dùng y như sprite Bộ Bút trong renderer."""
+    key = (path, h, flip)
+    if key in _ANH:
+        return _ANH[key]
+    p = path if os.path.isabs(path) else os.path.join(ROOT, path)
+    im = _xoa_nen(Image.open(p).convert('RGBA'), nguong)
+    bb = im.getbbox()
+    if bb:
+        im = im.crop(bb)
+    if h and im.height:
+        s = h / im.height
+        im = im.resize((max(1, round(im.width * s)), h), Image.LANCZOS)
+    if flip:
+        im = im.transpose(Image.FLIP_LEFT_RIGHT)
+    _ANH[key] = im
+    return im
+
+
+_ANHM = {}
+
+
+def _mau_da(im, cx, cy, rw):
+    """Lấy màu da quanh miệng (trung bình vài điểm mờ=đục ở trên miệng) để vá miệng cười cũ."""
+    import numpy as np
+    arr = np.asarray(im)
+    pts, h, w = [], im.height, im.width
+    for dx, dy in [(0, -1.1), (-1.0, -0.2), (1.0, -0.2), (0, 0.2)]:
+        x = int(cx + dx * rw)
+        y = int(cy + dy * rw)
+        if 0 <= x < w and 0 <= y < h and arr[y, x, 3] > 200:
+            pts.append(arr[y, x, :3])
+    if not pts:
+        return (247, 212, 206)
+    return tuple(int(v) for v in np.mean(pts, axis=0))
+
+
+def sprite_anh_mieng(path, h, vis='mim', mx=0.50, my=0.52, mw=0.115, flip=False):
+    """Bản sprite ảnh ĐÃ RIG MIỆNG: vá miệng cười gốc bằng màu da rồi vẽ KHẨU HÌNH `vis`
+    ('mim'/'o'/'noi'/'cuoi_mo'). Khớp giọng = đổi vis mỗi khung. 4 bản → cache, rẻ."""
+    key = (path, h, vis, mx, my, mw, flip)
+    if key in _ANHM:
+        return _ANHM[key]
+    base = sprite_anh(path, h).copy()                 # chưa flip (flip ở cuối)
+    w, hh = base.size
+    cx, cy, rw = mx * w, my * hh, mw * w
+    rh = rw * 0.72
+    da = _mau_da(base, cx, cy, rw)
+    toi = (74, 44, 44, 255)
+    luoi = (214, 120, 120, 255)
+    d = ImageDraw.Draw(base, 'RGBA')
+    d.ellipse([cx - rw * 1.15, cy - rh * 1.2, cx + rw * 1.15, cy + rh * 1.5], fill=da + (255,))  # vá cười cũ
+    if vis == 'mim':                                  # ngậm — cười mảnh
+        d.arc([cx - rw * 0.8, cy - rh * 0.8, cx + rw * 0.8, cy + rh * 1.2], 20, 160, fill=toi, width=max(3, int(rw * 0.18)))
+    elif vis == 'o':                                  # hé nhỏ
+        d.ellipse([cx - rw * 0.45, cy - rh * 0.4, cx + rw * 0.45, cy + rh * 0.6], fill=toi)
+    elif vis == 'noi':                                # mở vừa
+        d.ellipse([cx - rw * 0.7, cy - rh * 0.55, cx + rw * 0.7, cy + rh * 0.95], fill=toi)
+        d.ellipse([cx - rw * 0.4, cy + rh * 0.25, cx + rw * 0.4, cy + rh * 0.9], fill=luoi)
+    else:                                             # 'cuoi_mo' mở to
+        d.ellipse([cx - rw * 0.9, cy - rh * 0.7, cx + rw * 0.9, cy + rh * 1.4], fill=toi)
+        d.ellipse([cx - rw * 0.55, cy + rh * 0.35, cx + rw * 0.55, cy + rh * 1.25], fill=luoi)
+    if flip:
+        base = base.transpose(Image.FLIP_LEFT_RIGHT)
+    _ANHM[key] = base
+    return base
+
+
 def silhouette(im, col=(26, 22, 34)):
     """Tô đặc 1 màu theo alpha (bóng dáng / tiền kiếp)."""
     solid = Image.new('RGBA', im.size, col + (255,))
