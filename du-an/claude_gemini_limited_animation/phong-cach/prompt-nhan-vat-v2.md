@@ -75,6 +75,33 @@ nhuong_co_chong_v2:
 - Khuôn mặt: cười tự mãn.
 ```
 
+## Avatar chủ kênh (27/11) – khung bình luận
+
+Đính kèm **2 ảnh**: (1) `phong-cach/mau/nhan-vat-goc.png` (nét vẽ), (2) ảnh avatar gốc của kênh (khuôn mặt). Lưu `ref/character/chu_kenh_v2.png`.
+
+```
+Ảnh 1 là mẫu NÉT VẼ. Ảnh 2 là NGƯỜI cần vẽ. Vẽ lại người ở ảnh 2 theo đúng nét của ảnh 1: giữ nguyên độ dày viền đen, màu phẳng, kích thước đầu, góc nhìn chính diện, cách vẽ mặt và nền giấy cũ của ảnh 1. Chỉ lấy từ ảnh 2: kiểu tóc, cặp kính, áo.
+
+LUẬT DÁNG NGƯỜI (bắt buộc):
+- KHÔNG có chân, KHÔNG có bàn chân, KHÔNG có giày dép.
+- KHÔNG có cánh tay, KHÔNG có bàn tay.
+- Thân là MỘT khối liền hình chuông như ảnh 1: vai tròn, phình nhẹ xuống dưới, đáy cong tròn, khép kín.
+- Đầu đặt thẳng lên thân, không có cổ.
+- Nền giấy cũ giống hệt ảnh 1, không dùng nền tròn, nền màu hay nền trơn.
+
+chu_kenh_v2:
+- Đàn ông Việt Nam trẻ, khoảng 25–30 tuổi, người thời nay (không phải người xưa).
+- Tóc: đen, dày, rối bù, vài lọn dựng lởm chởm trên đỉnh đầu, mái lòa xòa trước trán.
+- Kính: gọng đen dày hình chữ nhật bo góc. Tròng kính TRONG SUỐT, không phản chiếu, không loá; nhìn rõ hai mắt bên trong, mắt vẽ y như ảnh 1.
+- Khuôn mặt: cười mỉm nhẹ, mặt thường (không cười to, không nháy mắt), má hồng tròn phẳng như ảnh 1.
+- Trang phục: áo phông trắng ngà, cổ chữ V viền đỏ sẫm.
+- Một nhân vật duy nhất, chính diện, ở giữa ảnh. Không chữ, không khung tròn.
+```
+
+Câu sửa riêng:
+- Kính loá/che mắt: `Giữ nguyên nhân vật. Vẽ lại tròng kính trong suốt hoàn toàn, không vệt sáng, nhìn rõ hai mắt.`
+- Ra nét ảnh 2 (viền mảnh, tóc có bóng): `Vẽ lại đúng nét của ảnh 1: viền đen dày đều, màu phẳng, không bóng, không chuyển màu. Chỉ giữ tóc, kính và áo của ảnh 2.`
+
 ## Câu sửa nhanh (dán vào chat khi một ảnh chưa đạt)
 
 - Lệch nét: `Vẽ lại đúng nét của ảnh gốc: viền đen dày đều, màu phẳng, không bóng, không chuyển màu.`

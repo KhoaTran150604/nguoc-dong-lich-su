@@ -33,7 +33,8 @@ NHU_MAY = [[(571, 198), (578, 198), (580, 211), (552, 211), (555, 208), (558, 20
 #  goc: biểu cảm riêng dùng làm khuôn mặt thường của nhân vật
 MAT = {
     'nhu_ver2': dict(tep='nhu_ver2.png', mat=[(586, 243), (685, 244)], may_y=203, mieng=(636, 304),
-                     ca_mat=True, dong_may=((552, 192, 720, 216), (612, 652)), xoa_tay=NHU_MAY),
+                     ca_mat=True, dong_may=((552, 192, 720, 216), (612, 652)), xoa_tay=NHU_MAY,
+                     goc=dict(mieng='dong')),
     'me_nhu_ver2': dict(tep='me_nhu_ver2.png', mat=[(586, 244), (685, 244)], may_y=203, mieng=(636, 304),
                         xoa_vung=[(562, 218, 610, 268), (660, 218, 708, 268)],
                         xoa_tay=[[(555, 215), (555, 205), (575, 198), (608, 197), (610, 215)],
@@ -62,6 +63,18 @@ MAT = {
     'vo_hai_v2': dict(tep='vo_hai_v2.jpg', mat=[(1214, 580), (1414, 580)], may_y=532, mieng=(1316, 722),
                       xoa_vung=[(1146, 508, 1285, 617), (1338, 507, 1490, 618), (1255, 690, 1378, 757)],
                       kieu_mat='mi', mi_ha=0.22, duoi=True, moi='#C8141E', goc=dict(mieng='nhech')),
+    # bản mặt thường từ Flow (27/11), ảnh 1344×756, thân chạm mép dưới (tach_mask tự chặn mép)
+    'anh_trai_be_v2': dict(tep='anh_trai_be_v2.png', mat=[(596, 272), (709, 272)], may_y=226, mieng=(650, 342),
+                           xoa_vung=[(562, 214, 614, 290), (688, 214, 742, 290), (618, 330, 684, 354)],
+                           goc=dict(mieng='cuoi_nhe')),
+    # avatar chủ kênh (khung bình luận): đeo kính → hat_da lấy da trong 2 tròng; mắt nhỏ, miệng rộng hơn chuẩn Nhu
+    'chu_kenh_v2': dict(tep='chu_kenh_v2.png', mat=[(1245, 600), (1490, 600)], may_y=498, mieng=(1370, 745),
+                        diem_da=(1367, 720), hat_da=[(1180, 620), (1560, 620)], co_mat=0.68, co_mieng=1.7, cham=True,
+                        ma=[(1195, 690), (1540, 690)],
+                        xoa_vung=[(1208, 560, 1282, 648), (1453, 560, 1527, 648), (1170, 475, 1305, 522),
+                                  (1425, 475, 1565, 522), (1290, 725, 1450, 800)],
+                        goc=dict(mieng='cuoi_nhe'),
+                        noi_theo=['vui', 'cuoi_nhe', 'gian', 'ngac_nhien', 'nguong', 'buon', 'cam_nin', 'so']),
 }
 
 # Biểu cảm chung: mat = kiểu mắt, nhin = (dx, dy) tròng trắng, may = (nâng, nghiêng), mieng, ma, them
@@ -111,7 +124,8 @@ def xoa_mat(a, m):
     S = np.abs(a - da).sum(2) < 60
     lab, _ = ndimage.label(S)
     cx = int((m['mat'][0][0] + m['mat'][1][0]) / 2)
-    k_lab = lab[int(m['mat'][0][1] + 30 * m['k']), cx]
+    dx, dy = m.get('diem_da', (cx, int(m['mat'][0][1] + 30 * m['k'])))
+    k_lab = lab[dy, dx]
     face = lab == k_lab
     for x, y in m.get('hat_da', []):              # ô da tách rời (vd vùng quanh miệng giữa râu)
         face |= lab == lab[y, x]
@@ -184,8 +198,9 @@ def ve_mat(img, m, bc):
     da = '#%02X%02X%02X' % tuple(int(v) for v in m['da'])
     b = Buc(W, H, nen=None)
     b.phang = True
-    rx, ry = 18.5 * K, 22.0 * K
-    nx, ny = (v * K for v in bc.get('nhin', (0, 0)))
+    Km = K * m.get('co_mat', 1.0)
+    rx, ry = 18.5 * Km, 22.0 * Km
+    nx, ny = (v * Km for v in bc.get('nhin', (0, 0)))
     nang, nghieng = (v * K for v in bc.get('may', (0, 0)))
     them = bc.get('them', [])
     may = m['may']
@@ -203,21 +218,25 @@ def ve_mat(img, m, bc):
             mat = elip(cx, cy, rx * k, ry * k)
             b.to(mat, MUC)
             wr = (6.5 * K, 11.0 * K) if kieu == 'mo' else (9.0 * K, 13.0 * K)
-            b.to(elip(cx + 1 * K + nx, cy - 2 * K + ny, *wr), '#FFFFFF')
+            if m.get('cham'):                         # mắt đen đặc + 1 chấm trắng nhỏ góc trên phải
+                b.to(tron(cx + rx * 0.22 + nx, cy - ry * 0.32 + ny, rx * 0.26 * k), '#FFFFFF')
+            else:
+                wr = tuple(v * Km / K for v in wr)
+                b.to(elip(cx + 1 * Km + nx, cy - 2 * Km + ny, *wr), '#FFFFFF')
             if m['kieu_mat'] == 'mi' and kieu == 'mo':
                 ym = cy - ry + 2 * ry * m.get('mi_ha', 0.3)
                 with b.cat(mat):
                     b.to(hop(cx - rx * 1.2, cy - ry * 1.3, cx + rx * 1.2, ym), da)
-                _net(b, [(cx - rx * 1.15, ym + 1 * K), (cx + rx * 1.15, ym + 1 * K)], 6.0 * K)
+                _net(b, [(cx - rx * 1.15, ym + 1 * Km), (cx + rx * 1.15, ym + 1 * Km)], 6.0 * Km)
         elif kieu == 'nho':
-            b.to(elip(cx, cy + 2 * K, rx * 0.55, ry * 0.55), MUC)
-            b.to(tron(cx + 2 * K, cy - 2 * K, 3.2 * K), '#FFFFFF')
+            b.to(elip(cx, cy + 2 * Km, rx * 0.55, ry * 0.55), MUC)
+            b.to(tron(cx + 2 * Km, cy - 2 * Km, 3.2 * Km), '#FFFFFF')
         elif kieu == 'cuoi':
-            _net(b, [(cx - rx, cy + 5 * K), (cx, cy - 16 * K), (cx + rx, cy + 5 * K)], 6.5 * K)
+            _net(b, [(cx - rx, cy + 5 * Km), (cx, cy - 16 * Km), (cx + rx, cy + 5 * Km)], 6.5 * Km)
         elif kieu == 'nham':
-            _net(b, [(cx - rx, cy + 1 * K), (cx, cy + 9 * K), (cx + rx, cy + 1 * K)], 6.0 * K)
+            _net(b, [(cx - rx, cy + 1 * Km), (cx, cy + 9 * Km), (cx + rx, cy + 1 * Km)], 6.0 * Km)
         elif kieu == 'khoc':
-            _net(b, [(cx - rx, cy - 3 * K), (cx, cy + 7 * K), (cx + rx, cy - 3 * K)], 6.5 * K)
+            _net(b, [(cx - rx, cy - 3 * Km), (cx, cy + 7 * Km), (cx + rx, cy - 3 * Km)], 6.5 * Km)
         if m.get('duoi'):
             yd = cy - ry * 0.25 if kieu in ('mo', 'to') else cy + 2 * K
             _net(b, [(cx + s * rx * 0.85, yd), (cx + s * (rx + 11 * K), yd - 9 * K)], 5.0 * K)
@@ -237,6 +256,7 @@ def ve_mat(img, m, bc):
     mx, my = m['mieng']
     mi = bc.get('mieng')
     w = 4.5 * K
+    K_goc, K = K, K * m.get('co_mieng', 1.0)
     moi = m.get('moi')
     net_moi = '#7A0A12' if moi else MUC
     if mi == 'cuoi':
@@ -269,6 +289,7 @@ def ve_mat(img, m, bc):
         b.khoi(cong([(mx - 16 * K, my + 2 * K, 0), (mx, my - 5 * K), (mx + 16 * K, my + 2 * K, 0), (mx, my + 10 * K)]),
                moi, vien=3.0 * K, dang=False)
         _net(b, [(mx - 15 * K, my + 2 * K), (mx, my + 3 * K), (mx + 15 * K, my + 2 * K)], 2.6 * K, net_moi)
+    K = K_goc
     if 'mo_hoi' in them:
         _giot(b, m['mat'][1][0] + 40 * K, m['may_y'] + 14 * K, 7 * K, '#8FD3F4', 3.2 * K)
     arr = np.array(b.sf.makeImageSnapshot().toarray(colorType=skia.kRGBA_8888_ColorType))
@@ -292,12 +313,18 @@ def lam(ma):
     for ten, bc in BIEU_CAM.items():
         bc = dict(bc)
         if ten not in KHONG_DOI_GOC:
-            bc.update({k: v for k, v in m.get('goc', {}).items() if not (ten.startswith('noi') and k == 'mieng')
-                       and not (ten == 'chop' and k == 'nhin')})
+            # miệng riêng của nhân vật chỉ thay chỗ biểu cảm CHƯA có miệng (goc, chop) – không đè 'cuoi_nhe'
+            bc.update({k: v for k, v in m.get('goc', {}).items() if not (k == 'mieng' and bc.get('mieng'))
+                       and not (ten.startswith('noi') and k == 'mieng') and not (ten == 'chop' and k == 'nhin')})
         full = ve_mat(sach, m, bc)
         cat(np.asarray(full).astype(int), mask).save(os.path.join(thu_muc, ten + '.png'))
         ra[ten] = full
-    luu = {k: (v.tolist() if isinstance(v, np.ndarray) else v) for k, v in m.items()}
+    # biểu cảm + miệng đang nói (<bc>__mo, <bc>__nua): giữ mắt/mày của biểu cảm, chỉ đổi miệng → nhép môi không mất cảm xúc
+    for ten in m.get('noi_theo', []):
+        for mieng in ('mo', 'nua'):
+            bc = dict(BIEU_CAM[ten], mieng=mieng)
+            cat(np.asarray(ve_mat(sach, m, bc)).astype(int), mask).save(os.path.join(thu_muc, '%s__%s.png' % (ten, mieng)))
+    luu ={k: (v.tolist() if isinstance(v, np.ndarray) else v) for k, v in m.items()}
     with open(os.path.join(thu_muc, 'bieu_cam.json'), 'w', encoding='utf-8') as f:
         json.dump(dict(nhan_vat=ma, mat=luu, bieu_cam=BIEU_CAM), f, ensure_ascii=False, indent=1)
     K = m['k']

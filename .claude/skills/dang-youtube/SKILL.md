@@ -59,6 +59,12 @@ Thumbnail: đồ họa riêng (không lấy hình trong video), 1280×720, có n
 2. **File video nằm trên máy người dùng** (Chrome chỉ chọn được file trên máy đó). Thư mục chuẩn (17/11/2026): `video/<series>/<năm>-<Nhan-Vat>/` trong dự án (vd `video/nguoc-dong-su-viet/938-Ngo-Quyen/`, không commit – đã gitignore). Cũ: `[project-film] AI History/<năm> - <nhân vật>/`. Nguồn tải: tin nhắn gửi file, GitHub `assets/<mã>/`, hoặc Drive thư mục series.
 3. **Có file thông tin đăng** `docs/videos/<MÃ>-dang-youtube.md` (tiêu đề, mô tả có mục lục + nguồn, thẻ, playlist, giờ đăng). Chưa có thì soạn trước, cho người dùng duyệt.
 
+## Cách ưu tiên (28/11/2026): trình duyệt TRONG APP Claude desktop
+Người dùng muốn **xem thao tác trực tiếp** và đã đăng nhập kênh 1 lần trong khung trình duyệt của app (tools `mcp__Claude_Browser__*`) – app tự nhớ đăng nhập, **không chép token/cookie ra file**.
+- Mở: `preview_start {url: <link tải lên ở bước 1>}`. Gặp trang đăng nhập Google → để người dùng tự đăng nhập trong khung.
+- Khung này không có `file_upload`, và **chặn** trang YouTube `fetch` vào `127.0.0.1` (ERR_BLOCKED_BY_CLIENT); `window.open` thì thay luôn tab hiện tại → **đừng thử máy chủ tạm**. Cách chạy được: nhờ **người dùng tự bấm "Select files"** trong khung và chọn file video (đưa đường dẫn đầy đủ); thumbnail cũng vậy (bấm "Upload file" ở ô Thumbnail). Mọi bước còn lại Claude làm.
+- Claude in Chrome chỉ dùng khi người dùng yêu cầu.
+
 ## Quy trình (YouTube Studio)
 1. Mở trang tải lên của kênh (người dùng đưa, 17/11/2026):
    `https://studio.youtube.com/channel/UCov2XGUicGnDqyU9CcZwMNg/videos/upload?d=ud&filter=%5B%5D&sort=%7B%22columnType%22%3A%22date%22%2C%22sortOrder%22%3A%22DESCENDING%22%7D`

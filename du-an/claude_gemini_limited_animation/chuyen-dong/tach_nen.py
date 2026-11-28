@@ -22,8 +22,25 @@ def ten_chuan(f):
     return re.sub(r'_[0-9a-f]{8}_2K$', '', os.path.splitext(f)[0])
 
 
+def chan_mep_duoi(a):
+    """Thân nhân vật chạm mép dưới (hay gặp ở ảnh Flow) → kẻ thêm 6 hàng: đen dưới thân, màu giấy hai bên,
+    để lòng thân không bị coi là nền. Trả mảng cao hơn 6 hàng (cắt bỏ sau khi tách)."""
+    giay = np.median(np.r_[a[-1, :40], a[-1, -40:]], axis=0)
+    khac = ndimage.binary_opening(np.abs(a[-1] - giay).sum(1) > 60, iterations=3)
+    them = np.tile(giay.astype(a.dtype), (6, a.shape[1], 1))
+    if khac.sum() > a.shape[1] * 0.04:
+        x0, x1 = np.where(khac)[0][[0, -1]]
+        them[:, x0:x1 + 1] = 5
+    return np.concatenate([a, them], 0)
+
+
 def tach_mask(a):
     """Mặt nạ nhân vật (bool) của mảng RGB."""
+    h = a.shape[0]
+    return _tach_mask(chan_mep_duoi(a))[:h]
+
+
+def _tach_mask(a):
     toi = ndimage.binary_closing(a.sum(2) < 200, iterations=2)
     lab, _ = ndimage.label(~toi)
     mep = set(np.unique(np.r_[lab[0], lab[-1], lab[:, 0], lab[:, -1]])) - {0}

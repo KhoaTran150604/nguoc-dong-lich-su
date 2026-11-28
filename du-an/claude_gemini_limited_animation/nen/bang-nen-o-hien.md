@@ -81,22 +81,36 @@ Dùng cho đoạn [BÊN LỀ] Hà Nội 1943 ở cảnh 1. Nếu không làm, d�
 
 ---
 
-## Tổng hợp cần tạo
-| Mã | Dùng cho | Ghi chú |
-|---|---|---|
-| N1 | Cảnh 1 | Sân nhà |
-| N2 | Cảnh 2 | Trong nhà giường tre |
-| N3 | Cảnh 3 | Sân có thúng (cùng sân N1) |
-| N4 | Cảnh 4 | Vườn chia hai nửa |
-| N5 | Cảnh 5 | Hòm gỗ |
-| N6 | Cảnh 6 | Cổng mở, cây đa |
-| N7 | Cảnh 7 | Nhà chồng, bàn sổ, giường |
-| N8 | Cảnh 8 | Gian nhà mẹ đẻ |
-| N9 | Cảnh 9 | Trong nhà chồng, cửa hẹp (đã sửa từ "cửa ngoài") |
-| N10 | Kết bài | Cửa sổ nhà chồng, chiều |
-| N0 | Bên lề cảnh 1 | Tùy chọn |
+## Tình trạng nền (cập nhật 24/11/2026, bộ style phẳng mới)
 
-**Tổng: 10 ảnh bắt buộc + 1 tùy chọn.**
+Ảnh nằm trong `ref/landscape/`, cỡ 2752×1536. Mọi ảnh còn logo Gemini ✦ ở góc phải dưới: khi dựng video thì che bằng code (bảng `NEN` trong `build.py`).
+
+| Mã | Dùng cho | Ghi chú | File | Tình trạng |
+|---|---|---|---|---|
+| N1 | Cảnh 1 | Sân nhà | `san_nha_a7776232_2K.png` | ✅ Đạt. Mặt đất và chum hơi loang kiểu màu nước, chấp nhận được. **Là ảnh gốc để sửa ra N3, N6** |
+| N2 | Cảnh 2 | Trong nhà giường tre | — | ⏳ Chưa có |
+| N3 | Cảnh 3 | Sân có thúng (cùng sân N1) | — | ⏳ Chưa có. Đính kèm `san_nha` rồi sửa |
+| N4 | Cảnh 4 | Vườn chia hai nửa | — | ⏳ Chưa có |
+| N5 | Cảnh 5 | Hòm gỗ | — | ⏳ Chưa có |
+| N6 | Cảnh 6 | Cổng mở, cây đa | — | ⏳ Chưa có. Đính kèm `san_nha` rồi sửa (cổng trong `san_nha` đã hé sẵn) |
+| N7 | Cảnh 7 | Nhà chồng, bàn sổ, giường | — | ⏳ Chưa có |
+| N8 | Cảnh 8 | Gian nhà mẹ đẻ | `gian_tho_16864367_2K.jpg` | ✅ Đạt, phẳng sạch nhất bộ. Bàn thờ không ảnh, cửa ở bên trái. Câu đối trên tranh treo là chữ, để nhỏ nên tạm chấp nhận |
+| N9 | Cảnh 9 | Trong nhà chồng, cửa hẹp (đã sửa từ "cửa ngoài") | — | ⏳ Chưa có |
+| N10 | Kết bài | Cửa sổ nhà chồng, chiều | — | ⏳ Chưa có |
+| N0 | Bên lề cảnh 1 | Tùy chọn | — | ⏳ Chưa có |
+
+### Nền thêm (người dùng tạo 24/11, ngoài danh sách N1–N10)
+
+| Mã | Nền | File | Tình trạng | Có thể dùng cho |
+|---|---|---|---|---|
+| N11 | Hiên nhà gỗ, chiếu, đôi dép | `hien_nha_a992499c_2K.jpg` | ✅ Dùng được, vân gỗ nhẹ | Chuyển cảnh trong nhà Nhu, Nhu ngồi hiên |
+| N12 | Ngõ tre, cổng làng | `ngo_lang_v2_95248f16_2K.jpg` | ✅ Dùng được, cỏ và đất hơi có vân | Cảnh 8 "cửa ngõ" (Nhu rời nhà mẹ đẻ), về nhà chồng |
+| N13 | Cánh đồng lúa, bờ ruộng | `canh_dong_805de6ba_2K.jpg` | ✅ Dùng được. Phối cảnh nhìn sâu (không ngang), hợp làm cảnh mở/đệm | Mở đầu "làng quê miền Bắc", cảnh đệm thời gian |
+| N14 | Nhà bếp, kiềng nồi, chum | `nha_bep_1e29c893_2K.jpg` | ❌ **Sửa lại**: tường loang khói đen chuyển màu. Dán câu sửa "Còn bóng/sáng tối/texture" trong `phong-cach/prompt-gemini.md` | Nhu làm việc nhà (cảnh 2–4) |
+
+**Video 40s** (`video/o-hien-40s/`) cần N6, N3, N10, đều chưa có bản mới.
+
+**Tổng: 10 ảnh bắt buộc + 1 tùy chọn.** Đã đạt 2/10 (N1, N8), thêm 3 nền phụ đạt (N11–N13), 1 nền phụ cần sửa (N14).
 
 Có thể giảm còn 9 nếu bỏ N3 và vẽ thúng bằng code đặt lên N1. Không nên bỏ N10 vì kết phải khác về ánh sáng.
 

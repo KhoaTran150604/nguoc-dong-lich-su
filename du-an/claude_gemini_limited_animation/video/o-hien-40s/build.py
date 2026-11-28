@@ -1,11 +1,12 @@
 # -*- coding: utf-8 -*-
-"""Clip ~40s Ở HIỀN (Nam Cao) — bản 2: kể theo CẢNH, không theo câu.
+"""Clip ~40s Ở HIỀN (Nam Cao) — bản 3: nhân vật v2 + biểu cảm, bàn tay mẫu, cảnh MẸ VỀ NHÀ.
 
-  Cảnh A  sân nhà (n6)        : cả nhà lần lượt ra sân, Nhu ra sau cùng, đứng tách riêng; tay ảo chỉ Nhu.
-  Cảnh B  sân có thúng (n3)   : mẹ về, anh em xúm vào thúng, Nhu đứng ngoài; tay ảo chia phần cho Nhu,
-                                rồi chuyển bánh đa sang anh, củ khoai sang em → trước mặt Nhu trống.
-  Cảnh C  phòng cửa sổ (n10)  : Nhu một mình, nắng tắt dần.
-Đổi cảnh chỉ dùng fade. Lời kể + thời lượng: loi_ke.py.
+  Cảnh A  sân nhà        : cả nhà lần lượt qua cổng ra sân, Nhu ra sau cùng, đứng tách riêng; bàn tay chỉ Nhu.
+  Cảnh H  hiên nhà       : chỉ có mẹ, xách rổ đi chợ về, bước dọc hiên.
+  Cảnh B  sân nhà        : mẹ vào qua cổng, đặt rổ giữa sân; anh, em chạy xúm vào; Nhu đứng ngoài.
+                           Bàn tay lấy phần cho Nhu → chuyển bánh đa sang anh → khoai sang em.
+  Cảnh C  hiên nhà (tối) : Nhu một mình, trời tắt nắng dần.
+Đổi cảnh chỉ dùng fade. Lời kể + thời lượng: loi_ke.py. Nền đã xoá logo: chuyen-dong/xoa_logo.py.
 
 Chạy (từ thư mục claude_gemini_limited_animation):
   python video/o-hien-40s/build.py storyboard   → work/storyboard.png
@@ -14,6 +15,7 @@ Chạy (từ thư mục claude_gemini_limited_animation):
 import os
 import subprocess
 import sys
+from functools import lru_cache
 
 sys.stdout.reconfigure(encoding='utf-8')
 import numpy as np
@@ -25,7 +27,8 @@ DU = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(DU, 'chuyen-dong'))
 from loi_ke import LINES, SR, voices  # noqa: E402
-from ban_tay import ve_tay  # noqa: E402
+from ban_tay import tay  # noqa: E402
+from xoa_logo import xoa_logo  # noqa: E402
 import dao_cu  # noqa: E402
 
 FFMPEG = r'C:\Users\khoa.tran5\AppData\Local\Microsoft\WinGet\Packages\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\ffmpeg-9.1-full_build\bin\ffmpeg.exe'
@@ -34,32 +37,43 @@ OUT = os.path.join(HERE, 'o-hien-40s.mp4')
 W, H, FPS = 1280, 720, 24
 FONT = r'C:\Windows\Fonts\arial.ttf'
 FONT_B = r'C:\Windows\Fonts\arialbd.ttf'
-CHAR_DIR = os.path.join(DU, 'ref', 'character')
+BIEU_CAM = os.path.join(DU, 'nhan-vat', 'bieu-cam')
 LAND = os.path.join(DU, 'ref', 'landscape')
 
 TITLE, SUB_END = 'Ở HIỀN', 'Nam Cao · Ở hiền'
 T_TITLE = 2.4          # tựa đầu
 FADE = 0.5             # mờ khi đổi cảnh
 GAP = 0.6              # nghỉ giữa hai câu
-GAP_SAU = {'a3': 1.2, 'b2': 1.9, 'b3': 1.3, 'b4': 1.2, 'c2': 1.2}   # nghỉ dài: chừa chỗ cho tay ảo / cảnh lắng
-END_HOLD = 2.2         # màn đen tên truyện cuối
+GAP_SAU = {'a3': 1.6, 'b2a': 0.9, 'b2b': 2.2, 'b3': 1.6, 'b4': 1.6, 'c2': 1.2}
+LEAD = {'B': 1.4}      # chừa trước câu đầu cảnh B cho mẹ bước vào cổng
+END_HOLD = 2.2
+THU_TU = ['A', 'H', 'B', 'C']
+
+# nhân vật: thư mục biểu cảm + chiều cao (tỉ lệ khung)
+MA = {'nhu': 'nhu_ver2', 'me': 'me_nhu_ver2', 'bo': 'bo_nhu_v2', 'anh': 'anh_trai_nhu_v2',
+      'nhuong': 'nhuong_v2', 'em': 'em_nho_v2'}
+CAO = {'nhu': 0.36, 'me': 0.40, 'bo': 0.41, 'anh': 0.40, 'nhuong': 0.36, 'em': 0.28}
+LABEL = {'nhu': 'Nhu', 'me': 'Mẹ', 'anh': 'Anh', 'em': 'Em', 'bo': 'Bố', 'nhuong': 'Nhường'}
+NEN = {'A': 'san_nha', 'H': 'hien_nha', 'B': 'san_nha', 'C': 'hien_nha'}
+# cột hiên đứng TRƯỚC nhân vật (x0, x1 tỉ lệ) → vẽ đè lại sau nhân vật
+COT_TRUOC = {'hien_nha': [(0.158, 0.212), (0.728, 0.782)]}
 
 
 # ═════════════════════ THỜI GIAN (theo giọng thật) ═════════════════════
 def lich(vs):
-    """start/end từng câu + mốc đầu/cuối từng cảnh."""
     t = T_TITLE + FADE + 0.4
     L, canh, truoc = {}, {}, None
     for sc, key, _ in LINES:
         if sc != truoc:
             if truoc:
                 t += FADE + 0.4
-            canh.setdefault(sc, [t - 0.4, None])
+            canh[sc] = [t - 0.4, None]
+            t += LEAD.get(sc, 0.0)
             truoc = sc
         d = vs[key].size / SR
         L[key] = (t, t + d)
-        canh[sc][1] = t + d + GAP_SAU.get(key, GAP)
         t = t + d + GAP_SAU.get(key, GAP)
+        canh[sc][1] = t
     canh['A'][0] = T_TITLE
     dur = canh['C'][1] + 1.0 + END_HOLD
     return L, canh, dur
@@ -71,67 +85,36 @@ def make_audio(vs, L, dur):
     for key, (s, _) in L.items():
         i = int(s * SR)
         narr[i:i + vs[key].size] += vs[key]
-    chords = [(220.0, 261.6, 329.6), (174.6, 220.0, 261.6), (261.6, 329.6, 392.0), (196.0, 246.9, 293.7)]
-    pad = np.zeros(n, np.float32)
-    seg = n // len(chords)
-    tt = np.arange(seg) / SR
-    for k, ch in enumerate(chords):
-        w = sum(np.sin(2 * np.pi * f * tt) for f in ch) / len(ch)
-        env = np.minimum(1, tt / 1.5) * np.minimum(1, (seg / SR - tt) / 1.8)
-        pad[k * seg:(k + 1) * seg] += (0.20 * w * env).astype(np.float32)
+    # CHỈ GIỌNG ĐỌC – không nhạc nền (chốt 27/11/2026)
     fade = np.minimum(1, np.arange(n) / (1.0 * SR)) * np.minimum(1, (n - np.arange(n)) / (2.0 * SR))
-    mix = np.clip((narr + pad * 0.45) * fade, -0.98, 0.98)
+    mix = np.clip(narr * fade, -0.98, 0.98)
     path = os.path.join(WORK, 'audio.wav')
     sf.write(path, mix, SR, subtype='PCM_16')
     return path
 
 
 # ═════════════════════ TÀI NGUYÊN ═════════════════════
-CAST_FILE = {'nhu': 'nhu_final', 'me': 'me_nhu', 'cha': 'ong_gia', 'anh': 'anh_trai_khi_lon',
-             'nhuong': 'nhuong_emgai', 'em': 'em_nh'}
-BLUE_BG = {'nhu'}
-LABEL = {'nhu': 'Nhu', 'me': 'Mẹ', 'anh': 'Anh', 'em': 'Em'}
-# nền: tệp, ô logo sao Gemini (x0, y0, x1, y1 theo tỉ lệ), dịch nguồn vá (dx, dy theo tỉ lệ)
-NEN = {
-    'A': ('n6_29ad6e2b_2K.png', (0.88, 0.78, 0.95, 0.88), (0.0, 0.10)),
-    'B': ('n3_565dd6bd_2K.png', (0.87, 0.78, 0.94, 0.89), (-0.08, 0.0)),
-    'C': ('n10_70dbf2f6_2K.png', (0.87, 0.88, 0.94, 0.98), (-0.08, 0.0)),
-}
+@lru_cache(None)
+def sprite(key, bc, h_px):
+    im = Image.open(os.path.join(BIEU_CAM, MA[key], bc + '.png')).convert('RGBA')
+    return im.resize((max(1, int(im.width * h_px / im.height)), h_px), Image.LANCZOS)
 
 
-def find_char(key):
-    pref = CAST_FILE[key]
-    for n in sorted(os.listdir(CHAR_DIR)):
-        if n.lower().startswith(pref.lower()) and n.lower().endswith('.png'):
-            return os.path.join(CHAR_DIR, n)
-    raise FileNotFoundError(key)
-
-
-def load_char(key, hf):
-    """Ảnh nhân vật Gemini → tách nền xanh, xoá logo, cắt sát, co theo chiều cao hf·H."""
-    im = Image.open(find_char(key)).convert('RGBA')
-    px = np.asarray(im).astype(np.int16)
-    r, g, b = px[..., 0], px[..., 1], px[..., 2]
-    if key in BLUE_BG:
-        mask = (b - r > 90) & (b > 140) & (g < 150)
+@lru_cache(None)
+def nen(ten):
+    sach = os.path.join(DU, 'ref', 'landscape-sach', ten + '.png')
+    if os.path.exists(sach):
+        im = Image.open(sach)
     else:
-        mask = (g - np.maximum(r, b) > 60)
-    alpha = np.where(mask, 0, 255).astype(np.uint8)
-    nw, nh = im.size
-    alpha[int(nh * 0.85):, int(nw * 0.78):] = 0
-    im.putalpha(Image.fromarray(alpha))
-    im = im.crop(im.getbbox())
-    th = int(H * hf)
-    return im.resize((int(im.width * th / im.height), th), Image.LANCZOS)
+        f = [x for x in os.listdir(LAND) if x.startswith(ten)][0]
+        im = xoa_logo(Image.open(os.path.join(LAND, f)))
+    return im.convert('RGB').resize((W, H), Image.LANCZOS)
 
 
-def load_bg(sc):
-    f, (x0, y0, x1, y1), (dx, dy) = NEN[sc]
-    bg = Image.open(os.path.join(LAND, f)).convert('RGB').resize((W, H), Image.LANCZOS)
-    box = (int(x0 * W), int(y0 * H), int(x1 * W), int(y1 * H))
-    src = (box[0] + int(dx * W), box[1] + int(dy * H), box[2] + int(dx * W), box[3] + int(dy * H))
-    bg.paste(bg.crop(src), box[:2])
-    return bg
+def cot_truoc(img, ten):
+    for x0, x1 in COT_TRUOC.get(ten, []):
+        box = (int(x0 * W), 0, int(x1 * W), H)
+        img.paste(nen(ten).crop(box), box[:2])
 
 
 # ═════════════════════ HOẠT CẢNH CƠ BẢN ═════════════════════
@@ -149,44 +132,62 @@ def lerp(a, b, e):
     return a + (b - a) * e
 
 
-class Vai:
-    """Một nhân vật trên cảnh: đi từ (x0, y0, co0) tới (x1, y1, 1) trong [t0, t0+d]."""
+def doan(moc, t):
+    """Tìm đoạn chứa t trong chuỗi mốc (t, ...): trả (mốc a, mốc b, e 0..1)."""
+    if t <= moc[0][0]:
+        return moc[0], moc[0], 1.0
+    for a, b in zip(moc, moc[1:]):
+        if a[0] <= t <= b[0]:
+            return a, b, (t - a[0]) / max(1e-6, b[0] - a[0])
+    return moc[-1], moc[-1], 1.0
 
-    def __init__(self, key, sprite, x1, t0, x0=None, y0=None, co0=1.0, d=1.6, y1=0.92, chay=False):
-        self.key, self.sp, self.x1, self.y1 = key, sprite, x1, y1
-        self.t0, self.d, self.co0, self.chay = t0, d, co0, chay
-        self.x0 = x1 if x0 is None else x0
-        self.y0 = y1 if y0 is None else y0
+
+class Vai:
+    """Nhân vật: mốc (t, x, y, co) — x, y tỉ lệ khung (y = chân); bc: [(t, biểu cảm)], 'noi' = nhép miệng."""
+
+    def __init__(self, key, moc, bc=((0, 'goc'),), chay=False):
+        self.key, self.moc, self.bc, self.chay = key, moc, sorted(bc), chay
+        self.h = int(CAO[key] * H)
+
+    def vi_tri(self, t):
+        a, b, e = doan(self.moc, t)
+        e = ease_io(e)
+        di = a is not b and (a[1], a[2]) != (b[1], b[2]) and 0 < e < 1
+        return lerp(a[1], b[1], e) * W, lerp(a[2], b[2], e) * H, lerp(a[3], b[3], e), di
+
+    def bieu_cam(self, t):
+        cur = 'goc'
+        for tb, k in self.bc:
+            if t >= tb:
+                cur = k
+        if cur == 'noi':
+            return ('noi_dong', 'noi_nua', 'noi_mo', 'noi_nua')[int(t * 9) % 4]
+        return cur
+
+    def sp(self, t):
+        return sprite(self.key, self.bieu_cam(t), self.h)
 
     def ve(self, img, t, nhan=None):
-        if t < self.t0:
+        if t < self.moc[0][0]:
             return
-        p = (t - self.t0) / self.d
-        e = ease_io(p) if self.co0 != 1.0 else ease(p)
-        x = lerp(self.x0, self.x1, e) * W
-        y = lerp(self.y0, self.y1, e) * H
-        co = lerp(self.co0, 1.0, e)
-        sp = self.sp if co > 0.995 else self.sp.resize((max(1, int(self.sp.width * co)), max(1, int(self.sp.height * co))), Image.LANCZOS)
-        di = p < 1.0
-        hz, amp = ((4.0, 6) if self.chay else (2.4, 4)) if di else (0.8, 2)
-        bob = int(amp * abs(np.sin(np.pi * hz * t + hash(self.key) % 7))) if di else int(amp * np.sin(2 * np.pi * hz * t + hash(self.key) % 7))
+        x, y, co, di = self.vi_tri(t)
+        sp = self.sp(t)
+        if co < 0.995:
+            sp = sp.resize((max(1, int(sp.width * co)), max(1, int(sp.height * co))), Image.LANCZOS)
+        hz, amp = ((4.0, 7) if self.chay else (2.4, 5)) if di else (0.7, 2)
+        ph = hash(self.key) % 7
+        bob = int(amp * abs(np.sin(np.pi * hz * t + ph))) if di else int(amp * np.sin(2 * np.pi * hz * t + ph))
         top = int(y - sp.height - bob)
-        if p < 0.15 and self.co0 != 1.0:            # vừa bước ra khỏi cửa: hiện dần
-            a = sp.getchannel('A').point(lambda v: int(v * max(0.0, p / 0.15)))
+        p = t - self.moc[0][0]
+        if self.moc[0][3] < 0.8 and p < 0.35:            # vừa bước qua cổng: hiện dần
             sp = sp.copy()
-            sp.putalpha(a)
+            sp.putalpha(sp.getchannel('A').point(lambda v: int(v * p / 0.35)))
         img.paste(sp, (int(x - sp.width / 2), top), sp)
         if nhan and nhan[0] <= t < nhan[1]:
             label(img, LABEL[self.key], int(x), top - 8)
 
-    def chan(self, t):
-        """(x, y) px của điểm giữa chân hiện tại."""
-        e = ease(min(1.0, max(0.0, (t - self.t0) / self.d)))
-        return lerp(self.x0, self.x1, e) * W, lerp(self.y0, self.y1, e) * H
-
-    def dinh(self, t):
-        x, y = self.chan(t)
-        return x, y - self.sp.height
+    def chan_y(self, t):
+        return self.vi_tri(t)[1]
 
 
 def label(img, text, cx, ybottom):
@@ -198,42 +199,38 @@ def label(img, text, cx, ybottom):
     d.text((cx - tw / 2, y0 + 6), text, font=f, fill=(30, 22, 18, 255))
 
 
-class Tay:
-    """Bàn tay ảo: chuỗi mốc (t, kiểu, x, y, vật) — giữa hai mốc thì trượt mượt.
-    (x, y) là điểm mũi tay theo px; y=None → tay rút lên khỏi khung."""
+def mo(im, a):
+    if a >= 0.999:
+        return im
+    im = im.copy()
+    im.putalpha(im.getchannel('A').point(lambda v: int(v * max(0.0, a))))
+    return im
 
-    def __init__(self, moc, co=0.6):
-        self.moc = moc
-        self.img = {}
-        for k in ('chi', 'cam'):
-            im, (mx, my) = ve_tay(k, dai=int(H / co))
-            sz = (int(im.width * co), int(im.height * co))
-            self.img[k] = (im.resize(sz, Image.LANCZOS), mx * co, my * co)
+
+class Tay:
+    """Bàn tay mẫu (ngắn đến cổ tay). Mốc (t, x, y, độ hiện, vật): (x, y) px là MŨI ngón ('chi')
+    hoặc GIỮA LÒNG ('do'); độ hiện 0→1 = hiện dần ngay cạnh nhân vật, không thò từ mép khung."""
+
+    def __init__(self, kieu, huong, moc, xoay=0.0, rong=118):
+        self.kieu, self.moc = kieu, moc
+        self.im, mui, lg = tay(kieu, rong, huong, xoay)
+        self.neo = mui if kieu == 'chi' else lg
 
     def ve(self, img, t, vat_anh):
-        if not self.moc or t < self.moc[0][0] or t > self.moc[-1][0]:
+        if t < self.moc[0][0] or t > self.moc[-1][0]:
             return
-        for (ta, ka, xa, ya, va), (tb, kb, xb, yb, vb) in zip(self.moc, self.moc[1:]):
-            if ta <= t <= tb:
-                break
-        e = ease_io((t - ta) / max(1e-6, tb - ta))
-        ya_ = -60 if ya is None else ya
-        yb_ = -60 if yb is None else yb
-        xa_ = xb if xa is None else xa
-        xb_ = xa if xb is None else xb
-        x, y = lerp(xa_, xb_, e), lerp(ya_, yb_, e)
-        kieu = ka if e < 0.5 else kb
-        vat = va if va == vb else (va if e < 0.5 else vb)
-        im, mx, my = self.img[kieu]
-        if vat:
-            for v in vat:
-                vi, ox, oy = vat_anh[v]
-                img.paste(vi, (int(x + ox - vi.width / 2), int(y + oy - vi.height / 2)), vi)
-        img.paste(im, (int(x - mx), int(y - my)), im)
+        a, b, e = doan(self.moc, t)
+        e = ease_io(e)
+        x, y, al = lerp(a[1], b[1], e), lerp(a[2], b[2], e), lerp(a[3], b[3], e)
+        if al <= 0.01:
+            return
+        img.paste(mo(self.im, al), (int(x - self.neo[0]), int(y - self.neo[1])), mo(self.im, al))
+        for i, v in enumerate(a[4] or ()):
+            vi = mo(vat_anh[v], al)
+            img.paste(vi, (int(x - vi.width / 2 + (i - (len(a[4]) - 1) / 2) * 34), int(y - vi.height * 0.85)), vi)
 
 
 def may_quay(img, z, fx, fy):
-    """Đẩy máy quay nhẹ vào điểm (fx, fy) tỉ lệ, phóng z (≤1.06)."""
     if z <= 1.0005:
         return img
     cw, ch = W / z, H / z
@@ -242,102 +239,143 @@ def may_quay(img, z, fx, fy):
     return img.resize((W, H), Image.LANCZOS, box=(x0, y0, x0 + cw, y0 + ch))
 
 
+def dat(img, vi, x, y):
+    """Đặt vật có đáy tại (x, y) px."""
+    img.paste(vi, (int(x - vi.width / 2), int(y - vi.height)), vi)
+
+
 # ═════════════════════ CẢNH ═════════════════════
 class Phim:
     def __init__(self):
         self.vs = voices()
         self.L, self.C, self.dur = lich(self.vs)
         L = self.L
-        self.bg = {k: load_bg(k) for k in NEN}
-        self.vat = {
-            'banh': (dao_cu.banh_da(46), 0, 30),
-            'khoai': (dao_cu.cu_khoai(64), 18, 6),
-        }
-        hA, hB, hC = 0.40, 0.40, 0.46
-        sp = lambda k, hf: load_char(k, hf)  # noqa: E731
+        self.vat = {'banh': dao_cu.banh_da(40), 'khoai': dao_cu.cu_khoai(58)}
+        self.ro = dao_cu.ro(62)
+        CONG = (0.64, 0.68, 0.5)                           # chỗ cổng tre sân nhà: x, y chân, co
 
-        # ── A: ra từ cửa (0.565, 0.66), nhỏ dần → lớn ──
+        # ── A: cả nhà qua cổng ra sân ──
         a1, a2, a3 = L['a1'], L['a2'], L['a3']
-        cua = dict(x0=0.565, y0=0.66, co0=0.45, d=1.8)
-        self.A = [Vai('cha', sp('cha', hA), 0.15, a1[0] - 0.3, **cua),
-                  Vai('me', sp('me', hA), 0.27, a1[0] + 0.3, **cua),
-                  Vai('anh', sp('anh', hA * 0.98), 0.39, a1[0] + 0.9, **cua),
-                  Vai('nhuong', sp('nhuong', hA * 0.92), 0.51, a1[0] + 1.5, **cua),
-                  Vai('em', sp('em', hA * 0.78), 0.62, a1[0] + 2.1, **cua),
-                  Vai('nhu', sp('nhu', hA * 0.92), 0.84, a2[0] + 0.2, x0=0.565, y0=0.66, co0=0.45, d=2.4)]
-        self.nhan_A = {'nhu': (a2[0] + 1.6, a3[1] - 1.7)}      # tắt nhãn trước khi tay ảo chỉ xuống
-        nhuA = self.A[-1]
-        hx, hy = nhuA.x1 * W, nhuA.y1 * H - nhuA.sp.height - 14
-        self.tayA = Tay([(a3[1] - 1.6, 'chi', hx, None, None), (a3[1] - 0.6, 'chi', hx, hy, None),
-                         (a3[1] + 0.9, 'chi', hx, hy, None), (a3[1] + 1.5, 'chi', hx, None, None)])
 
-        # ── B: thúng giữa sân (0.50, 0.79) ──
-        b1, b2, b3, b4 = L['b1'], L['b2'], L['b3'], L['b4']
-        self.B = [Vai('nhu', sp('nhu', hB * 0.92), 0.86, b1[0] - 0.2, x0=1.08, d=2.6),
-                  Vai('me', sp('me', hB), 0.20, b2[0] + 0.1, x0=0.10, y0=0.70, co0=0.7, d=1.8),
-                  Vai('anh', sp('anh', hB * 0.98), 0.37, b2[0] + 1.4, x0=-0.08, d=1.0, chay=True),
-                  Vai('em', sp('em', hB * 0.78), 0.635, b2[0] + 1.7, x0=1.10, d=1.2, chay=True)]
-        self.nhan_B = {'me': (b2[0] + 1.4, b2[0] + 4.0), 'anh': (b2[0] + 2.4, b2[0] + 5.0),
-                       'em': (b2[0] + 2.9, b2[0] + 5.4)}
-        thung = (0.50 * W, 0.78 * H)
-        self.cho = {'nhu': (0.78 * W, 0.92 * H), 'anh': (0.445 * W, 0.92 * H), 'em': (0.575 * W, 0.92 * H)}
-        t_chia = b2[1] + 0.15            # sau "còn Nhu đứng ngoài": tay chia phần cho Nhu
-        n, a, e = self.cho['nhu'], self.cho['anh'], self.cho['em']
-        self.t_dat_nhu = t_chia + 1.6
-        self.t_banh = (b3[0] + 0.9, b3[0] + 2.1)       # "nhường anh" → bánh đa sang anh
-        self.t_khoai = (b4[0] + 1.0, b4[0] + 2.2)      # "nhường nốt" → khoai sang em
+        def ra(key, x1, t0, d=1.8, **kw):
+            return Vai(key, [(t0, *CONG), (t0 + d, x1, 0.93, 1.0)], **kw)
+        t_chi = a3[1] - 1.6
+        self.A = [ra('bo', 0.10, a1[0] - 0.3), ra('me', 0.21, a1[0] + 0.3), ra('anh', 0.32, a1[0] + 0.9),
+                  ra('nhuong', 0.43, a1[0] + 1.5), ra('em', 0.53, a1[0] + 2.1),
+                  ra('nhu', 0.86, a2[0] + 0.2, d=2.4, bc=((0, 'goc'), (t_chi, 'cuoi_nhe')))]
+        self.nhan_A = {'nhu': (a2[0] + 1.6, t_chi - 0.1)}
+        nhu = self.A[-1]
+        sw = sprite('nhu', 'goc', nhu.h).width
+        tx, ty = 0.86 * W - sw / 2 - 6, 0.93 * H - nhu.h * 0.62   # mũi ngón: sát mép trái Nhu, ngang ngực
+        self.tayA = Tay('chi', 'phai', [(t_chi, tx - 70, ty - 18, 0, None), (t_chi + 0.4, tx, ty, 1, None),
+                                        (t_chi + 0.7, tx - 16, ty - 4, 1, None), (t_chi + 1.0, tx, ty, 1, None),
+                                        (t_chi + 1.3, tx - 16, ty - 4, 1, None), (t_chi + 1.6, tx, ty, 1, None),
+                                        (a3[1] + 1.1, tx, ty, 1, None), (a3[1] + 1.5, tx - 40, ty - 10, 0, None)],
+                        xoay=-12)
+
+        # ── H: mẹ xách rổ đi dọc hiên ──
+        sH = self.C['H'][0]
+        self.H_me = Vai('me', [(sH, 0.05, 0.80, 1.0), (sH + 3.6, 0.44, 0.80, 1.0)])
+
+        # ── B: mẹ vào cổng, đặt rổ; anh em xúm vào; bàn tay chia phần ──
+        sB, b2, b3, b4 = self.C['B'][0], L['b2b'], L['b3'], L['b4']
+        self.t_ro = sB + 2.0                                 # rổ rời tay mẹ xuống đất
+        self.cho_ro = (0.50 * W, 0.905 * H)
+        t1 = b2[1] + 0.25                                    # sau "còn Nhu đứng ngoài"
+        self.t_nhu = t1 + 1.6                                # đặt phần trước mặt Nhu
+        t2 = b3[1] - 0.6                                     # "... Nhu nhường" → bánh đa sang anh
+        self.t_banh = (t2, t2 + 1.4)
+        t3 = b4[0] + 1.1                                     # "phần của em" → khoai sang em
+        self.t_khoai = (t3, t3 + 1.4)
+        self.B = [
+            Vai('me', [(sB + 0.2, *CONG), (sB + 1.9, 0.52, 0.86, 1.0), (self.t_ro + 0.5, 0.52, 0.86, 1.0),
+                       (self.t_ro + 1.7, 0.20, 0.91, 1.0)],
+                bc=((0, 'goc'), (b3[0] + 0.4, 'noi'), (b3[0] + 2.0, 'goc'))),
+            Vai('anh', [(sB, 0.12, 0.93, 1.0), (b2[0] + 0.4, 0.12, 0.93, 1.0), (b2[0] + 1.3, 0.39, 0.95, 1.0)],
+                bc=((0, 'goc'), (b2[0] + 0.4, 'vui')), chay=True),
+            Vai('em', [(sB, 0.71, 0.93, 1.0), (b2[0] + 0.7, 0.71, 0.93, 1.0), (b2[0] + 1.5, 0.61, 0.95, 1.0)],
+                bc=((0, 'goc'), (b2[0] + 0.7, 'vui')), chay=True),
+            Vai('nhu', [(sB, 0.87, 0.93, 1.0)],
+                bc=((0, 'goc'), (self.t_nhu, 'cuoi_nhe'), (t2 + 0.3, 'cam_nin'), (t3 + 1.6, 'buon'))),
+        ]
+        self.nhan_B = {'me': (sB + 0.8, sB + 3.2), 'anh': (b2[0] + 1.4, b2[0] + 3.6), 'em': (b2[0] + 1.6, b2[0] + 3.8)}
+        self.cho = {'nhu': (0.79 * W, 0.975 * H), 'anh': (0.35 * W, 0.975 * H), 'em': (0.575 * W, 0.975 * H)}
+        rx, ry = self.cho_ro[0], self.cho_ro[1] - self.ro.height * 0.75
+        n, a_, e_ = self.cho['nhu'], self.cho['anh'], self.cho['em']
         both = ('banh', 'khoai')
-        self.tayB = Tay([
-            (t_chia, 'cam', thung[0], None, None), (t_chia + 0.7, 'cam', *thung, None),
-            (t_chia + 0.8, 'cam', *thung, both), (self.t_dat_nhu, 'cam', *n, both),
-            (self.t_dat_nhu + 0.05, 'cam', *n, None), (self.t_dat_nhu + 0.6, 'cam', n[0], None, None),
-            (self.t_banh[0] - 0.7, 'cam', n[0], None, None), (self.t_banh[0], 'cam', *n, None),
-            (self.t_banh[0] + 0.05, 'cam', *n, ('banh',)), (self.t_banh[1], 'cam', *a, ('banh',)),
-            (self.t_banh[1] + 0.05, 'cam', *a, None), (self.t_banh[1] + 0.6, 'cam', a[0], None, None),
-            (self.t_khoai[0] - 0.7, 'cam', n[0], None, None), (self.t_khoai[0], 'cam', *n, None),
-            (self.t_khoai[0] + 0.05, 'cam', *n, ('khoai',)), (self.t_khoai[1], 'cam', *e, ('khoai',)),
-            (self.t_khoai[1] + 0.05, 'cam', *e, None), (self.t_khoai[1] + 0.7, 'cam', e[0], None, None),
-        ])
+        self.tayB = [
+            Tay('do', 'phai', [(t1, rx, ry - 10, 0, None), (t1 + 0.35, rx, ry, 1, None), (t1 + 0.45, rx, ry, 1, both),
+                               (self.t_nhu, n[0], n[1] - 8, 1, both), (self.t_nhu + 0.05, n[0], n[1] - 8, 1, None),
+                               (self.t_nhu + 0.45, n[0] + 20, n[1] - 20, 0, None)]),
+            Tay('do', 'trai', [(t2, n[0], n[1] - 18, 0, None), (t2 + 0.3, n[0], n[1] - 8, 1, None),
+                               (t2 + 0.35, n[0], n[1] - 8, 1, ('banh',)), (t2 + 1.4, a_[0], a_[1] - 8, 1, ('banh',)),
+                               (t2 + 1.45, a_[0], a_[1] - 8, 1, None), (t2 + 1.85, a_[0] - 20, a_[1] - 20, 0, None)]),
+            Tay('do', 'trai', [(t3, n[0], n[1] - 18, 0, None), (t3 + 0.3, n[0], n[1] - 8, 1, None),
+                               (t3 + 0.35, n[0], n[1] - 8, 1, ('khoai',)), (t3 + 1.4, e_[0], e_[1] - 8, 1, ('khoai',)),
+                               (t3 + 1.45, e_[0], e_[1] - 8, 1, None), (t3 + 1.85, e_[0] - 20, e_[1] - 20, 0, None)]),
+        ]
 
-        # ── C: Nhu một mình trong vệt nắng ──
-        c1 = L['c1']
-        self.Cn = Vai('nhu', sp('nhu', hC * 0.92), 0.40, self.C['C'][0] + 0.2, x0=-0.08, d=2.6, y1=0.93)
+        # ── C: Nhu một mình trên hiên, trời tắt nắng ──
+        sC = self.C['C'][0]
+        self.Cn = Vai('nhu', [(sC, 0.26, 0.80, 1.0), (sC + 2.8, 0.47, 0.80, 1.0)], bc=((0, 'buon'),))
+
+    # ── rổ trên tay mẹ ──
+    def ve_ro(self, img, me, t, ben, t_ro=None, cho=None):
+        x, y, co, _ = me.vi_tri(t)
+        ro = self.ro if co > 0.995 else self.ro.resize((int(self.ro.width * co), int(self.ro.height * co)), Image.LANCZOS)
+        cx, cy = x + ben * me.h * 0.17 * co, y - me.h * 0.16 * co
+        if t_ro is not None and t >= t_ro:
+            e = ease_io((t - t_ro) / 0.45)
+            cx, cy = lerp(cx, cho[0], e), lerp(cy, cho[1], e)
+        if t >= me.moc[0][0]:
+            dat(img, mo(ro, min(1.0, (t - me.moc[0][0]) / 0.35)) if me.moc[0][3] < 0.8 else ro, cx, cy)
 
     # ── vẽ từng cảnh ──
     def canh_A(self, t):
-        img = self.bg['A'].copy()
-        for v in sorted(self.A, key=lambda v: v.chan(t)[1]):
+        img = nen(NEN['A']).copy()
+        for v in sorted(self.A, key=lambda v: v.chan_y(t)):
             v.ve(img, t, self.nhan_A.get(v.key))
         self.tayA.ve(img, t, self.vat)
         s, e = self.C['A']
         return may_quay(img, 1.0 + 0.05 * ease_io((t - s) / (e - s)), 0.6, 0.62)
 
+    def canh_H(self, t):
+        img = nen(NEN['H']).copy()
+        self.H_me.ve(img, t)
+        self.ve_ro(img, self.H_me, t, +1)
+        cot_truoc(img, NEN['H'])
+        s, e = self.C['H']
+        return may_quay(img, 1.0 + 0.04 * ease_io((t - s) / (e - s)), 0.42, 0.62)
+
     def canh_B(self, t):
-        img = self.bg['B'].copy()
-        for v in sorted(self.B, key=lambda v: v.chan(t)[1]):
+        img = nen(NEN['B']).copy()
+        me = self.B[0]
+        if t >= self.t_ro + 0.45:                       # rổ đã nằm dưới đất: vẽ trước người
+            dat(img, self.ro, *self.cho_ro)
+        for v in sorted(self.B, key=lambda v: v.chan_y(t)):
             v.ve(img, t, self.nhan_B.get(v.key))
+            if v is me and t < self.t_ro + 0.45:
+                self.ve_ro(img, me, t, -1, self.t_ro, self.cho_ro)
         # phần đã đặt xuống đất
-        cho = []
-        if self.t_dat_nhu <= t:
-            cho.append(('banh', self.cho['nhu'] if t < self.t_banh[0] else (self.cho['anh'] if t > self.t_banh[1] else None)))
-            cho.append(('khoai', self.cho['nhu'] if t < self.t_khoai[0] else (self.cho['em'] if t > self.t_khoai[1] else None)))
-        for v, p in cho:
-            if p:
-                vi, ox, oy = self.vat[v]
-                img.paste(vi, (int(p[0] + ox - vi.width / 2), int(p[1] + oy - vi.height / 2)), vi)
-        self.tayB.ve(img, t, self.vat)
+        if t >= self.t_nhu:
+            for v, (t0, t1), dich in (('banh', self.t_banh, 'anh'), ('khoai', self.t_khoai, 'em')):
+                p = self.cho['nhu'] if t < t0 + 0.35 else (self.cho[dich] if t > t1 + 0.05 else None)
+                if p:
+                    dat(img, self.vat[v], p[0] + (-26 if v == 'banh' and p == self.cho['nhu'] else 0), p[1])
+        for ty in self.tayB:
+            ty.ve(img, t, self.vat)
         s, e = self.C['B']
-        return may_quay(img, 1.0 + 0.04 * ease_io((t - s) / (e - s)), 0.6, 0.6)
+        return may_quay(img, 1.0 + 0.04 * ease_io((t - s) / (e - s)), 0.55, 0.65)
 
     def canh_C(self, t):
-        img = self.bg['C'].copy()
+        img = nen(NEN['C']).copy()
         self.Cn.ve(img, t)
+        cot_truoc(img, NEN['C'])
         s, e = self.C['C']
-        k = ease_io((t - self.L['c2'][0]) / (e - self.L['c2'][0]))     # nắng tắt dần trong câu cuối
+        k = ease_io((t - self.L['c2'][0]) / (e - self.L['c2'][0]))
         if k > 0:
-            toi = Image.new('RGB', (W, H), (52, 40, 62))
-            img = Image.blend(img, Image.composite(toi, img, Image.new('L', (W, H), 255)), 0.38 * k)
-        return may_quay(img, 1.0 + 0.06 * ease_io((t - s) / (e - s)), 0.42, 0.6)
+            img = Image.blend(img, Image.new('RGB', (W, H), (52, 40, 62)), 0.38 * k)
+        return may_quay(img, 1.0 + 0.06 * ease_io((t - s) / (e - s)), 0.47, 0.6)
 
     def frame(self, t):
         if t < T_TITLE:
@@ -345,18 +383,15 @@ class Phim:
             a = max(0.0, min(1.0, (t - 0.2) / 0.8, (T_TITLE - 0.2 - t) / 0.6))
             chu(img, TITLE, 96, H / 2 - 60, a)
             return img
-        sc = 'A' if t < self.C['A'][1] else ('B' if t < self.C['B'][1] else 'C')
+        sc = next((k for k in THU_TU if t < self.C[k][1]), 'C')
         s, e = self.C[sc]
         img = getattr(self, 'canh_' + sc)(t)
         a = min(1.0, (t - s) / FADE)
-        if sc != 'C':
-            a = min(a, (e - t) / FADE)
-        else:
-            a = min(a, 1.0 - (t - e) / 1.0)
+        a = min(a, (e - t) / FADE) if sc != 'C' else min(a, 1.0 - (t - e) / 1.0)
         a = max(0.0, a)
         if a < 1.0:
             img = Image.blend(Image.new('RGB', (W, H), (14, 12, 16)), img, a)
-        if t > e + 1.0 and sc == 'C':
+        if sc == 'C' and t > e + 1.0:
             ae = min(1.0, (t - e - 1.0) / 0.6, (self.dur - t) / 0.6)
             chu(img, SUB_END, 54, H / 2 - 30, max(0.0, ae))
         return img
@@ -372,21 +407,20 @@ def chu(img, text, size, y, a):
 
 # ═════════════════════ XUẤT ═════════════════════
 def storyboard(ph):
-    L = ph.L
+    L, C = ph.L, ph.C
     khung = [
-        (L['a1'][0] + 2.4, 'A', 'a1', 'Cả nhà lần lượt từ cửa bước ra sân'),
+        (L['a1'][0] + 2.6, 'A', 'a1', 'Cả nhà lần lượt qua cổng ra sân'),
         (L['a2'][1] + 0.6, 'A', 'a2', 'Nhu ra sau cùng, đứng tách riêng (hiện tên)'),
-        (L['a3'][1] + 0.2, 'A', 'a3', 'Tay ảo chỉ vào Nhu: "Nhu hiền nhất"'),
-        (L['b2'][0] + 3.6, 'B', 'b2', 'Mẹ về; anh, em chạy xúm vào thúng; Nhu đứng ngoài'),
-        (ph.t_dat_nhu - 0.5, 'B', 'b2', 'Tay ảo lấy bánh đa + khoai trong thúng, chia phần cho Nhu'),
-        (sum(ph.t_banh) / 2, 'B', 'b3', '"Nhường anh": tay ảo chuyển bánh đa sang anh'),
-        (ph.t_khoai[1] + 1.0, 'B', 'b4', '"Nhường nốt": khoai sang em, trước mặt Nhu trống'),
-        (L['c1'][0] + 0.6, 'C', 'c1', 'Nhu một mình trong vệt nắng'),
-        (L['c2'][1] + 0.4, 'C', 'c2', 'Nắng tắt dần, máy quay đẩy chậm vào'),
+        (L['a3'][1] + 0.3, 'A', 'a3', 'Bàn tay mở chỉ vào Nhu: "Nhu hiền nhất"'),
+        (C['H'][0] + 2.6, 'H', 'b2a', 'Hiên nhà: chỉ có mẹ, xách rổ đi chợ về'),
+        (ph.t_ro + 1.4, 'B', 'b2b', 'Mẹ đặt rổ, anh em xúm vào, Nhu đứng ngoài'),
+        (ph.t_nhu - 0.5, 'B', 'b2b', 'Bàn tay lấy phần trong rổ đem cho Nhu'),
+        (sum(ph.t_banh) / 2 + 0.2, 'B', 'b3', '"Con phải nhường anh": bánh đa sang anh'),
+        (ph.t_khoai[1] + 0.9, 'B', 'b4', '"Nhường nốt": khoai sang em, trước mặt Nhu trống'),
+        (L['c2'][1] + 0.4, 'C', 'c2', 'Hiên nhà, Nhu một mình, trời tắt nắng'),
     ]
     text = {k: s for _, k, s in LINES}
-    tw, th = 640, 360
-    cap = 96
+    tw, th, cap = 640, 360, 96
     sheet = Image.new('RGB', (tw * 3 + 40, (th + cap) * 3 + 40), (245, 240, 228))
     d = ImageDraw.Draw(sheet)
     f, fb = ImageFont.truetype(FONT, 17), ImageFont.truetype(FONT_B, 18)

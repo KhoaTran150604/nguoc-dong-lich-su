@@ -1,75 +1,89 @@
 # -*- coding: utf-8 -*-
-"""Bàn tay ảo (người kể) vẽ bằng Bộ Bút: màu phẳng, viền đều, nét rung tay.
+"""Bàn tay ảo – lấy THẲNG từ ảnh mẫu người dùng `phong-cach/mau/ban-tay-mau.png` (chốt 24/11/2026).
 
-Dáng chuẩn: tay CHỈ XUỐNG, cánh tay đi vào từ mép trên. Khi dựng cảnh thì xoay ảnh theo hướng cần.
-  ve_tay('chi') → bàn tay chỉ (ngón trỏ duỗi)
-  ve_tay('cam') → bàn tay cầm (ngón trỏ + ngón cái chụm lại để nhón vật)
-Trả (ảnh PIL RGBA, điểm mũi (x, y) theo px ảnh) — điểm mũi là đầu ngón chỉ / chỗ nhón vật.
+Chỉ có bàn tay ngắn đến cổ tay, không cánh tay. Tay hiện dần ngay cạnh nhân vật rồi rút đi (mờ dần),
+không thò từ mép khung vào.
+
+  'chi' : tay trái mẫu, lòng bàn tay mở, ngón duỗi → dùng để CHỈ / giới thiệu nhân vật (ngón = mũi tên).
+  'do'  : tay phải mẫu, ngửa lòng → dùng để ĐỠ đạo cụ (đặt vật lên lòng bàn tay rồi chuyển).
+  'tro' : tay CHỈ TRỎ (ngón trỏ duỗi) vẽ bằng code `ve_tay_tro.py` → chỉ ra cửa, chỉ đồ vật, chỉ chỗ cụ thể.
+
+  tay(kieu, rong, huong)  → (ảnh RGBA, điểm mũi (x, y), điểm lòng (x, y))
+      rong  : bề ngang bàn tay (px)
+      huong : 'phai' | 'trai' – chiều ngón tay chỉ tới (mẫu gốc: 'chi' chỉ sang phải, 'do' chỉ sang trái)
+      xoay  : độ, quay thêm (dương = ngược chiều kim đồng hồ), vd chỉ chéo xuống
 """
 import os
-import sys
+from functools import lru_cache
 
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
-sys.path.insert(0, os.path.join(ROOT, 'scripts', 'hoathinh', 'but'))
-import skia  # noqa: E402
-from PIL import Image  # noqa: E402
-import numpy as np  # noqa: E402
-from but import Buc, hop, tron, elip, thanh, gop  # noqa: E402
+import numpy as np
+from PIL import Image
+from scipy import ndimage
 
-DA = '#F3CDA6'      # da tay
-AO = '#4E5D7A'      # tay áo người kể (chàm nhạt)
-CO_TAY = '#EDE3CC'  # cổ tay áo
-W, H, SC = 320, 600, 2
+DU = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
+MAU = os.path.join(DU, 'phong-cach', 'mau', 'ban-tay-mau.png')
 
 
-def _buc(dai):
-    b = Buc(W, H + dai, nen=None, D=dict(ngoai=7.0, trong=4.5, ct=3.2), scale=SC)
-    b.rung = (5, 0.5)
-    b.phang = True
-    return b
+@lru_cache(None)
+def _cat():
+    """Tách 2 bàn tay khỏi nền đen: mảng da sáng → lấp lỗ (nét chỉ tay) → nới thêm viền đen."""
+    a = np.asarray(Image.open(MAU).convert('RGB')).astype(int)
+    da = ndimage.binary_fill_holes(ndimage.binary_closing(a.sum(2) > 360, iterations=3))
+    lab, n = ndimage.label(da)
+    to = sorted(range(1, n + 1), key=lambda i: -(lab == i).sum())[:2]
+    ra = {}
+    for i in to:
+        m = ndimage.binary_dilation(lab == i, iterations=7)      # viền đen dày ~6px quanh tay
+        ys, xs = np.where(m)
+        im = Image.fromarray(np.dstack([a, m * 255]).astype('uint8'), 'RGBA').crop((xs.min(), ys.min(), xs.max() + 1, ys.max() + 1))
+        ra['chi' if xs.mean() < a.shape[1] / 2 else 'do'] = im
+    tro = os.path.join(DU, 'phong-cach', 'mau', 'ban-tay-tro.png')
+    if os.path.exists(tro):
+        ra['tro'] = Image.open(tro).convert('RGBA')
+    return ra
 
 
-def _anh(b, dai):
-    img = b.sf.makeImageSnapshot()
-    arr = np.array(img.toarray(colorType=skia.kRGBA_8888_ColorType))
-    return Image.fromarray(arr, 'RGBA').resize((W, H + dai), Image.LANCZOS)
+# điểm mũi ngón và điểm giữa lòng, theo tỉ lệ khung đã cắt (đo trên ảnh mẫu)
+DIEM = {
+    'chi': dict(mui=(1.0, 0.30), long=(0.62, 0.50), huong='phai'),
+    'do': dict(mui=(0.0, 0.62), long=(0.50, 0.42), huong='trai'),
+    'tro': dict(mui=(0.984, 0.289), long=(0.367, 0.532), huong='phai'),     # số in ra từ ve_tay_tro.py
+}
 
 
-def ve_tay(kieu='chi', dai=0):
-    """dai: nối thêm tay áo phía trên (px) để cánh tay luôn chạm mép trên khung."""
-    b = _buc(dai)
-    b.c.translate(0, dai)
-    ao = hop(98, -30 - dai, 222, 245, 16)
-    co = hop(92, 212, 228, 262, 14)
-    b.khoi(ao, AO)
-    if kieu == 'chi':
-        long = hop(104, 250, 216, 380, 40)
-        gap = [tron(126, 382, 20), tron(154, 388, 20)]
-        tro = thanh((190, 350), (190, 500), 22)
-        cai = elip(104, 322, 15, 30, -8)
-        b.khoi(gop(long, cai, tro, *gap), DA)
-        b.net([(140, 370), (141, 396)], 'ct')
-        b.net([(176, 486), (190, 494), (204, 486)], 'ct', thuon=False)
-        mui = (190, 522)
-    else:
-        long = hop(104, 250, 216, 372, 40)
-        gap = [tron(x, 380, 21) for x in (124, 150, 176, 198)]
-        b.khoi(gop(long, *gap), DA)
-        for x in (137, 163, 188):
-            b.net([(x, 366), (x, 392)], 'ct')
-        b.khoi(elip(150, 338, 44, 14, 6), DA, vien='ct', dang=False)
-        mui = (160, 400)
-    b.khoi(co, CO_TAY)
-    b.chot_vien()
-    return _anh(b, dai), (mui[0], mui[1] + dai)
+def tay(kieu='chi', rong=120, huong=None, xoay=0.0):
+    im = _cat()[kieu]
+    d = DIEM[kieu]
+    k = rong / im.width
+    im = im.resize((rong, max(1, int(im.height * k))), Image.LANCZOS)
+    mui = [d['mui'][0] * im.width, d['mui'][1] * im.height]
+    lg = [d['long'][0] * im.width, d['long'][1] * im.height]
+    if huong and huong != d['huong']:
+        im = im.transpose(Image.FLIP_LEFT_RIGHT)
+        mui[0], lg[0] = im.width - mui[0], im.width - lg[0]
+    if xoay:
+        w0, h0 = im.size
+        im = im.rotate(xoay, resample=Image.BICUBIC, expand=True)
+        c, s = np.cos(np.radians(xoay)), np.sin(np.radians(xoay))
+
+        def q(p):
+            x, y = p[0] - w0 / 2, p[1] - h0 / 2
+            return [x * c + y * s + im.width / 2, -x * s + y * c + im.height / 2]
+        mui, lg = q(mui), q(lg)
+    return im, tuple(mui), tuple(lg)
 
 
 if __name__ == '__main__':
-    out = sys.argv[1] if len(sys.argv) > 1 else 'ban_tay_thu.png'
-    a, _ = ve_tay('chi')
-    c, _ = ve_tay('cam')
-    sheet = Image.new('RGBA', (W * 2 + 40, H), (60, 110, 170, 255))
-    sheet.alpha_composite(a, (0, 0))
-    sheet.alpha_composite(c, (W + 40, 0))
-    sheet.save(out)
-    print(out)
+    bang = Image.new('RGBA', (900, 300), (245, 240, 228, 255))
+    from PIL import ImageDraw
+    dr = ImageDraw.Draw(bang)
+    for j, (k, h, x) in enumerate([('chi', 'phai', 0), ('chi', 'trai', 0), ('chi', 'phai', -35), ('do', 'trai', 0), ('do', 'phai', 0)]):
+        im, m, lg = tay(k, 150, h, x)
+        ox, oy = 20 + j * 175, 60
+        bang.alpha_composite(im, (ox, oy))
+        for p, c in ((m, 'red'), (lg, 'blue')):
+            dr.ellipse((ox + p[0] - 5, oy + p[1] - 5, ox + p[0] + 5, oy + p[1] + 5), fill=c)
+        dr.text((ox, 20), f'{k} {h} {x}', fill='black')
+    p = os.path.join(DU, 'video', 'o-hien-40s', 'work', 'ban_tay_thu.png')
+    bang.convert('RGB').save(p)
+    print(p)

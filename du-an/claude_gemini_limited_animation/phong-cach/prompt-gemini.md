@@ -16,7 +16,7 @@ Cách khắc phục: **luôn đính kèm ảnh mẫu**, kèm một **khối STYL
 |---|---|
 | `phong-cach/mau/nhan-vat-mau.png` | Mẫu nét **nhân vật** (ông già nền xanh). Đính kèm khi tạo mọi nhân vật **và** khi tạo nền đầu tiên. |
 | `phong-cach/mau/ban-tay-mau.png` | Mẫu **bàn tay ảo**: bàn tay ngắn đến cổ tay, xoè/ngửa, đưa ra gần nhân vật, không có ống tay áo dài. Sẽ vẽ lại bằng code. |
-| `phong-cach/mau/nen-mau.png` | Mẫu **nền**: chưa có. Nền đầu tiên đạt chuẩn sẽ lưu thành file này, các nền sau đính kèm thêm file này. |
+| `phong-cach/mau/nen-mau.png` | Mẫu **nền** (nhà mặt tiền + sân, chốt 26/11/2026). Đính kèm file này cho **mọi** nền từ nay. |
 
 ## Bảng màu (đo từ ảnh mẫu)
 
@@ -71,18 +71,22 @@ BACKGROUND: one solid flat pure green color (#00FF00) filling the whole image, n
 
 ## B. NỀN
 
-### Khối STYLE nền (dán nguyên văn)
+> ⚠️ **26/11/2026: khối STYLE bên dưới (bản 24/11, "hoàn toàn phẳng không texture") đã hết hiệu lực, thay bằng bản mới ngay sau đây** — đã test thật trên Gemini (ảnh phòng ngủ), người dùng xác nhận đạt phong cách và **chốt dùng xuyên suốt mọi ảnh nền từ nay**. Khác biệt chính: bản mới **cố ý cho nét hơi run/lệch tay + rải vài nét vỡ rời rạc** trên các mảng lớn (sàn, tường, vân gỗ), thay vì tuyệt đối mượt như bản cũ. Luôn dán **đủ cả 3 phần: ảnh mẫu `nen-mau.png` + khối STYLE này + dòng SCENE** — đừng chỉ đính ảnh mẫu rồi bỏ qua khối STYLE, phong cách "lệch tay có kiểm soát" này tinh tế, dễ trôi nếu thiếu chữ nhắc lại mỗi lần.
+
+### Khối STYLE nền (bản 26/11/2026, dán nguyên văn)
 
 ```
-Match the drawing style of the attached reference image exactly (same flat colors, same black outline), but draw an EMPTY BACKGROUND SCENE, not a character.
+Match the drawing style of the attached reference image exactly: same flat muted color palette, same hand-inked outline quality.
 
-Flat 2D vector illustration like a simple children's picture book: big simple shapes, few details, straight-on eye-level side view, simple flat perspective. Medium uniform black outline (#050404) around every object, slightly thinner than the character outlines. Walls, roofs and floors are large flat color areas with only a few simple lines, not every brick, tile or plank drawn.
+Flat 2D illustration, drawn by hand with ink, NOT a smooth vector cartoon and NOT clean digital animation style. The main outline around every large shape (walls, roofs, furniture, windows, door frames) must stay closed and continuous, but intentionally slightly shaky and uneven — a little wobble in the line, never a perfectly straight or perfectly smooth curve, like a real pen in a real hand.
 
-Flat solid color fills only: no lighting effects, no sunlight, no sun rays, no light beams, no cast shadows, no ambient shadows in corners, no soft shading, no gradients, no highlights, no blur, no glow, no texture, no paper grain, no noise.
+On top of that, scatter small separate broken ink marks — short dashes, tiny cracks, little flecks — across large flat areas (floor, walls, fabric, wood grain, dirt). These small marks are irregular and disconnected on purpose, never a repeating pattern, never a smooth texture fill.
 
-Muted warm earthy palette: cream sky #F3E6C8, terracotta roof and brick #B5553A, plaster wall #E8D3A8, wood #7A5236, dark wood #4A3128, foliage #6E8B4A and #4C6B3A, dirt ground #C99A62, bamboo and straw #D9B66A. Time of day is shown only by a different flat sky color, never by light or shadow.
+Flat solid color fills only: no gradient, no soft shading, no glow, no blur. A ledge, eave, shelf or wall corner may have ONE flat darker tone on its underside as a simple hard-edged graphic shadow — everywhere else is one flat color per shape.
 
-Keep the ground area in the lower third mostly empty, with open space on the left and right for characters to walk. No people, no animals, no text, no signs, no watermark. Wide 16:9 landscape.
+Muted, slightly desaturated warm palette: warm taupe/greige, dark reddish-brown wood and roof, pale cream, dusty mustard and terracotta accents, soft sage green, pale sky blue. No bright saturated colors, no pure white, no pure black except the outline.
+
+No people, no animals, no text, no logos, no watermark. Wide 16:9 landscape, straight-on eye-level view, static composition.
 ```
 
 ### Dòng nội dung từng nền (dán sau khối STYLE)

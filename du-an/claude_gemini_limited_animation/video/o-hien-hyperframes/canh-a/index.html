@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1280, height=720" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script src="data.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1280px; height: 720px; overflow: hidden; background: #0e0c10; }
+      #root { position: relative; width: 1280px; height: 720px; overflow: hidden; }
+      #cam { position: absolute; inset: 0; }
+      #cam > img.nen { position: absolute; inset: 0; width: 1280px; height: 720px; }
+      .vai { position: absolute; left: 0; top: 0; transform-origin: 50% 100%; }
+      .vai .than { position: relative; }
+      .vai .than img { position: absolute; left: 0; top: 0; }
+      .nhan {
+        position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translateX(-50%);
+        padding: 4px 12px; border: 3px solid #1e1612; border-radius: 10px;
+        background: rgba(255, 250, 235, 0.94); color: #1e1612;
+        font: 700 24px/1.2 Arial, sans-serif; white-space: nowrap; opacity: 0;
+      }
+      .hu { position: absolute; opacity: 0; pointer-events: none; }
+      .hu svg { display: block; overflow: visible; }
+      .cham {
+        font: 900 58px/1 Arial, sans-serif; color: #e8412f;
+        -webkit-text-stroke: 3px #1e1612; paint-order: stroke fill;
+      }
+      #tay { position: absolute; left: 0; top: 0; opacity: 0; z-index: 50; }
+      #den { position: absolute; inset: 0; background: #0e0c10; z-index: 100; opacity: 0; }
+
+      /* thẻ chữ giấy cũ */
+      #the {
+        position: absolute; inset: 0; z-index: 200; background: #efe1bf;
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+        font-family: 'Courier New', Courier, monospace; color: #3a2c22;
+      }
+      #the::before {
+        content: ''; position: absolute; inset: 22px; border: 3px solid #3a2c22; outline: 1px solid #3a2c22;
+        outline-offset: -10px;
+      }
+      #the .dong1 { font-size: 34px; font-weight: 700; letter-spacing: 2px; }
+      #the .dong2 { font-size: 124px; font-weight: 700; letter-spacing: 6px; }
+      #the span { opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="18.121" data-width="1280" data-height="720">
+      <div id="cam" class="clip" data-start="0" data-duration="18.121"><img class="nen" src="assets/san_nha.png" /></div>
+      <div id="den"></div>
+      <div id="the" class="clip" data-start="0" data-duration="2.6">
+        <div class="dong1">Truyện ngắn · Nam Cao</div>
+        <div class="dong2">Ở HIỀN</div>
+      </div>
+      <audio id="loi-ke" src="assets/loi_ke.wav" data-start="2.6" data-duration="15.521" data-volume="1"></audio>
+    </div>
+    <script>
+      const C = window.CANH;
+      const OFF = 2.6;                       // cảnh A bắt đầu sau thẻ chữ
+      const cam = document.getElementById('cam');
+      const tl = gsap.timeline({ paused: true });
+      const sc = gsap.timeline();            // mọi mốc trong cảnh tính theo giây của cảnh
+
+      // ── thẻ chữ: gõ từng chữ như máy đánh chữ ──
+      const go = (sel, t0, buoc) => {
+        const el = document.querySelector(sel);
+        el.innerHTML = [...el.textContent].map((c) => `<span>${c === ' ' ? '&nbsp;' : c}</span>`).join('');
+        tl.to(el.children, { opacity: 1, duration: 0.01, stagger: buoc }, t0);
+      };
+      go('#the .dong1', 0.25, 0.04);
+      go('#the .dong2', 1.15, 0.09);
+      tl.to('#the', { opacity: 0, duration: 0.35, ease: 'none' }, OFF - 0.35);
+
+      // ── máy quay + mờ ra cuối cảnh ──
+      gsap.set(cam, { transformOrigin: `${C.cam.fx * 100}% ${C.cam.fy * 100}%` });
+      sc.to(cam, { scale: C.cam.z1, duration: C.dur, ease: 'sine.inOut' }, 0);
+      sc.to('#den', { opacity: 1, duration: C.fade, ease: 'none' }, C.dur - C.fade);
+
+      // ── nhân vật (người vào sau đứng sau) ──
+      const VAI = {};
+      C.vai.forEach((v, i) => {
+        const el = document.createElement('div');
+        el.className = 'vai';
+        el.style.zIndex = 20 - i;
+        el.innerHTML = `<div class="than" style="width:${v.w}px;height:${v.h}px">` +
+          Object.entries(v.src).map(([bc, f]) => `<img data-bc="${bc}" src="assets/${f}" />`).join('') +
+          `</div>` + (v.nhan ? `<div class="nhan">${v.label}</div>` : '');
+        cam.appendChild(el);
+        VAI[v.key] = { el, v };
+        const than = el.querySelector('.than');
+        const pos = (m) => ({ x: m[1] * C.W - v.w / 2, y: m[2] * C.H - v.h, scale: m[3] });
+
+        const imgs = [...el.querySelectorAll('img')];
+        v.bc.forEach(([t, bc]) => imgs.forEach((im) => sc.set(im, { opacity: im.dataset.bc === bc ? 1 : 0 }, t)));
+
+        const [a, ...rest] = v.moc;
+        gsap.set(el, { ...pos(a), opacity: 0 });
+        sc.to(el, { opacity: 1, duration: 0.35, ease: 'none' }, a[0]);
+        let prev = a;
+        rest.forEach((m) => {
+          const d = m[0] - prev[0];
+          sc.to(el, { ...pos(m), duration: d, ease: 'sine.inOut' }, prev[0]);
+          sc.fromTo(than, { y: 0 }, { y: -5, duration: 0.21, ease: 'sine.out', yoyo: true,
+            repeat: Math.max(1, Math.round(d / 0.21) - 1) }, prev[0]);
+          prev = m;
+        });
+        const tDung = prev[0];
+        if (tDung < C.dur) {
+          sc.fromTo(than, { y: 0 }, { y: -2, duration: 0.7, ease: 'sine.inOut', yoyo: true,
+            repeat: Math.max(0, Math.floor((C.dur - tDung) / 0.7) - 1) }, tDung);
+        }
+        if (v.nhan) {
+          const n = el.querySelector('.nhan');
+          sc.to(n, { opacity: 1, duration: 0.25 }, v.nhan[0]);
+          sc.to(n, { opacity: 0, duration: 0.25 }, v.nhan[1] - 0.25);
+        }
+      });
+
+      // ── hiệu ứng gắn vào nhân vật (đi theo người) ──
+      const NET = '#1e1612';
+      const gan = (key, html, x, y) => {
+        const d = document.createElement('div');
+        d.className = 'hu';
+        d.style.left = x + 'px';
+        d.style.top = y + 'px';
+        d.innerHTML = html;
+        VAI[key].el.appendChild(d);
+        return d;
+      };
+      const pop = (d, t0, t1, goc = '50% 100%') => {
+        sc.fromTo(d, { opacity: 0, scale: 0, transformOrigin: goc },
+          { opacity: 1, scale: 1, duration: 0.3, ease: 'back.out(2.2)' }, t0);
+        sc.to(d, { opacity: 0, scale: 0.6, duration: 0.22, ease: 'power1.in' }, t1 - 0.22);
+      };
+
+      // bong bóng suy nghĩ chứa HÌNH (không chữ); hinh = SVG đặt trong khung 176×96 quanh tâm (88, 56)
+      const bong = (key, t0, t1, hinh, gach) => {
+        const { v } = VAI[key];
+        const d = gan(key, `<svg width="150" height="130">
+            <circle cx="16" cy="124" r="6" fill="#fff" stroke="${NET}" stroke-width="3.5"/>
+            <circle cx="33" cy="105" r="10" fill="#fff" stroke="${NET}" stroke-width="3.5"/>
+            <ellipse cx="88" cy="56" rx="62" ry="48" fill="#fff" stroke="${NET}" stroke-width="4.5"/>
+            <g class="hinh">${hinh}</g>
+            ${gach != null ? `<g class="gach" opacity="0">
+              <path d="M58 26 L118 86 M118 26 L58 86" stroke="${NET}" stroke-width="15" stroke-linecap="round"/>
+              <path d="M58 26 L118 86 M118 26 L58 86" stroke="#e8412f" stroke-width="9" stroke-linecap="round"/></g>` : ''}
+          </svg>`, v.w * 0.5, -150);
+        pop(d, t0, t1, '8% 100%');
+        sc.to(d.querySelector('.hinh'), { y: -3, duration: 0.5, ease: 'sine.inOut', yoyo: true,
+          repeat: Math.max(0, Math.floor((t1 - t0) / 0.5) - 2) }, t0 + 0.3);
+        if (gach != null) {                         // dấu X đóng đè lên sau một nhịp
+          sc.fromTo(d.querySelector('.gach'), { opacity: 0, scale: 1.8, transformOrigin: '88px 56px' },
+            { opacity: 1, scale: 1, duration: 0.18, ease: 'power3.in' }, t0 + gach);
+        }
+      };
+
+      // đồng xu cổ lỗ vuông
+      const xu = (cx, cy, r) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#f2c14e" stroke="${NET}" stroke-width="3.5"/>
+        <circle cx="${cx}" cy="${cy}" r="${r * 0.72}" fill="none" stroke="${NET}" stroke-width="1.8"/>
+        <rect x="${cx - r * 0.28}" y="${cy - r * 0.28}" width="${r * 0.56}" height="${r * 0.56}" fill="#fff" stroke="${NET}" stroke-width="2.5"/>`;
+      const TIEN = xu(68, 66, 19) + xu(108, 66, 19) + xu(88, 40, 19);
+
+      // giọt mồ hôi: ngại / bối rối
+      const moHoi = (key, t0, t1) => {
+        const { v } = VAI[key];
+        const d = gan(key, `<svg width="30" height="42" viewBox="0 0 30 42">
+            <path d="M15 3 C15 3 27 21 27 28 A12 12 0 0 1 3 28 C3 21 15 3 15 3 Z" fill="#8fd0f5" stroke="${NET}" stroke-width="3" stroke-linejoin="round"/>
+            <ellipse cx="10" cy="27" rx="3" ry="5" fill="#fff"/>
+          </svg>`, v.w * 0.78, v.h * 0.04);
+        sc.fromTo(d, { opacity: 0, y: -6 }, { opacity: 1, y: 0, duration: 0.2 }, t0);
+        sc.to(d, { y: 14, duration: t1 - t0 - 0.2, ease: 'sine.in' }, t0 + 0.2);
+        sc.to(d, { opacity: 0, duration: 0.2 }, t1 - 0.2);
+      };
+
+      // dấu chấm than trên đầu
+      const cham = (key, t0, t1) => {
+        const { v } = VAI[key];
+        const d = gan(key, `<div class="cham">!</div>`, v.w / 2 - 10, -58);
+        pop(d, t0, t1);
+      };
+
+      // sao lấp lánh quanh nhân vật
+      const sao = (key, t0, t1) => {
+        const { v } = VAI[key];
+        const sv = (r) => `<svg width="${2 * r}" height="${2 * r}" viewBox="-18 -18 36 36">
+            <path d="M0 -16 L4 -4 L16 0 L4 4 L0 16 L-4 4 L-16 0 L-4 -4 Z" fill="#ffd84a" stroke="${NET}" stroke-width="2.5" stroke-linejoin="round"/></svg>`;
+        [[-30, v.h * 0.06, 24, 0], [v.w + 6, v.h * 0.16, 20, 0.15], [v.w * 0.85, -30, 15, 0.3]].forEach(([x, y, r, tre]) => {
+          const d = gan(key, sv(r), x - r, y - r);
+          pop(d, t0 + tre, t1, '50% 50%');
+          sc.to(d.querySelector('svg'), { scale: 0.65, rotation: 20, transformOrigin: '50% 50%', duration: 0.35,
+            ease: 'sine.inOut', yoyo: true, repeat: Math.max(0, Math.floor((t1 - t0 - tre) / 0.35) - 2) }, t0 + tre + 0.3);
+        });
+      };
+
+      // bám lời kể: a1 "...nhà chẳng giàu có gì" · a3 "Nhu không khóc, không đòi, nên cả nhà ai cũng bảo: Nhu hiền nhất"
+      bong('me', 3.4, 6.0, TIEN, 0.6);
+      moHoi('nhu', 9.5, 11.4);
+      cham('bo', 11.3, 13.4);
+      cham('me', 11.45, 13.4);
+      cham('anh', 11.6, 13.4);
+      sao('nhu', 12.6, 15.2);
+
+      // ── bàn tay ảo ──
+      const tay = document.createElement('img');
+      tay.id = 'tay';
+      tay.src = 'assets/' + C.tay.src;
+      cam.appendChild(tay);
+      const tp = (m) => ({ x: m[1] - C.tay.neo[0], y: m[2] - C.tay.neo[1], opacity: m[3] });
+      gsap.set(tay, tp(C.tay.moc[0]));
+      C.tay.moc.slice(1).forEach((m, i) => {
+        const p = C.tay.moc[i];
+        sc.to(tay, { ...tp(m), duration: m[0] - p[0], ease: 'sine.inOut' }, p[0]);
+      });
+
+      tl.add(sc, OFF);
+      window.__timelines = window.__timelines || {};
+      window.__timelines['main'] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
