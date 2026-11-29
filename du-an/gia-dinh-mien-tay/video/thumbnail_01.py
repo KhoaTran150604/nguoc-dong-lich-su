@@ -1,5 +1,5 @@
-"""Thumbnail tập 01 Hội ăn lẹ (1080x1920): cảnh phòng – Bảo cười đắc ý, 4 đứa quay qua lườm;
-chữ to "PICK ELSU / 3 VÁN LIỀN?!", thẻ Elsu x3, con dấu DEFEAT x2.
+"""Thumbnail tập 01 Hội ăn lẹ (1080x1920): cảnh đám giỗ – hội ăn lẹ ăn lia lịa, Ngoại đứng sau;
+chữ to "ĐÁM GIỖ / NHÀ ÔNG SÁU", nhãn "HỘI ĂN LẸ!" (người dùng: không đưa Elsu lên thumbnail/tiêu đề).
     python thumbnail_01.py → thumbnail-01.png (+ thumbnail-01.jpg < 2 MB để tải lên YouTube)
 """
 import os
@@ -36,53 +36,26 @@ def chu_vien(c, s, x, y, size, col, vien=NAU, w=None, nghieng=0):
 
 s = skia.Surface.MakeRaster(skia.ImageInfo.Make(W, H, skia.kRGBA_8888_ColorType, skia.kPremul_AlphaType))
 c = s.getCanvas()
-t = 30.6
+t = 13.4                                          # cảnh hội ăn lẹ ăn lia lịa giữa đám giỗ (Ngoại đứng sau)
+V.khung(c, t)
 
-
-def rieng(m, X):
-    if m == 'bao':
-        return dict(bc='cuoi_guong', nghieng=8, tay={-1: (150, 100), 1: (20, 140)})
-    return dict(bc='gian', nhin=(0.8 if X < 1630 else -0.8), nghieng=(-8 if X < 1630 else 8))
-
-
-V.Z_PH, V.X0_PH, V.Y0_PH = 1.5, 1270, 440      # cận hơn video cho mặt to, đọc rõ trên điện thoại
-V.phong(c, t, rieng)
-
-# dải chữ trên cùng
-c.drawRect(skia.Rect.MakeXYWH(0, 0, W, 520), skia.Paint(Color=0xE6FFF4D6))
-chu_vien(c, 'PICK ELSU', 540, 225, 190, 0xFFFFFFFF, w=980)
+# dải chữ trên cùng (che nhãn có sẵn trong khung)
+c.drawRect(skia.Rect.MakeXYWH(0, 0, W, 520), skia.Paint(Color=0xEEFFF4D6))
+chu_vien(c, 'ĐÁM GIỖ', 540, 235, 210, 0xFFFFFFFF, w=900)
 c.save(); c.rotate(-3, 540, 400)
 c.drawRoundRect(skia.Rect.MakeXYWH(70, 300, 940, 170), 30, 30, skia.Paint(AntiAlias=True, Color=0xFFD7262E))
 c.drawRoundRect(skia.Rect.MakeXYWH(70, 300, 940, 170), 30, 30,
                 skia.Paint(AntiAlias=True, Color=NAU, Style=skia.Paint.kStroke_Style, StrokeWidth=10))
 c.restore()
-chu_vien(c, '3 VÁN LIỀN?!', 540, 440, 140, 0xFFFFD43B, w=880, nghieng=-3)
+chu_vien(c, 'NHÀ ÔNG SÁU', 540, 440, 140, 0xFFFFD43B, w=860, nghieng=-3)
 
-# thẻ Elsu x3 góc phải
-el = anh('elsu-splash.webp')
-the = skia.Rect.MakeXYWH(690, 1440, 330, 330)
-c.save(); c.rotate(6, the.centerX(), the.centerY())
-c.clipRRect(skia.RRect.MakeRectXY(the, 28, 28), doAntiAlias=True)
-sw, sh = el.width(), el.height(); k = max(330 / sw, 330 / sh)
-c.drawImageRect(el, skia.Rect.MakeXYWH(the.centerX() - sw * k / 2, the.centerY() - sh * k / 2, sw * k, sh * k),
-                skia.SamplingOptions(skia.FilterMode.kLinear))
+# nhãn "HỘI ĂN LẸ" đóng xéo dưới
+c.save(); c.rotate(-8, 540, 1740)
+r = skia.Rect.MakeXYWH(170, 1650, 740, 170)
+c.drawRoundRect(r, 30, 30, skia.Paint(AntiAlias=True, Color=0xFF2F7FD0))
+c.drawRoundRect(r, 30, 30, skia.Paint(AntiAlias=True, Color=NAU, Style=skia.Paint.kStroke_Style, StrokeWidth=10))
 c.restore()
-c.save(); c.rotate(6, the.centerX(), the.centerY())
-c.drawRoundRect(the, 28, 28, skia.Paint(AntiAlias=True, Color=0xFFFFFFFF, Style=skia.Paint.kStroke_Style, StrokeWidth=14))
-c.drawRoundRect(the, 28, 28, skia.Paint(AntiAlias=True, Color=NAU, Style=skia.Paint.kStroke_Style, StrokeWidth=4))
-c.restore()
-c.drawCircle(990, 1450, 78, skia.Paint(AntiAlias=True, Color=0xFFD7262E))
-c.drawCircle(990, 1450, 78, skia.Paint(AntiAlias=True, Color=NAU, Style=skia.Paint.kStroke_Style, StrokeWidth=8))
-chu_vien(c, 'x3', 990, 1480, 84, 0xFFFFFFFF)
-
-# con dấu DEFEAT x2 đóng xéo góc trái dưới
-c.save(); c.rotate(-12, 330, 1620)
-r = skia.Rect.MakeXYWH(40, 1530, 580, 180)
-c.drawRoundRect(r, 24, 24, skia.Paint(AntiAlias=True, Color=0xF2FFF8EE))
-c.drawRoundRect(r, 24, 24, skia.Paint(AntiAlias=True, Color=0xFFD7262E, Style=skia.Paint.kStroke_Style, StrokeWidth=16))
-c.drawRoundRect(r.makeInset(22, 22), 14, 14, skia.Paint(AntiAlias=True, Color=0xFFD7262E, Style=skia.Paint.kStroke_Style, StrokeWidth=5))
-c.restore()
-chu_vien(c, 'DEFEAT x2', 330, 1660, 120, 0xFFD7262E, vien=0xFFFFF8EE, w=500, nghieng=-12)
+chu_vien(c, 'HỘI ĂN LẸ!', 540, 1790, 130, 0xFFFFFFFF, w=640, nghieng=-8)
 
 out = os.path.join(DIR, 'thumbnail-01.png')
 s.makeImageSnapshot().save(out, skia.kPNG)
