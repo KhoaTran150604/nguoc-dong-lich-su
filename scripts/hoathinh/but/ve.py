@@ -47,10 +47,12 @@ LOP = [
     ('tai_noi', vn.tai_noi),
     ('sung_yeu', bp.sung_yeu),
     ('tram', bp.tram_xuong),
+    ('sung', bp.sung_rong),                         # sừng rồng (Long Vương) – sau vành miện
     ('mien', bp.mien_phuong),
     ('vong_tran', bp.vong_tran),
     ('mu', bp.mu),
     ('rau', bp.rau_quai_non),
+    ('rau_rong', bp.rau_rong),                      # 2 sợi râu rồng dài từ mép
     ('mat', bp.mat),
     ('mat_vn', bp.mat_vn),
     ('mat_ct', vn.mat_ct),

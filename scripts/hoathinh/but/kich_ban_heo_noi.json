@@ -1,0 +1,24 @@
+{
+  "ten": "heo-anh-noi",
+  "khung": [1280, 720],
+  "fps": 24,
+  "dat": 0.80,
+  "nhac": true,
+  "canh": [
+    {
+      "nen": {"kieu": "anh", "file": "du-an/tay-du-ky/_ref/nen_danh_nhau.png", "cam": "kenburns", "zoom": 1.1},
+      "dur": 3.2,
+      "loi": "A Di Đà Phật! Lão Trư giờ biết mở miệng nói rồi nhé!",
+      "nguoi": "bat",
+      "nhan_vat": {
+        "ngo-khong": {"x": 0.22, "h": 190, "bc": "ngac", "mi": "o"},
+        "bat-moi":   {"x": 0.56, "h": 250, "anh": "du-an/tay-du-ky/_ref/bat-moi.png",
+                      "mieng_anh": {"x": 0.50, "y": 0.52, "w": 0.115}}
+      },
+      "dong_tac": [
+        {"lam": "idle", "nv": "ngo-khong", "lac": 4},
+        {"lam": "noi", "nv": "bat-moi", "bob": 2}
+      ]
+    }
+  ]
+}

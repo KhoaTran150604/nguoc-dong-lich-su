@@ -66,7 +66,8 @@ def sprite(ma, bc='hien', mi='cuoi', h=460, flip=False, drop=()):
     key = (ma, bc, mi, h, flip, drop)
     if key in _cache:
         return _cache[key]
-    NV = V.nap(ma); NV['mat']['bieu_cam'] = bc; NV['mat']['mieng'] = mi
+    NV = V.nap(ma)
+    if 'mat' in NV: NV['mat']['bieu_cam'] = bc; NV['mat']['mieng'] = mi
     for dk in drop:
         NV.pop(dk, None)
     tmp = os.path.join(WORK, '_%s_%s_%s.png' % (ma, bc, mi))

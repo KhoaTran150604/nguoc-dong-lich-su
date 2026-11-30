@@ -163,6 +163,11 @@ def ve_mat(B, S, cx, cy, w, h):
         elif kieu == 'hip':
             pa = skia.Path(); pa.moveTo(ex - rx, ey + ry * 0.2); pa.quadTo(ex, ey - ry * 0.9, ex + rx, ey + ry * 0.2)
             c.drawPath(pa, net(L * 1.1))
+        elif M.get('mat_chi'):   # mắt hột nhãn nhỏ (dì Năm) – khác mắt to của Má
+            c.drawPath(oval(ex + rx * nhin * 0.3, ey + ry * 0.1, rx * 0.42, ry * 0.5), to(0xFF2A1E1A))
+            c.drawCircle(ex + rx * nhin * 0.3 - rx * 0.12, ey - ry * 0.05, rx * 0.12, to(TRANG))
+            if kieu in ('tron',) and M.get('dong_tu', 0.42) < 0.3:   # ngạc nhiên: thêm vòng mí
+                c.drawPath(oval(ex, ey + ry * 0.1, rx * 0.62, ry * 0.7), net(L * 0.7))
         else:
             c.drawPath(oval(ex, ey, rx, ry), to(TRANG)); c.drawPath(oval(ex, ey, rx, ry), net(L * 0.8))
             px = ex + rx * nhin
@@ -196,7 +201,7 @@ def ve_mat(B, S, cx, cy, w, h):
             pa.moveTo(ex - s * rx * 0.9, yb - h * 0.035); pa.quadTo(ex, yb - h * 0.01, ex + s * rx * 0.9, yb + h * 0.02)
         else:
             pa.moveTo(ex - rx * 0.9, yb + h * 0.02); pa.quadTo(ex, yb - h * 0.03, ex + rx * 0.9, yb + h * 0.02)
-        c.drawPath(pa, net(L * 1.3, M.get('mau_may', NET)))
+        c.drawPath(pa, net(L * (2.6 if M.get('may_ram') else 1.3), M.get('mau_may', NET)))
         # má hồng
         c.drawPath(oval(ex + s * w * 0.08, ey + ry + h * 0.07, w * 0.07, h * 0.035), to(0x55EF6F6F))
         # nếp nhăn đuôi mắt
@@ -209,6 +214,12 @@ def ve_mat(B, S, cx, cy, w, h):
             c.drawLine(cx - w * 0.12, y, cx + w * 0.12, y, net(L * 0.6, toi(da, 0.65)))
     # mũi
     c.drawPath(oval(cx + w * 0.01, cy + h * 0.21, w * 0.028, h * 0.02), to(toi(da, 0.72)))
+    if M.get('not_ruoi'):   # nốt ruồi trên mép (dì Năm)
+        c.drawCircle(cx + w * 0.15, cy + h * 0.25, w * 0.022, to(0xFF3A2A22))
+    if M.get('bong_tai'):
+        for s in (-1, 1):
+            bx, by = cx + s * w * 0.49, cy + h * 0.20
+            c.drawCircle(bx, by, w * 0.04, to(0xFFE8B83A)); c.drawCircle(bx, by, w * 0.04, net(L * 0.7))
     # ria mép
     if M.get('ria'):
         pa = skia.Path(); pa.moveTo(cx, cy + h * 0.25)
@@ -273,6 +284,15 @@ def ve_mat(B, S, cx, cy, w, h):
         for s in (-1, 1):
             ex = cx + s * dx
             c.drawLine(ex + s * rx * 0.3, ey + ry * 0.9, ex + s * rx * 0.4, ey + ry * 2.6, net(L * 1.6, 0xFF7CC4EC))
+    if M.get('mi_do'):   # khóc nén: viền mi dưới đỏ (mảng phẳng) + giọt nước đọng khoé mắt, chưa rơi
+        for s in (-1, 1):
+            ex = cx + s * dx
+            mi = skia.Path(); mi.addArc(skia.Rect.MakeLTRB(ex - rx * 1.05, ey - ry * 0.7, ex + rx * 1.05, ey + ry * 1.15), 15, 150)
+            c.drawPath(mi, net(L * 1.5, 0xFFE0707A))
+            gx, gy = ex - s * rx * 0.75, ey + ry * 0.85
+            g = skia.Path(); g.moveTo(gx, gy - ry * 0.45); g.quadTo(gx + rx * 0.32, gy + ry * 0.05, gx, gy + ry * 0.18)
+            g.quadTo(gx - rx * 0.32, gy + ry * 0.05, gx, gy - ry * 0.45); g.close()
+            c.drawPath(g, to(0xFFA8DDF2)); c.drawPath(g, net(L * 0.6))
     if M.get('ria'):
         B.khoi(pa, 0xFF2A1F1C)
 
@@ -311,6 +331,26 @@ def toc_ma(B, cx, cy, w, h, col, truoc=True):
     p.quadTo(cx - w * 0.36, cy - h * 0.28, cx - w * 0.50, cy + h * 0.12); p.close()
     B.khoi(p, col)
     B.c.drawLine(cx - w * 0.30, cy - h * 0.40, cx - w * 0.12, cy - h * 0.45, net(B.L * 1.2, 0xFF55443F))
+
+
+def toc_di_nam(B, cx, cy, w, h, col, truoc=True):
+    """muối tiêu, rẽ ngôi GIỮA, hai mái ôm sát hai bên má, búi tròn thấp sau gáy (Má: rẽ lệch + kẹp càng cua)."""
+    if not truoc:
+        for sx in (-1, 1):
+            B.khoi(oval(cx + sx * w * 0.36, cy + h * 0.22, w * 0.20, h * 0.18), col)
+        return
+    nap = skia.Path(); nap.arcTo(skia.Rect.MakeLTRB(cx - w * 0.53, cy - h * 0.56, cx + w * 0.53, cy + h * 0.40), 180, 180, True)
+    nap.quadTo(cx + w * 0.30, cy - h * 0.34, cx, cy - h * 0.30); nap.quadTo(cx - w * 0.30, cy - h * 0.34, cx - w * 0.53, cy - h * 0.08)
+    nap.close(); B.khoi(nap, col)
+    for sx in (-1, 1):
+        p = skia.Path(); p.moveTo(cx, cy - h * 0.40)
+        p.quadTo(cx + sx * w * 0.50, cy - h * 0.40, cx + sx * w * 0.53, cy + h * 0.28)
+        p.lineTo(cx + sx * w * 0.42, cy + h * 0.24)
+        p.quadTo(cx + sx * w * 0.40, cy - h * 0.18, cx, cy - h * 0.30); p.close()
+        B.khoi(p, col)
+        for k in range(2):   # sợi bạc
+            B.c.drawLine(cx + sx * w * (0.12 + 0.14 * k), cy - h * (0.36 - 0.03 * k), cx + sx * w * (0.36 + 0.08 * k),
+                         cy - h * (0.12 - 0.12 * k), net(B.L * 0.9, 0xFFC9C2BA))
 
 
 def toc_ba(B, cx, cy, w, h, col, truoc=True):
@@ -369,7 +409,7 @@ def toc_cu(B, cx, cy, w, h, col, truoc=True):
     B.khoi(poly([(cx - w * 0.04, cy - h * 0.50), (cx + w * 0.02, cy - h * 0.66), (cx + w * 0.10, cy - h * 0.49)]), col, corner=3)
 
 
-TOC = dict(bao=toc_bao, ma=toc_ma, ba=toc_ba, ut=toc_ut, ngoai=toc_ngoai, cu=toc_cu)
+TOC = dict(bao=toc_bao, ma=toc_ma, di_nam=toc_di_nam, ba=toc_ba, ut=toc_ut, ngoai=toc_ngoai, cu=toc_cu)
 
 
 # =================================================================== tư thế tay
@@ -488,9 +528,12 @@ BIEU_CAM = {
     'buon': dict(mat='lo', nhin=0.0, may='lo', mieng='meu', nuoc_mat=True),
     'lau_ca': dict(mat='luom', nhin=0.45, may='nhuong', mieng='nhech'),
     'cuoi_guong': dict(mat='hip', may='lo', mieng='meo', mo_hoi=True),
+    'khoc_nen': dict(mat='lo', nhin=0.0, may='lo', mieng='meu', mi_do=True, dong_tu=0.36),   # tập 02: mím môi, mắt đỏ hoe
+    'cui_dau': dict(mat='lo', nhin=0.0, may='lo', mieng='meu', dong_tu=0.30),                 # buồn, không khóc (kèm dau_dy, nghieng)
 }
 TEN_BIEU_CAM = dict(thuong='Thường', vui='Vui', gian='Giận', so='Sợ', ngac_nhien='Ngạc nhiên',
-                    buon='Buồn', lau_ca='Láu cá', cuoi_guong='Cười gượng')
+                    buon='Buồn', lau_ca='Láu cá', cuoi_guong='Cười gượng',
+                    khoc_nen='Khóc nén', cui_dau='Cúi đầu')
 
 
 # =================================================================== NHÂN VẬT
@@ -520,6 +563,12 @@ NV = {
                   ao=dict(kieu='ba_ba', mau=0xFFEDEAE2), quan=dict(kieu='dai', mau=0xFF2E2B33),
                   dep=('kep', 0xFF8A6A4A), tay='quat', phu=['quat_nan'],
                   mat=dict(mat='hip', mieng='cuoi_hien', nhan=True, mau_may=0xFF9A928A)),
+    # ---------------- Bảo mặc đồng phục đi học (tập 02): áo trắng, quần tây xanh đậm, khăn quàng đỏ, dép quai hậu
+    'bao_hs': dict(ten='Bảo (đi học)', T=650, dau=2.9, hw=1.02, chan=0.36, a=0.27, b=0.40, bung=0.0, chi_w=0.030,
+                   da=0xFFE9B994, toc=('bao', 0xFF231C1A),
+                   ao=dict(kieu='thun', mau=0xFFF6F4EE), quan=dict(kieu='dai', mau=0xFF2E3F66),
+                   dep=('kep', 0xFF5A4433), tay='buong', phu=['khan_quang'],
+                   mat=dict(mat='tron', nhin=-0.15, mieng='cuoi_to')),
     # ---------------- nhân vật phụ (họ hàng bên nội)
     'sau': dict(ten='Chú Sáu', T=720, dau=3.0, hw=1.04, chan=0.33, a=0.29, b=0.47, bung=0.08, chi_w=0.032,
                 da=0xFFCF9A72, toc=('ba', 0xFF2A2220),
@@ -551,6 +600,13 @@ NV = {
                 ao=dict(kieu='thun', mau=0xFFF2C14E), quan=dict(kieu='short', mau=0xFF5A7FB5),
                 dep=('kep', 0xFFEF6F9A), tay='buong',
                 mat=dict(mat='tron', nhin=0.0, mieng='cuoi_hien', mi=True)),
+    # ---------------- tập 02: dì Năm đẩy xe bánh mì bán dạo ngang tiệm (đội nón lá: vẽ đè bằng ui/tap02.non_la)
+    'di_nam': dict(ten='Dì Năm (bánh mì)', T=660, dau=2.85, hw=1.16, chan=0.31, a=0.31, b=0.53, bung=0.14, chi_w=0.033,
+                   da=0xFFC48A5E, toc=('di_nam', 0xFF5E5650),
+                   ao=dict(kieu='ba_ba', mau=0xFF4F8A8B), quan=dict(kieu='dai', mau=0xFF2E2B33),
+                   dep=('kep', 0xFF6B4A3A), tay='buong',
+                   mat=dict(mat='tron', mieng='cuoi_hien', nhan=True, may='thuong', mat_chi=True, may_ram=True,
+                            not_ruoi=True, bong_tai=True, mau_may=0xFF4A403A)),
     'teo': dict(ten='Tèo', T=490, dau=2.5, hw=1.08, chan=0.30, a=0.30, b=0.46, bung=0.14, chi_w=0.037,
                 da=0xFFD9A57E, toc=('cu', 0xFF3A2A22),
                 ao=dict(kieu='ba_lo', mau=0xFF4FA3C7), quan=dict(kieu='short', mau=0xFFC0463E),
@@ -713,6 +769,13 @@ def ve_nv(c, ma, X, G, scale=1.0, L=5.5, tt=None):
         gau_bong(B, X, than_top + (day - than_top) * 0.55, cw * 2.0)
     if 'tui_bao_tu' in phu:
         tui_bao_tu(B, X, day - (day - than_top) * 0.10, b * 1.3)
+    if 'khan_quang' in phu:     # khăn quàng đỏ: nút thắt + 2 vạt
+        kq = than_top + (day - than_top) * 0.06
+        for s_, dx_ in ((-1, 0.10), (1, 0.16)):
+            B.khoi(poly([(X - a * 0.08, kq), (X + a * 0.10, kq), (X + s_ * a * dx_ + a * 0.04, kq + (day - than_top) * 0.42),
+                         (X + s_ * a * dx_ - a * 0.12, kq + (day - than_top) * 0.38)]), 0xFFD8352B)
+        B.khoi(poly([(X - a * 0.62, than_top - cw * 0.2), (X + a * 0.62, than_top - cw * 0.2), (X, kq + cw * 0.6)]), 0xFFD8352B)
+        B.khoi(oval(X, kq, cw * 0.75, cw * 0.6), 0xFFB82A22)
 
     # ---- tay
     for idx, (pa, pm, pb, hg, sau) in enumerate(tay):

@@ -1651,3 +1651,42 @@ def _mat_net(b, k, M, x, y, s, bc, da, ink):
         b.net([(x - rx * 0.55, yy), (x, yy + ry * 0.25), (x + rx * 0.55, yy)], 'ct', mt)
         b.net([(x + s * rx * 1.30, y - ry * 0.1 + j * ry * 0.40), (x + s * rx * 1.65, y + ry * 0.05 + j * ry * 0.40)],
               'ct', mt)
+
+
+# ═══════════════════════════ LONG VƯƠNG ═══════════════════════════
+def rau_rong(b, k, S):
+    """2 sợi RÂU RỒNG dài từ hai bên mép, vươn ngang rồi cong rủ xuống (góp vào bóng dáng – dang_phu).
+    rau_rong = dict(goc=[(dx, dy)×2], dai, cong, day)."""
+    Rr = S['rau_rong']
+    c = S['mau'].get('rau_rong', S['mau'].get('rau', '#E8E2D2'))
+    for (gx, gy), s in zip(Rr['goc'], (-1, 1)):
+        L, cg = Rr.get('dai', 1.1), Rr.get('cong', 0.55)
+        pts = _pts(k, [(gx, gy), (gx + s * L * 0.45, gy - 0.06), (gx + s * L * 0.85, gy + cg * 0.30),
+                       (gx + s * L * 0.98, gy + cg * 0.75), (gx + s * L * 0.82, gy + cg), (gx + s * L * 0.68, gy + cg * 0.86)])
+        d = Rr.get('day', 0.10)
+        soi = net_thuon(pts, k.r(d), k.r(d * 0.85), k.r(0.02)) - k.dau()     # mọc ra từ sau má
+        b.khoi(soi, c, 'ct', dang=False)
+        b.dang_phu.append(soi)
+
+
+def hot_ngoc(b, k, S):
+    """Hốt ngọc (Long Vương): thẻ ngọc dẹt, đầu trên bo tròn, đặt ở ĐỈNH trục chuẩn (cầm thấp, một tay)."""
+    V, m = S['vu_khi'], S['mau']
+    P0, L = _khung_truc(k)
+    h0 = V.get('ha', 0.55)
+    ngoc = m.get('ngoc_hot', '#9FD3C0')
+    dai = V.get('dai', 1.5)
+    w = V.get('rong', 0.16)
+    hx, hy, _ = k.tay()                                           # thẻ ngọc chạm bàn tay: tìm s gần tay nhất
+    sh = min((i * L / 60 for i in range(61)), key=lambda s_: math.hypot(P0(s_)[0] - hx, P0(s_)[1] - hy))
+    h0 = sh - dai * 0.85
+    the = thanh(P0(h0), P0(h0 + dai), k.r(w), bo=True)
+    b.khoi(the, ngoc)
+    with b.cat(the):
+        b.bong(the, toi(ngoc, 0.14), k.r(0.09), 0)
+        b.net([P0(h0 + 0.25, -0.04), P0(h0 + dai - 0.25, -0.04)], k.r(0.025), toi(ngoc, 0.25), thuon=False)
+    vang = m.get('vang', '#E2B13C')
+    b.khoi(thanh(P0(h0 + dai * 0.70), P0(h0 + dai * 0.78), k.r(w + 0.03), bo=False), vang, 'ct')
+
+
+VU_KHI_KIEU['hot'] = hot_ngoc

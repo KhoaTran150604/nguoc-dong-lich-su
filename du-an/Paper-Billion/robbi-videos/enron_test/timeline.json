@@ -1,0 +1,929 @@
+{
+ "fps": 30,
+ "audio": "audio/voice.wav",
+ "music": "dark",
+ "cast": {
+  "lay": {
+   "skin": "#e9c4a0",
+   "suit": "#243049",
+   "shirt": "#f4efe2",
+   "tie": "#b3283a",
+   "hair": "grey",
+   "glasses": true
+  },
+  "fastow": {
+   "skin": "#d9b382",
+   "suit": "#352b4a",
+   "shirt": "#f4efe2",
+   "tie": "#2a7a4a",
+   "hair": "short",
+   "hair_col": "#241a12"
+  },
+  "worker": {
+   "skin": "#e8b98f",
+   "suit": "#5f6a4e",
+   "shirt": "#d8d2c0",
+   "hair": "short",
+   "hair_col": "#43301e"
+  }
+ },
+ "shots": [
+  {
+   "id": "s01",
+   "lines": [
+    0,
+    0
+   ],
+   "duration": 5.045,
+   "set": {
+    "kind": "stage",
+    "spotX": 960
+   },
+   "grade": [
+    {
+     "color": "#ffb347",
+     "alpha": 0.22
+    }
+   ],
+   "cam": [
+    {
+     "t": 0,
+     "x": 960,
+     "y": 560,
+     "z": 1.0
+    },
+    {
+     "t": 4.0,
+     "x": 960,
+     "y": 600,
+     "z": 1.22
+    }
+   ],
+   "chars": [
+    {
+     "puppet": "lay",
+     "x": 960,
+     "y": 960,
+     "s": 1.3,
+     "mood": "happy",
+     "pose": "cheer",
+     "face": 1,
+     "talk": true,
+     "speakAt": [
+      0.05,
+      4.965
+     ]
+    }
+   ],
+   "layers": [
+    {
+     "kind": "text",
+     "text": "MOST INNOVATIVE",
+     "x": 960,
+     "y": 170,
+     "size": 108,
+     "font": "brush",
+     "color": "#ffd24a",
+     "stroke": "#2a1a00",
+     "sw": 10,
+     "start": 0.3,
+     "in": "pop",
+     "hud": true
+    },
+    {
+     "kind": "stamp",
+     "text": "SIX YEARS RUNNING",
+     "x": 1430,
+     "y": 430,
+     "size": 64,
+     "color": "#2e9b3f",
+     "start": 1.6,
+     "in": "stamp",
+     "rot": -7,
+     "hud": true
+    }
+   ],
+   "fx": [
+    "confetti"
+   ]
+  },
+  {
+   "id": "s02",
+   "lines": [
+    1,
+    1
+   ],
+   "duration": 2.705,
+   "set": {
+    "kind": "city",
+    "time": "dusk",
+    "landmark": "skyscraper"
+   },
+   "cam": [
+    {
+     "t": 0,
+     "x": 960,
+     "y": 520,
+     "z": 1.0
+    },
+    {
+     "t": 3.4,
+     "x": 960,
+     "y": 600,
+     "z": 1.28
+    }
+   ],
+   "layers": [
+    {
+     "kind": "text",
+     "text": "ENRON",
+     "x": 960,
+     "y": 300,
+     "size": 150,
+     "font": "brush",
+     "color": "#f4efe2",
+     "stroke": "#10131c",
+     "sw": 12,
+     "start": 0.4,
+     "in": "slideD",
+     "hud": true
+    },
+    {
+     "kind": "text",
+     "text": "HOUSTON, TEXAS",
+     "x": 300,
+     "y": 1010,
+     "size": 46,
+     "font": "hand",
+     "color": "#fff",
+     "stroke": "#000",
+     "sw": 5,
+     "box": {
+      "fill": "#1a2a4a",
+      "stroke": "#fff",
+      "pad": 14
+     },
+     "start": 1.0,
+     "in": "slideL",
+     "hud": true
+    }
+   ],
+   "fx": [
+    "bokeh"
+   ]
+  },
+  {
+   "id": "s03",
+   "lines": [
+    2,
+    2
+   ],
+   "duration": 4.245,
+   "type": "numbers",
+   "paper": "#0d1b12",
+   "objects": [
+    {
+     "kind": "cash",
+     "x": 960,
+     "y": 1000,
+     "rows": 3,
+     "s": 1.0
+    }
+   ],
+   "items": [
+    {
+     "text": "PEAK SHARE PRICE",
+     "x": 960,
+     "y": 220,
+     "size": 70,
+     "font": "hand",
+     "color": "#bfe8c8",
+     "start": 0.2
+    },
+    {
+     "counter": {
+      "from": 0,
+      "to": 90,
+      "fmt": "plain",
+      "dur": 1.5
+     },
+     "x": 960,
+     "y": 560,
+     "size": 300,
+     "color": "#3ddc84",
+     "glow": 18,
+     "start": 0.4
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "lines": [
+    3,
+    3
+   ],
+   "duration": 1.915,
+   "set": {
+    "kind": "trading",
+    "mood": "green"
+   },
+   "cam": [
+    {
+     "t": 0,
+     "x": 960,
+     "y": 540,
+     "z": 1.0
+    },
+    {
+     "t": 3.4,
+     "x": 900,
+     "y": 560,
+     "z": 1.2
+    }
+   ],
+   "chars": [
+    {
+     "puppet": "fastow",
+     "x": 640,
+     "y": 1000,
+     "s": 1.28,
+     "mood": "grin",
+     "pose": "present",
+     "face": 1,
+     "talk": true,
+     "speakAt": [
+      0.05,
+      1.835
+     ]
+    },
+    {
+     "puppet": "lay",
+     "x": 1360,
+     "y": 1000,
+     "s": 1.1,
+     "mood": "happy",
+     "pose": "clap",
+     "face": -1
+    }
+   ],
+   "layers": [
+    {
+     "kind": "text",
+     "text": "WALL STREET LOVES ENRON",
+     "x": 960,
+     "y": 150,
+     "size": 68,
+     "font": "brush",
+     "color": "#fff",
+     "stroke": "#0c3b1e",
+     "sw": 9,
+     "start": 0.4,
+     "in": "slideL",
+     "hud": true
+    },
+    {
+     "kind": "cash",
+     "x": 1500,
+     "y": 1040,
+     "rows": 2,
+     "s": 0.7,
+     "in": "drop",
+     "start": 0.8
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "lines": [
+    4,
+    4
+   ],
+   "duration": 3.965,
+   "type": "card",
+   "text": "But a secret was hiding in the books.",
+   "size": 104,
+   "tin": "flash"
+  },
+  {
+   "id": "s06",
+   "lines": [
+    5,
+    5
+   ],
+   "duration": 3.925,
+   "set": {
+    "kind": "office",
+    "time": "night",
+    "calendar": "FY 2000"
+   },
+   "cam": [
+    {
+     "t": 0,
+     "x": 960,
+     "y": 540,
+     "z": 1.0
+    },
+    {
+     "t": 4.0,
+     "x": 780,
+     "y": 580,
+     "z": 1.3
+    }
+   ],
+   "chars": [
+    {
+     "puppet": "fastow",
+     "x": 660,
+     "y": 960,
+     "s": 1.3,
+     "mood": "smug",
+     "pose": "think",
+     "face": 1,
+     "talk": true,
+     "speakAt": [
+      0.05,
+      3.845
+     ]
+    }
+   ],
+   "layers": [
+    {
+     "kind": "doc",
+     "x": 1320,
+     "y": 540,
+     "w": 440,
+     "header": "EARNINGS REPORT",
+     "rows": [
+      {
+       "text": "Revenue this year",
+       "gray": true
+      },
+      {
+       "text": "PROFIT: NOT YET EARNED",
+       "hl": true
+      },
+      {
+       "text": "Signed off",
+       "gray": true,
+       "w": 0.7
+      }
+     ],
+     "cps": 26,
+     "start": 0.6,
+     "in": "slideR",
+     "hud": true
+    },
+    {
+     "kind": "stamp",
+     "text": "FAKE PROFIT",
+     "x": 1320,
+     "y": 760,
+     "size": 72,
+     "color": "#d9322e",
+     "start": 2.4,
+     "in": "stamp",
+     "rot": -8,
+     "hud": true
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "lines": [
+    6,
+    6
+   ],
+   "duration": 4.13,
+   "set": {
+    "kind": "vault",
+    "time": "night"
+   },
+   "cam": [
+    {
+     "t": 0,
+     "x": 960,
+     "y": 540,
+     "z": 1.0
+    },
+    {
+     "t": 4.0,
+     "x": 1040,
+     "y": 580,
+     "z": 1.25
+    }
+   ],
+   "chars": [
+    {
+     "puppet": "fastow",
+     "x": 560,
+     "y": 980,
+     "s": 1.22,
+     "mood": "smug",
+     "pose": "point",
+     "face": 1,
+     "talk": true,
+     "speakAt": [
+      0.05,
+      4.05
+     ]
+    }
+   ],
+   "layers": [
+    {
+     "kind": "text",
+     "text": "HIDDEN DEBT",
+     "x": 1330,
+     "y": 300,
+     "size": 96,
+     "font": "brush",
+     "color": "#ff5a5a",
+     "stroke": "#2a0000",
+     "sw": 10,
+     "start": 0.4,
+     "in": "pop",
+     "hud": true
+    },
+    {
+     "kind": "text",
+     "text": "secret shell companies",
+     "x": 1330,
+     "y": 430,
+     "size": 48,
+     "font": "hand",
+     "color": "#fff",
+     "stroke": "#000",
+     "sw": 5,
+     "start": 1.2,
+     "in": "slideR",
+     "hud": true
+    },
+    {
+     "kind": "stamp",
+     "text": "OFF THE BOOKS",
+     "x": 1330,
+     "y": 640,
+     "size": 60,
+     "color": "#d9322e",
+     "start": 2.6,
+     "in": "stamp",
+     "rot": -6,
+     "hud": true
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "lines": [
+    7,
+    7
+   ],
+   "duration": 1.965,
+   "type": "numbers",
+   "paper": "#1a1410",
+   "objects": [
+    {
+     "kind": "fire",
+     "x": 960,
+     "y": 920,
+     "s": 1.6
+    }
+   ],
+   "items": [
+    {
+     "text": "ON PAPER: GOLDEN",
+     "x": 960,
+     "y": 250,
+     "size": 92,
+     "color": "#ffd24a",
+     "glow": 16,
+     "start": 0.3
+    },
+    {
+     "text": "IN TRUTH: DROWNING",
+     "x": 960,
+     "y": 430,
+     "size": 88,
+     "color": "#ff5a5a",
+     "glow": 14,
+     "start": 1.3
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "lines": [
+    8,
+    8
+   ],
+   "duration": 5.02,
+   "tin": "fog",
+   "set": {
+    "kind": "office",
+    "time": "night",
+    "calendar": "2001"
+   },
+   "cam": [
+    {
+     "t": 0,
+     "x": 960,
+     "y": 540,
+     "z": 1.05
+    },
+    {
+     "t": 3.8,
+     "x": 960,
+     "y": 560,
+     "z": 1.2
+    }
+   ],
+   "layers": [
+    {
+     "kind": "calendar",
+     "x": 600,
+     "y": 460,
+     "steps": [
+      {
+       "at": 0.2,
+       "m": "FY",
+       "d": "00"
+      },
+      {
+       "at": 1.0,
+       "m": "20",
+       "d": "01"
+      }
+     ],
+     "in": "pop",
+     "hud": true
+    },
+    {
+     "kind": "text",
+     "text": "THE TRUTH LEAKS OUT",
+     "x": 1300,
+     "y": 400,
+     "size": 72,
+     "font": "brush",
+     "color": "#fff",
+     "stroke": "#10131c",
+     "sw": 9,
+     "start": 1.4,
+     "in": "slideR",
+     "hud": true
+    }
+   ],
+   "fx": [
+    "dust"
+   ]
+  },
+  {
+   "id": "s10",
+   "lines": [
+    9,
+    9
+   ],
+   "duration": 4.24,
+   "type": "numbers",
+   "paper": "#190d0d",
+   "objects": [
+    {
+     "kind": "cash",
+     "x": 960,
+     "y": 1010,
+     "rows": 3,
+     "s": 0.95
+    },
+    {
+     "kind": "fire",
+     "onCash": true,
+     "x": 960,
+     "s": 1.4
+    }
+   ],
+   "items": [
+    {
+     "text": "ONE QUARTER",
+     "x": 960,
+     "y": 200,
+     "size": 66,
+     "font": "hand",
+     "color": "#f3c0c0",
+     "start": 0.2
+    },
+    {
+     "counter": {
+      "from": 0,
+      "to": -618,
+      "fmt": "M",
+      "dur": 1.6
+     },
+     "x": 960,
+     "y": 520,
+     "size": 260,
+     "color": "#ff4d4d",
+     "glow": 20,
+     "start": 0.5
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "lines": [
+    10,
+    10
+   ],
+   "duration": 3.645,
+   "type": "market",
+   "market": {
+    "n": 150,
+    "from": 90,
+    "to": 0,
+    "fmt": "plain",
+    "label": "ENRON STOCK"
+   },
+   "shake": [
+    {
+     "at": 2.4,
+     "dur": 0.8,
+     "amp": 12
+    }
+   ],
+   "layers": [
+    {
+     "kind": "text",
+     "text": "$90  >  UNDER $1",
+     "x": 960,
+     "y": 1000,
+     "size": 70,
+     "font": "brush",
+     "color": "#fff",
+     "stroke": "#2a0000",
+     "sw": 9,
+     "start": 1.6,
+     "in": "pop",
+     "hud": true
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "lines": [
+    11,
+    11
+   ],
+   "duration": 3.46,
+   "set": {
+    "kind": "street",
+    "time": "night",
+    "sign": "BANKRUPT"
+   },
+   "cam": [
+    {
+     "t": 0,
+     "x": 960,
+     "y": 540,
+     "z": 1.0
+    },
+    {
+     "t": 3.6,
+     "x": 1000,
+     "y": 600,
+     "z": 1.25
+    }
+   ],
+   "layers": [
+    {
+     "kind": "calendar",
+     "x": 540,
+     "y": 440,
+     "steps": [
+      {
+       "at": 0.2,
+       "m": "DEC",
+       "d": "2"
+      }
+     ],
+     "in": "pop",
+     "hud": true
+    },
+    {
+     "kind": "stamp",
+     "text": "BANKRUPT",
+     "x": 1300,
+     "y": 460,
+     "size": 120,
+     "color": "#d9322e",
+     "start": 1.2,
+     "in": "stamp",
+     "rot": -8,
+     "hud": true
+    }
+   ],
+   "fx": [
+    "dust"
+   ]
+  },
+  {
+   "id": "s13",
+   "lines": [
+    12,
+    12
+   ],
+   "duration": 4.01,
+   "type": "numbers",
+   "paper": "#14100c",
+   "objects": [
+    {
+     "kind": "fire",
+     "x": 960,
+     "y": 930,
+     "s": 1.3
+    }
+   ],
+   "items": [
+    {
+     "text": "BIGGEST COLLAPSE IN U.S. HISTORY",
+     "x": 960,
+     "y": 220,
+     "size": 58,
+     "font": "hand",
+     "color": "#f3d6b0",
+     "start": 0.2
+    },
+    {
+     "counter": {
+      "from": 0,
+      "to": -63,
+      "fmt": "B",
+      "dur": 1.6
+     },
+     "x": 960,
+     "y": 560,
+     "size": 280,
+     "color": "#ff4d4d",
+     "glow": 20,
+     "start": 0.5
+    }
+   ]
+  },
+  {
+   "id": "s14",
+   "lines": [
+    13,
+    13
+   ],
+   "duration": 4.16,
+   "set": {
+    "kind": "street",
+    "time": "night"
+   },
+   "cam": [
+    {
+     "t": 0,
+     "x": 960,
+     "y": 560,
+     "z": 1.0
+    },
+    {
+     "t": 4.0,
+     "x": 900,
+     "y": 580,
+     "z": 1.18
+    }
+   ],
+   "crowd": {
+    "x0": 300,
+    "y0": 1000,
+    "dx": 150,
+    "dy": 46,
+    "cols": 6,
+    "rows": 2,
+    "s": 0.5,
+    "char": {
+     "puppet": "worker",
+     "mood": "sad"
+    }
+   },
+   "chars": [
+    {
+     "puppet": "worker",
+     "x": 1300,
+     "y": 1000,
+     "s": 1.1,
+     "mood": "sad",
+     "pose": "idle",
+     "face": -1,
+     "talk": true,
+     "speakAt": [
+      0.05,
+      4.08
+     ]
+    }
+   ],
+   "layers": [
+    {
+     "kind": "stamp",
+     "text": "20,000 JOBS LOST",
+     "x": 960,
+     "y": 200,
+     "size": 80,
+     "color": "#d9322e",
+     "start": 0.5,
+     "in": "stamp",
+     "rot": -4,
+     "hud": true
+    },
+    {
+     "kind": "text",
+     "text": "savings gone",
+     "x": 960,
+     "y": 330,
+     "size": 52,
+     "font": "hand",
+     "color": "#fff",
+     "stroke": "#000",
+     "sw": 5,
+     "start": 1.4,
+     "in": "fade",
+     "hud": true
+    }
+   ]
+  },
+  {
+   "id": "s15",
+   "lines": [
+    14,
+    14
+   ],
+   "duration": 3.685,
+   "set": {
+    "kind": "office",
+    "time": "red",
+    "calendar": "2002"
+   },
+   "cam": [
+    {
+     "t": 0,
+     "x": 960,
+     "y": 540,
+     "z": 1.05
+    },
+    {
+     "t": 3.6,
+     "x": 960,
+     "y": 560,
+     "z": 1.22
+    }
+   ],
+   "layers": [
+    {
+     "kind": "text",
+     "text": "ARTHUR ANDERSEN",
+     "x": 960,
+     "y": 300,
+     "size": 86,
+     "font": "brush",
+     "color": "#fff",
+     "stroke": "#2a0000",
+     "sw": 10,
+     "start": 0.3,
+     "in": "pop",
+     "hud": true
+    },
+    {
+     "kind": "stamp",
+     "text": "AUDITOR DESTROYED",
+     "x": 960,
+     "y": 560,
+     "size": 78,
+     "color": "#d9322e",
+     "start": 1.4,
+     "in": "stamp",
+     "rot": -6,
+     "hud": true
+    }
+   ],
+   "fx": [
+    {
+     "kind": "sparks",
+     "at": [
+      960,
+      760
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s16",
+   "lines": [
+    15,
+    15
+   ],
+   "duration": 4.455,
+   "type": "card",
+   "text": "When the numbers look too clean, read the fine print.",
+   "by": "word",
+   "tin": "flash"
+  }
+ ],
+ "soundtrack": "audio/soundtrack.wav"
+}

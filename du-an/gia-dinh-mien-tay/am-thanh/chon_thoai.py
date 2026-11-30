@@ -1,18 +1,20 @@
 """Chấm độ rõ các bản thoại bằng Whisper (so chữ nghe được với câu chuẩn), chọn bản tốt nhất → thoai-01/<mã>.wav
-    python chon_thoai.py   (chạy sau tao_thoai_01.py)
+    python chon_thoai.py [thoai-02]   (chạy sau tao_thoai_01.py)
 """
 import difflib
 import glob
 import json
 import os
 import shutil
+import sys
 import numpy as np
 import soundfile as sf
 from scipy.signal import resample_poly
 from faster_whisper import WhisperModel
 
 DIR = os.path.dirname(os.path.abspath(__file__))
-TAKES = os.path.join(DIR, 'thoai-01', 'takes')
+THU = sys.argv[1] if len(sys.argv) > 1 else 'thoai-01'
+TAKES = os.path.join(DIR, THU, 'takes')
 CHUAN = json.load(open(os.path.join(TAKES, 'chuan.json'), encoding='utf-8'))
 
 
@@ -35,6 +37,6 @@ for ma, chuan in CHUAN.items():
         if tot is None or diem > tot[0]:
             tot = (diem, f, nghe)
     if tot:
-        shutil.copy(tot[1], os.path.join(DIR, 'thoai-01', ma + '.wav'))
+        shutil.copy(tot[1], os.path.join(DIR, THU, ma + '.wav'))
         bao_cao.append(f'{ma:14s} {tot[0]:.2f}  nghe: {tot[2].strip()}')
 print('\n'.join(bao_cao))

@@ -103,9 +103,55 @@ Bước 3 – **loudnorm 2 lượt** (1 lượt cho đoạn ngắn nhiều kho�
 Bước 4 – ghép vào video: `ffmpeg -i video.mp4 -i mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest out.mp4`.
 → Thực tế nên viết script Python đọc timeline JSON (ai nói câu nào lúc mấy giây) rồi sinh lệnh trên.
 
+## 6. Đo so với kênh mẫu Hẻm Chibi (29/11, video OODS1bNpiWs "11 giờ đêm bị vợ đuổi…", 57s)
+Đo bằng faster-whisper (small) + pyin, cùng cách cho cả 2 bản (script tạm `do_mau.py`: chép lời, tốc độ âm tiết/giây, cao độ, độ lên xuống).
+| Chỉ số | Hẻm Chibi | Hội ăn lẹ |
+|---|---|---|
+| Whisper chép đúng | gần như đúng hết | sai nhiều: "mắc nghẹn"→"mất nhẹm", "Quýnh nó đi tụi bây"→"Quên hỡi đi cụi bay", "Á bớ người ta…"→"À, đúng người ta…", 4 đứa đồng thanh "En su hả" không nhận ra |
+| Tốc độ | 2.3–4.2 âm tiết/s (TB ~3.2) | Bảo 4.0–4.9 (quá nhanh, do atempo 1.12) |
+| Số câu / nhịp | 10 câu/57s, mỗi câu 3–5s, có nghỉ 1–3s giữa câu | 14+ câu/55s, câu ngắn 1–2s, sát nhau |
+| Độ lên xuống giọng | ~14–36 nửa cung (diễn cường điệu) | Bảo 8–15 |
+| Dải cao độ các vai | rải 111→369 Hz, mỗi vai một tầng rõ | tụi nhỏ dồn 243–288 Hz |
+| Độ lớn | −14 LUFS | −14.8 LUFS (không phải lỗi) |
+→ Đích: nói chậm ~3 âm tiết/s, câu dài hơn + có khoảng nghỉ, không đồng thanh nhiều người, mỗi vai một tầng cao độ cách nhau, diễn cường điệu hơn.
+
+## 7. Thử Gemini TTS (29/11) – nghe "người" hơn VieNeu rõ rệt
+- Script: `am-thanh/thu_gemini_tts.py <mã> "<câu>" "<mô tả>" <voice> <model>` → `thu-gemini/`. Key lấy như `scripts/hoathinh/gemini_nv.py`.
+- **Chốt Bảo = giọng Achird**, model `gemini-2.5-flash-preview-tts`, mô tả "Giọng SÀI GÒN – MIỀN NAM rõ ràng (KHÔNG Bắc, KHÔNG Trung/Huế/Quảng): dấu hỏi và dấu ngã đọc giống nhau, 'v' đọc gần 'd'…". Thiếu dòng này → ra giọng hơi miền Trung.
+- 3.1 Flash và giọng Fenrir: cao quá. Pro: gói free không có (429). Free ≈ 8 lượt thành công/ngày, quota tính lại 0h giờ Mỹ (~15h VN).
+- Nói thường thì Achird trầm như thanh niên (135 Hz). Có thể nâng +2…+4 nửa cung bằng rubberband formant=preserved (bản thử `so-sanh-achird-goc-2-3-4.mp3`).
+- **Clone Achird vào VieNeu** (`thu_clone_achird.py`, offline, không tốn lượt): giữ được âm sắc, câu thường ổn; nhưng câu la hét bị phẳng (lên xuống 9–11 nửa cung, Gemini 17) và từ tiếng Anh (rank, gank) bị đọc sai → câu diễn mạnh vẫn nên gọi Gemini.
+
+## 8. [ĐÃ THAY bằng mục 9 – giờ là dự phòng] Giọng nhân vật chính "Thanh" (29/11) – clone giọng người dùng thu
+- Nhân vật chính **đổi tên Bảo → Thanh** (từ tập sau; tập 01 đã đăng vẫn là Bảo).
+- Giọng mẫu: `am-thanh/nhan_vat_chinh/giong-thanh-mau.wav` (7.7s, người dùng tự thu, ồn nền −67 dB). File gốc điện thoại: `New Recording 87.m4a`.
+- Đã lưu vĩnh viễn trong VieNeu: `t.infer(cau, voice='Thanh', temperature=0.8)`. File lưu nằm trong venv (`site-packages/vieneu/assets/voices_v3_turbo.json`) → **cài lại vieneu là mất**, khi đó enroll lại:
+  `t.add_voice('Thanh', 'giong-thanh-mau.wav', save=True)`.
+- Người dùng chấp nhận: lâu lâu sai vài chữ / âm tiết kỳ. Cách giảm: tạo nhiều bản mỗi câu + chọn bằng Whisper (`chon_thoai.py`), temperature 0.8 (1.0 sai nhiều hơn), làm chậm ~10% (clone nói nhanh 4–6 âm tiết/s, mẫu 3.4), viết từ tiếng Anh theo cách đọc.
+- Clone đọc phẳng hơn mẫu (lên xuống 7–9 nửa cung, mẫu 9–21) → câu la/năn nỉ: thu thêm mẫu cảm xúc hoặc dùng Gemini.
+- Script thử: `am-thanh/thu_clone.py`, `nhan_vat_chinh/clone-thuong/tao.py`.
+
+## 9. ✅ CHỐT LẠI giọng "Thanh" (29/11, tối) – ElevenLabs "Nam - Southern (Mekong Delta)" (thay mục 8)
+- Người dùng nghe so 3 giọng nam (Nam Bến Tre, Cường – Southern Cinematic, clone VieNeu) → **chọn Nam Bến Tre** cho nhân vật chính Thanh.
+- ElevenLabs (qua MCP `elevenlabs`): `voice_id = CuHXftmpgrOVi0bH0sr3`, giọng thư viện cộng đồng, nam trẻ, miền Tây Bến Tre. Model `eleven_v4` (hỗ trợ thẻ diễn như `[laughs]`, `[shouting]`).
+- Câu thử: "Trời đất ơi, Má ơi! Bữa nay đám giỗ nhà ông Sáu…" (~8s, 111 credit) – flow `wUNFJtykAax17ZfdolxW`.
+- Chi phí: ~1 credit/ký tự. Gói hiện tại **Free 10.000 credit/tháng** (~10 phút thoại).
+- ⚠️ **Gói Free không cho dùng thương mại** (phải ghi nguồn, không bật kiếm tiền). Đăng lên kênh có kiếm tiền → cần gói **Starter** trở lên trước khi xuất bản.
+- Clone VieNeu `voice='Thanh'` (mục 8) giữ làm dự phòng offline.
+- ✅ **Giọng Má CHỐT (29/11): ElevenLabs "Lam Vy - Giọng nữ cảm xúc chân thật"** – `voice_id = BfchfKCM67ImGdaJ1smU`, nữ trung niên miền Nam, ấm, diễn cảm. Model `eleven_v4`. Câu thử: "Cái thằng này! Ăn thì lẹ…" (94 credit) – flow `SbQ2g0Od9ceLt0ZvfNGA`.
+- File mẫu đã lưu: `am-thanh/elevenlabs/thanh-nam-bentre-mau.mp3`, `am-thanh/elevenlabs/ma-lam-vy-mau.mp3` (128 kbps, 44.1 kHz, mono).
+- **Quy trình thoại:** người dùng đưa thoại cách nhau bởi `|` (vd `Thanh: ... | Má: ...`). Mỗi câu tạo 1 bản trên ElevenLabs bằng giọng của vai đó, rồi tự tải về `am-thanh/elevenlabs/<tập>/NN-<vai>.mp3` (link tải hết hạn sau ~3 tiếng), rồi ghép vào video (lip-sync `mo_mieng.py`, mix −14 LUFS).
+  - Đã nghe và loại: Nhi Mekong Delta (`Xq6JCnPKC1WM8ONUXMCJ`, quá trẻ), Phương Loan (`EMReIZ5lTnliUU7kH10X`).
+
 ## ❓ Câu hỏi còn mở
 1. Người dùng nghe mẫu `am-thanh/nghe-thu/` và chọn: giọng Má (1 trong 4), Bảo (Adam/Thái Sơn), Ba (Đức Trí/Minh Triết), Út.
 2. Giọng con nít bằng pitch-shift có chấp nhận được không, hay thu giọng người thật (có đồng ý) rồi clone?
 3. Có dùng nhạc nền không, hay chỉ SFX + tiếng không khí?
 4. Ai tải SFX về `am-thanh/sfx/` (Pixabay cần bấm tải tay trên web).
 5. Có cần câu chốt kiểu "tiếng cười khán giả" (laugh track) không – sitcom VN ít dùng.
+
+## 10. Tập 02 bản 3 (30/11) – thoại ElevenLabs đủ vai
+- Flow ElevenLabs: `QtzvIaCXq1MAz3EZfweS`. File gốc `am-thanh/elevenlabs/tap02/NN_<vai>.mp3` → cắt lặng + tăng tốc (Má `atempo=1.12`, còn lại 1.08) ở `am-thanh/thoai-02v3/*.wav`.
+- Giao vai: Thanh = Nam Bến Tre (`CuHXftmpgrOVi0bH0sr3`) · Má = Lam Vy (`BfchfKCM67ImGdaJ1smU`) · **dì Năm bánh mì = Phương Loan** (`EMReIZ5lTnliUU7kH10X`, nữ trung niên, khác hẳn Má) · **bé Út = Thảo – Sweet Southern Girl** (`cn9QbYLDiF52pxTcyPCR`). Chờ người dùng nghe duyệt dì Năm + Út.
+- Gói Free giới hạn số lượt tạo mỗi phút: tạo khoảng 15 câu liền thì bị chặn, phải chờ 1 phút rồi tạo tiếp.
+- Dựng: `video/doi_dep_cho_ma_v3.py` (câu thiếu file tự bỏ qua; thêm file vào là render lại).

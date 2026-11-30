@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lão Hạc & Cậu Vàng</title>
+<style>
+:root { --bg: #f7f3e8; --fg: #222; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #1e1c18; --fg: #eee; } }
+:root[data-theme="dark"] { --bg: #1e1c18; --fg: #eee; }
+body {
+  margin: 0; min-height: 100vh; background: var(--bg); color: var(--fg);
+  font-family: system-ui, sans-serif; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; padding: 16px; box-sizing: border-box;
+}
+canvas { max-width: 100%; height: auto; display: block; border-radius: 8px; }
+button {
+  margin-top: 12px; padding: 8px 16px; font-size: 15px; border-radius: 6px;
+  border: 1px solid currentColor; background: transparent; color: inherit; cursor: pointer;
+}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<button id="btn" type="button">Tạm dừng</button>
+<script>
+const SRC = "lao-hac-cau-vang.webp";
+const img = new Image();
+img.src = SRC;
+img.onload = start;
+img.onerror = () => {
+  document.body.insertAdjacentHTML("beforeend", "<p>Không tải được ảnh: " + SRC + "</p>");
+};
+
+function start() {
+  const W = img.naturalWidth, H = img.naturalHeight;
+
+  // Bản gốc (không vẽ gì thêm) để cắt vùng chuyển động
+  const base = document.createElement("canvas");
+  base.width = W; base.height = H;
+  const bctx = base.getContext("2d");
+  bctx.drawImage(img, 0, 0);
+
+  const c = document.getElementById("c");
+  c.width = W; c.height = H;
+  const ctx = c.getContext("2d");
+
+  // Màu nền và màu mặt (ước lượng từ ảnh; không đọc pixel để tránh lỗi khi mở file trực tiếp)
+  const BG = "#f7f3e8";
+  const FACE = "#ffffff";
+
+  // Vùng cậu Vàng (x, y, rộng, cao) – chỉ phần đầu/thân bên phải để tránh lấn sang lão Hạc
+  const DOG = [700, 345, 140, 230];
+  // Mắt lão Hạc (tọa độ ước lượng, chỉnh lại nếu lệch)
+  const EYES = [[663, 305], [742, 318]];
+
+  // Vẽ lại một vùng, dịch lệch dx, dy
+  function shiftRegion(r, dx, dy) {
+    ctx.fillStyle = BG;
+    ctx.fillRect(r[0], r[1], r[2], r[3]);
+    ctx.drawImage(base, r[0], r[1], r[2], r[3], r[0] + dx, r[1] + dy, r[2], r[3]);
+  }
+
+  function blink() {
+    // Mắt nhắm: phủ màu mặt lên mắt, vẽ một vạch ngang
+    for (const [ex, ey] of EYES) {
+      ctx.fillStyle = FACE;
+      ctx.fillRect(ex - 9, ey - 9, 18, 18);
+      ctx.fillStyle = "#222";
+      ctx.fillRect(ex - 5, ey - 1, 10, 2);
+    }
+  }
+
+  function draw(t) {
+    // Nhịp thở: phóng nhẹ cả khung hình quanh đáy giữa
+    const breathe = Math.sin(t * 1.6) * 0.004;
+    // Cậu Vàng nhún nhẹ theo nhịp thở
+    const dogBob = Math.round(Math.sin(t * 1.6 + 0.6) * 2);
+
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.drawImage(base, 0, 0);
+
+    shiftRegion(DOG, 0, dogBob);
+
+    // Chớp mắt mỗi ~3.2 giây, mỗi lần 0.15 giây
+    const cyc = t % 3.2;
+    if (cyc < 0.15) blink();
+
+    // Áp dụng nhịp thở cho toàn khung
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    const out = document.createElement("canvas");
+    out.width = W; out.height = H;
+    out.getContext("2d").drawImage(c, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    const s = 1 + breathe;
+    ctx.save();
+    ctx.translate(W / 2, H);
+    ctx.scale(s, s);
+    ctx.translate(-W / 2, -H);
+    ctx.drawImage(out, 0, 0);
+    ctx.restore();
+  }
+
+  let playing = true;
+  let elapsed = 0;
+  let last = performance.now();
+  const btn = document.getElementById("btn");
+  btn.addEventListener("click", () => {
+    playing = !playing;
+    btn.textContent = playing ? "Tạm dừng" : "Chạy tiếp";
+    last = performance.now();
+  });
+
+  function loop(now) {
+    if (playing) {
+      elapsed += (now - last) / 1000;
+    }
+    last = now;
+    draw(elapsed);
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>

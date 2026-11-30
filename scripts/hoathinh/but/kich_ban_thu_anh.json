@@ -1,0 +1,36 @@
+{
+  "ten": "thu-anh-nhan-vat",
+  "khung": [1280, 720],
+  "fps": 24,
+  "dat": 0.80,
+  "nhac": false,
+  "canh": [
+    {
+      "nen": {"kieu": "anh", "file": "du-an/tay-du-ky/_ref/nen_danh_nhau.png", "cam": "kenburns", "zoom": 1.05},
+      "dur": 3.2,
+      "loi": "Nhân vật ẢNH mới (giữa) — cùng tỉ lệ nhân vật Bộ Bút",
+      "nhan_vat": {
+        "ngo-khong": {"x": 0.20, "h": 200, "bc": "vui", "mi": "cuoi_mo"},
+        "bat-moi":   {"x": 0.50, "h": 215, "anh": "du-an/tay-du-ky/_ref/bat-moi.png"},
+        "bat-gioi":  {"x": 0.80, "h": 210, "bc": "quyet", "mi": "mim", "flip": true}
+      },
+      "dong_tac": [
+        {"lam": "idle", "nv": ["ngo-khong", "bat-moi", "bat-gioi"], "lac": 5}
+      ]
+    },
+    {
+      "nen": {"kieu": "anh", "file": "du-an/tay-du-ky/_ref/nen_danh_nhau.png"},
+      "dur": 3.0,
+      "loi": "Và nó di chuyển / diễn được luôn như nhân vật thường",
+      "vao": "mo",
+      "nhan_vat": {
+        "ngo-khong": {"x": 0.18, "h": 200, "bc": "ngac", "mi": "o"},
+        "bat-moi":   {"x": 0.30, "h": 215, "anh": "du-an/tay-du-ky/_ref/bat-moi.png"}
+      },
+      "dong_tac": [
+        {"lam": "idle", "nv": "ngo-khong", "lac": 4},
+        {"lam": "theo_path", "nv": "bat-moi", "diem": [[0.30, 0.87], [0.78, 0.87]], "dur": 3.0, "nhun": 11, "toc": 10, "nghieng": 5}
+      ]
+    }
+  ]
+}

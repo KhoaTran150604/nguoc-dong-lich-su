@@ -28,6 +28,7 @@ du-an/tay-du-ky/
 | Bạch Long Mã | `bach_long_ma` | `assets/nhan-vat/but/bach-long-ma.png` | `bach-long-ma-bieu-cam.png` | `but/nv/bach_long_ma.py` | 81 ✅ |
 | Bạch Cốt Tinh | `bach_cot_tinh` | `assets/nhan-vat/but/bach-cot-tinh.png` | `bach-cot-tinh-bieu-cam.png` | `but/nv/bach_cot_tinh.py` | 83 ✅ |
 | Nữ Vương Nữ Nhi Quốc | `nu_vuong` | `assets/nhan-vat/but/nu-vuong.png` | `nu-vuong-bieu-cam.png` | `but/nv/nu_vuong.py` | 81 ✅ |
+| Đông Hải Long Vương | `long_vuong` | `assets/nhan-vat/but/long-vuong.png` | `long-vuong-bieu-cam.png` | `but/nv/long_vuong.py` | 80 ✅ (28/11, Short 06) |
 | Tiểu yêu (lính quèn) | `tieu_yeu` (+ `_do`, `_lam`) | `assets/nhan-vat/but/tieu-yeu.png` (đỏ: `tieu-yeu-do.png`, lam: `tieu-yeu-lam.png`) | `tieu-yeu-bieu-cam.png` | `but/nv/tieu_yeu*.py` | 83 ✅ |
 | Thiên Bồng Nguyên Soái (tiền kiếp Bát Giới) | `thien_bong` | `assets/nhan-vat/but/thien-bong.png` | `thien-bong-bieu-cam.png` | `but/nv/thien_bong.py` | 81 ✅ |
 
@@ -84,6 +85,11 @@ du-an/tay-du-ky/
 - **Thumbnail (KHÁC tập 1):** `.../banner/short02-thumbnail-doc.png` (`thumb_short02.py`) — "HÀO QUANG ĐỔ BÓNG": Bát Giới màu + bóng Thiên Bồng; band KẺ ĂN HẠI vs TƯỚNG TRỜI. (Luật mới: mỗi tập 1 kiểu thumbnail riêng, không lặp khuôn.)
 - **Banner 16:9:** `.../banner/short02-doan-16x9.png` (`banner_doan02.py`). **Storyboard:** `storyboard02.py`. **Title/mô tả:** `output/short02-title-mota.md`.
 - **Cải tiến tập 2 đã áp:** nền mới (thiên đình/dưới nước/điện thờ), hào quang FLAT (không glow), chữ nền sáng màu kem, lip-sync 3 nhân vật.
+
+## 🎬 Short 04–08 (Du Ký #4–#8) — làm theo LÔ, engine DỮ LIỆU (28/11/2026)
+- Sa Tăng · Bạch Long Mã · Đông Hải Long Vương · Bạch Cốt Tinh · Nữ Vương Tây Lương. Kế hoạch: `kich-ban/_KE-HOACH-short-04-08.md`.
+- **Engine:** `scripts/hoathinh/but/short_dl.py` (nền, ~30 đạo cụ flat, giọng cache, nhạc bản F, render pipe ffmpeg). **Tập mới = thêm 1 dict** vào `shorts_tay_du.py` → `python short_dl.py <số>`; `kb_md.py` sinh file kịch bản .md từ dữ liệu.
+- Thumbnail: `thumb_short04_08.py`. Nền code mới lưu thư viện: `background/chot/10-luu-sa-ha.png`, `11-thuy-cung.png`. Bảng token: `output/short04-08-token.md`.
 
 ## Việc tiếp
 - ✅ **Short 02 ĐÃ ĐĂNG (21/11/2026):** Scheduled → public 21/11 19:45 (GMT+7), link `youtube.com/shorts/Um2ozL_F4HA`. Chi tiết: `docs/videos/short02-dang-youtube.md`. Tiêu đề chốt theo nhân vật: **"Trư Bát Giới (Du Ký #2)"**, playlist `Làm tí du ký`, category Film & Animation, related video = Du Ký #1. Thumbnail đã gỡ chip góc trên-trái (bị UI Short che).
