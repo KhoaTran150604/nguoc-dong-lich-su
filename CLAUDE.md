@@ -14,7 +14,7 @@
 - Skill tách theo dự án: `du-an/<dự án>/.claude/skills/` — **chỉ hiện khi làm trong nhánh đó**. Gốc chỉ giữ skill **dùng chung**: `bo-ve`, `dong-bo`, `dang-short`, `dang-youtube`.
 
 ## 📦 `_luu-tru/` – KHÔNG đọc, KHÔNG tìm trong đây
-Trừ khi người dùng nhắc đích danh. Gồm:
+Trừ khi người dùng nhắc đích danh. `.claude/settings.json` đã chặn Read `_luu-tru/` + file media/zip/cache. Khi tìm bằng Bash (`grep -r`, `find`) phải tự thêm `--exclude-dir=_luu-tru --exclude-dir=build` (luật chặn không áp cho Bash). Gồm:
 - `_luu-tru/su-viet/` – dự án sử Việt: `assets/ build/ data/ docs/ kb/ video/`, zip gốc, CLAUDE.md + skill cũ (`du-an/`). Đường dẫn ghi trong CLAUDE.md/skill cũ (vd `kb/…`, `docs/research/…`) nay nằm dưới `_luu-tru/su-viet/`.
 - `_luu-tru/du-an-phu/` – thử nghiệm bỏ dở: `Paper-Billion` (RobbiSkill), `google-ai-studio` (stickman lịch sử), `stickman-test_02`.
 

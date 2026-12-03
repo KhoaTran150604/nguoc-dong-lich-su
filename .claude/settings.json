@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(/_luu-tru/**)",
+      "Read(**/node_modules/**)",
+      "Read(**/__pycache__/**)",
+      "Read(**/.render_cache/**)",
+      "Read(**/.waveform-cache/**)",
+      "Read(**/.thumbnails/**)",
+      "Read(**/*.mp4)",
+      "Read(**/*.mov)",
+      "Read(**/*.mp3)",
+      "Read(**/*.wav)",
+      "Read(**/*.zip)"
+    ]
+  }
+}
