@@ -6,3 +6,8 @@ am-thanh/thoai-01/takes/
 am-thanh/thu-*/
 am-thanh/nhac/*.wav
 upload-video/
+
+# File tạm (03/12/2026)
+upload-tam/
+am-thanh/thoai-*-tam/
+*.log

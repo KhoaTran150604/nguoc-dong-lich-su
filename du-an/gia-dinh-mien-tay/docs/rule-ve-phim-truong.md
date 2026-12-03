@@ -5,7 +5,7 @@ Học từ kênh Hẻm Chibi (so sánh: `so-sanh-hem-chibi.png`, `so-sanh-phong-
 Số liệu nằm trong code: `nen/thuoc.py` (mọi phim trường mới phải import từ đây).
 
 ## 1. Cách làm
-- **Claude vẽ 100% bằng code** (skia), cùng nét và bảng màu với nhân vật. **Không dùng Gemini/Flow** để vẽ nền cho series này, để giữ đồng bộ phong cách.
+- **Claude vẽ 100% bằng code** (skia), cùng nét và bảng màu với nhân vật. **Từ 01/12: nền chính lấy ảnh ref Gemini** (prompt ở `docs/prompt-gemini-phim-truong.md`, người dùng tạo ảnh) rồi Claude **vẽ lại bằng code theo ref** – không dán ảnh Gemini vào phim.
 - Mỗi phim trường là **1 tấm 3240×1920**, gồm **3 góc máy 9:16** (mỗi góc rộng 1080). Lia ngang được.
 - Vẽ một lần, dùng lại nhiều tập. Đồ vật theo từng tập (xe máy đậu trong nhà, võng, mâm cúng) làm thành **lớp bật/tắt**.
 
@@ -77,3 +77,10 @@ Số liệu nằm trong code: `nen/thuoc.py` (mọi phim trường mới phải 
 - Logo trên đồ vật nhỏ phải **to và đậm** mới thấy trên điện thoại: móc Nike, 3 sọc Adidas, chữ biti's.
 - Mọi chi tiết (kể cả quai dép) đều phải có nét viền, không để nét trơ.
 - Đồ vật quen phải **nhìn ra ngay là món gì**. Ví dụ dép tổ ong vẽ theo ảnh mẫu: màu vàng kem, đế xuồng, quai bản to đục lỗ hình thoi, hở mũi, hở gót (`dep_to_ong`).
+
+## 7. Đặt người và đồ vật trong cảnh (chốt 03/12/2026, sau góp ý tập 05)
+- **Vẽ theo độ sâu:** mọi thứ trên mặt đất (người, nong, ghế, xe, con vật) xếp theo **y chân**: xa (y nhỏ) vẽ trước, gần (y lớn) vẽ sau. Không bao giờ "vẽ hết đồ rồi vẽ người đè lên".
+- **Vùng chiếm chỗ:** mỗi đồ vật đặt trên đất có một hình chữ nhật chiếm chỗ (bề ngang × bề sâu). Chân người không được nằm trong vùng đó → đứng **bên cạnh** hoặc **phía trước**. Chạy thử (`--thu`) phải báo lỗi nếu chồng.
+- **Kiểm tra mắt:** người đứng sau đồ vật thì đồ phải che chân/người; chân người không được rơi trúng mặt ghế/mặt bàn (nhìn như đứng lên trên).
+- **Đồ cầm tay** đặt theo toạ độ bàn tay, giơ ngang ngực/trước mặt; không giơ ngang vành nón (nhìn như cắm vào nón).
+- **Quay lưng:** dùng `tt['sau']=True` (đầu vẽ thật bằng `toc_sau`), không úp hình đè lên mặt.

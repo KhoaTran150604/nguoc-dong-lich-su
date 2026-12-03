@@ -1,0 +1,14 @@
+# Ảnh mẫu đạo cụ – Tập 03 Bán mở hàng (30/11/2026)
+
+Bảng mẫu là ảnh chụp màn hình kết quả Bing Images (chỉ để tham khảo dáng, màu; vẽ lại bằng code, không chép hình, không chép logo/chữ thật).
+
+| Đồ vật | Ảnh mẫu | Đặc điểm rút từ mẫu | Vẽ thế nào (`ui/tap03.py`) |
+|---|---|---|---|
+| **Ống tre tiết kiệm** | `mau-ong_tre.png` | Một khúc tre **hình trụ đứng**, cao ~2 lần bề ngang, màu vàng nâu mật ong, **vân dọc mảnh** sẫm hơn. Đỉnh là **mắt tre kín** (gờ tròn nổi). **Khe nhét tiền** ngang, dài ~½ bề ngang, sát dưới đỉnh. Đáy bằng | `ong_tre(c, x, y, h, lac=0)`: trụ bo góc nhẹ + 3–4 vân dọc + gờ mắt tre ở đỉnh và giữa + khe đen; mẩu giấy trắng dán "MUA BANH" chữ tay; `lac` = nghiêng lắc qua lại |
+| **Hộp bánh quy thiếc** (đựng tiền) | `mau-hop_thiec.png` | **Tròn dẹt**, cao ~⅓ đường kính, **xanh dương**, nắp có viền gờ, mặt nắp in hình bánh quy tròn vàng, chữ trắng. Mở nắp thấy bên trong ánh bạc | `hop_thiec(c, x, y, r, mo=0)`: elip nắp xanh + gờ viền + 3–4 bánh quy tròn vàng vẽ đơn giản (không chữ hiệu); `mo` = nắp hé, trong có tiền xếp |
+| **Dây cà phê sữa 3in1** | `mau-day_ca_phe.png` | Chuỗi **gói nhỏ hình chữ nhật dọc nối liền** (5–10 gói), màu **đỏ đậm/nâu**, mỗi gói in ly cà phê sữa, mép răng cưa ở chỗ nối. Tiệm treo thành chuỗi dọc | `day_ca_phe(c, x, y, n=5)`: n gói đỏ nâu nối dọc, mỗi gói 1 ly trắng-nâu + mép răng cưa (không logo thật) |
+| **Chai nước suối 500ml** | `mau-chai_nuoc.png` | Chai **nhựa trong** thon, vai bo, **nắp xanh dương**, **nhãn băng ngang xanh–trắng** quấn giữa thân, nước ánh xanh nhạt | `chai_nuoc(c, x, y, h, khui=False, muc=1.0)`: thân xanh rất nhạt + viền + nhãn băng xanh–trắng + nắp xanh; `muc` = mực nước còn lại (uống cạn nửa); `khui` = nắp rời |
+| **Giỏ nhựa đan đi chợ** | `mau-gio_nhua.png` | Hình **thang ngược** (miệng rộng hơn đáy), đan **ô caro 2–3 màu** (xanh lá + vàng + hồng/xanh dương), **2 quai cong** nhựa xanh. Bỏ rau thì lộ ngọn rau xanh, bó hành | `gio_cho(c, x, y, w, rau=True)`: hình thang + lưới ô vuông 2 màu xen kẽ + 2 quai cung + ngọn rau muống/hành lú lên |
+| **Cửa sắt kéo xếp** (cận hook) | `../mau-tap02/mau-mat_tien.jpg` | Lưới **hình thoi** thép xám sẫm, thanh đứng xếp sát nhau khi gom, ray dưới đất | dùng lại kiểu vẽ cửa trong `nen/truoc_tiem.py`, bản cận to: các thanh thoi + chân ray |
+| **Tiền 5k / 10k / 50k** | (theo mẫu tờ 20k tập 02) | Polymer: 5k xanh dương nhạt, 10k nâu vàng, 50k hồng tím; có ô cửa sổ trong. Tiền lẻ trong ống tre **cuộn tròn** cột lại | mở rộng `tien_20k` thành `tien(c, x, y, menh_gia, cuon=False)` |
+| **Trong tiệm tạp hoá** (phim trường mới, 01/12) | `mau-trong_tiem.png` | Kệ sắt/gỗ **sát tường** 4–5 tầng, hàng xếp theo loại; **dây snack treo kín mép trên cửa**; lối đi giữa **trống**; chủ tiệm đứng ngay cửa; két nước, bao gạo để sát chân kệ; tủ mát đứng | `nen/trong_tiem.py` 3 góc: cửa ra đường (TRÁI) có lối đi · kệ + tủ mát · quầy bên hông + bàn thờ Thần Tài + cửa vô nhà sau (PHẢI) |

@@ -298,6 +298,39 @@ def ve_mat(B, S, cx, cy, w, h):
 
 
 # =================================================================== tóc
+def toc_sau(B, kieu, cx, cy, w, h, col):
+    """đầu nhìn từ SAU: tóc phủ đỉnh + 2 bên, mép dưới răng cưa (chân tóc) chừa mảng gáy da;
+    vệt sáng phẳng màu tóc nhạt cho ra khối (không gradient); xoáy tóc. Má: búi + kẹp càng cua."""
+    dai = kieu in ('ma', 'ut', 'ngoai', 'di_nam')
+    day = 0.40 if dai else 0.26                       # mép dưới tóc (so với tâm đầu)
+    p = skia.Path()
+    p.arcTo(skia.Rect.MakeLTRB(cx - w * 0.53, cy - h * 0.54, cx + w * 0.53, cy + h * 0.50), 168, 204, True)
+    p.lineTo(cx + w * 0.47, cy + h * (day - 0.02))
+    if dai:
+        p.quadTo(cx, cy + h * (day + 0.10), cx - w * 0.47, cy + h * (day - 0.02))
+    else:
+        for x, y in [(0.30, day + 0.04), (0.18, day - 0.02), (0.06, day + 0.06), (-0.06, day - 0.01), (-0.18, day + 0.05),
+                     (-0.30, day - 0.02), (-0.47, day - 0.04)]:
+            p.lineTo(cx + w * x, cy + h * y)
+    p.close()
+    B.khoi(p, col, corner=4)
+    sang = skia.Path(); sang.moveTo(cx - w * 0.34, cy - h * 0.22)
+    sang.quadTo(cx - w * 0.10, cy - h * 0.44, cx + w * 0.22, cy - h * 0.38)
+    sang.quadTo(cx - w * 0.06, cy - h * 0.32, cx - w * 0.34, cy - h * 0.22); sang.close()
+    B.c.drawPath(sang, to(toi(col, 1.9) if (col & 0xFFFFFF) < 0x606060 else toi(col, 1.12)))
+    xo = skia.Path(); xo.moveTo(cx + w * 0.02, cy - h * 0.18)
+    xo.quadTo(cx + w * 0.14, cy - h * 0.20, cx + w * 0.12, cy - h * 0.08)
+    xo.quadTo(cx + w * 0.02, cy + h * 0.02, cx - w * 0.10, cy - h * 0.06)
+    B.c.drawPath(xo, net(B.L * 0.8, toi(col, 1.9) if (col & 0xFFFFFF) < 0x606060 else toi(col, 0.8)))
+    if kieu == 'bao':                                  # chỏm tóc dựng
+        pa = skia.Path(); pa.moveTo(cx + w * 0.02, cy - h * 0.48)
+        pa.cubicTo(cx + w * 0.05, cy - h * 0.70, cx + w * 0.22, cy - h * 0.72, cx + w * 0.20, cy - h * 0.62)
+        pa.cubicTo(cx + w * 0.15, cy - h * 0.62, cx + w * 0.12, cy - h * 0.55, cx + w * 0.12, cy - h * 0.47); pa.close()
+        B.khoi(pa, col)
+    if kieu == 'ma':                                   # lọn tóc vặn + kẹp càng cua trên đỉnh (như toc_ma truoc=False)
+        toc_ma(B, cx, cy, w, h, col, truoc=False)
+
+
 def toc_bao(B, cx, cy, w, h, col, truoc=True):
     if not truoc:
         return
@@ -722,14 +755,14 @@ def ve_nv(c, ma, X, G, scale=1.0, L=5.5, tt=None):
         u = skia.Path(); u.moveTo(X - a * 0.55, than_top); u.quadTo(X, than_top + (day - than_top) * 0.45, X + a * 0.55, than_top); u.close()
         B.khoi(u, da)
         c.drawLine(X - b * 0.3, day - (day - than_top) * 0.25, X - b * 0.1, day - (day - than_top) * 0.2, net(B.L * 0.6, toi(ao['mau'], 0.7)))
-    elif k == 'ba_ba':
+    elif k == 'ba_ba' and not tt.get('sau'):
         for i in range(4):
             c.drawCircle(X, than_top + (day - than_top) * (0.22 + i * 0.15), max(3, cw * 0.17), to(0xFFBDB6A8))
         c.drawLine(X, than_top + 8, X, day - 6, net(B.L * 0.45, toi(ao['mau'], 0.7)))
         for s in (-1, 1):
             c.drawLine(X + s * b * 0.9, day, X + s * b * 0.86, day - (day - than_top) * 0.2, net(B.L * 0.7))
             c.drawRoundRect(skia.Rect.MakeXYWH(X + s * b * 0.5 - b * 0.2, than_top + (day - than_top) * 0.62, b * 0.4, (day - than_top) * 0.18), 6, 6, net(B.L * 0.6))
-    elif k == 'thun' and ao.get('in_ca'):
+    elif k == 'thun' and ao.get('in_ca') and not tt.get('sau'):   # tt['sau'] = quay lưng: áo trơn
         fy = than_top + (day - than_top) * 0.58
         cl = 0xFFF4E9D0
         f = skia.Path(); f.moveTo(X - b * 0.35, fy); f.quadTo(X - b * 0.05, fy - b * 0.24, X + b * 0.25, fy)
@@ -764,7 +797,18 @@ def ve_nv(c, ma, X, G, scale=1.0, L=5.5, tt=None):
             B.khoi(oval(ban[0] - sx * cw * 0.7, ban[1] - cw * 0.1, cw * 1.4, cw * 0.62), da)
 
     # ---- đạo cụ trước ngực
-    phu = S.get('phu', [])
+    phu = tt.get('phu', S.get('phu', []))       # tt['phu'] ghi đè (vd [] = không khăn, ['khan_hoi'] = quàng hờ)
+    if tt.get('sau'):                           # quay lưng: đồ trước ngực bị thân che
+        phu = [p for p in phu if p not in ('tui_bao_tu', 'gau_bong', 'khan_quang', 'khan_hoi')]
+        tt['cam_dt'] = False
+    if 'khan_hoi' in phu:       # khăn quàng đỏ vắt hờ quanh cổ, 2 vạt thõng thẳng, chưa thắt (tập 03)
+        kq = than_top + (day - than_top) * 0.04
+        B.khoi(poly([(X - a * 0.66, than_top - cw * 0.25), (X + a * 0.66, than_top - cw * 0.25),
+                     (X + a * 0.40, kq + cw * 0.5), (X - a * 0.40, kq + cw * 0.5)]), 0xFFD8352B)
+        for s_ in (-1, 1):
+            x0 = X + s_ * a * 0.30
+            B.khoi(poly([(x0 - a * 0.17, kq), (x0 + a * 0.17, kq), (x0 + s_ * a * 0.08 + a * 0.13, kq + (day - than_top) * 0.62),
+                         (x0 + s_ * a * 0.08 - a * 0.15, kq + (day - than_top) * 0.56)]), 0xFFD8352B)
     if 'gau_bong' in phu:
         gau_bong(B, X, than_top + (day - than_top) * 0.55, cw * 2.0)
     if 'tui_bao_tu' in phu:
@@ -808,6 +852,10 @@ def ve_nv(c, ma, X, G, scale=1.0, L=5.5, tt=None):
         B.khoi(oval(hcx + s * hw * 0.48, hcy + hh * 0.08, hw * 0.10, hh * 0.12), da)
     dau = skia.Path(); dau.addOval(skia.Rect.MakeLTRB(hcx - hw / 2, hcy - hh / 2, hcx + hw / 2, hcy + hh / 2))
     B.khoi(dau, da)
+    if tt.get('sau'):                 # quay lưng: khối tóc ôm đầu, chừa gáy da + tai hai bên (không vẽ mặt)
+        toc_sau(B, S['toc'][0], hcx, hcy, hw, hh, S['toc'][1])
+        c.restore()
+        return
     ve_mat(B, S, hcx, hcy, hw, hh)
     TOC[S['toc'][0]](B, hcx, hcy, hw, hh, S['toc'][1], truoc=True)
     if M.get('mo_hoi'):   # giọt mồ hôi vẽ sau tóc cho khỏi bị che
