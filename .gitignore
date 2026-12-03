@@ -4,11 +4,12 @@ frames/
 clips/
 png/
 build/
-assets/bando/_cache/
-assets/nhanvat/_vector/
+_luu-tru/su-viet/assets/bando/_cache/
+_luu-tru/su-viet/assets/nhanvat/_vector/
+.render_cache/
 
 # Video thành phẩm để đăng (lưu bằng GitHub Releases, không commit)
-/video/
+/_luu-tru/su-viet/video/
 
 # Rác macOS
 .DS_Store

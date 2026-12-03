@@ -42,7 +42,8 @@ def dau_van(files):          # dấu vân của công thức dựng: đổi code
         if os.path.exists(f): h.update(open(f, 'rb').read())
     return h.hexdigest()[:12]
 can = []
-for sp in ds.get('short', []):
+if ds.get('short'): print('  📦 Short sử Việt đã lưu trữ (_luu-tru/su-viet) – bỏ qua dựng lại.')
+for sp in []:
     tap, n = sp['tap'], sp['phan']
     out = f'build/short/{tap}-p{n}/SHORT-{tap.upper()}-P{n}.mp4'; stamp = out + '.dauvan'
     dv = dau_van(['scripts/video/short.py', 'scripts/video/thumb.py', 'scripts/video/thumb_video.py', f'scripts/video/tap/{tap}.py'] + sp.get('phu_thuoc', []))

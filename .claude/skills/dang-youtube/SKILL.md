@@ -16,7 +16,7 @@ Chốt 2 trường **Tiêu đề** và **Mô tả** trong `docs/videos/<MÃ>-dan
   - **Không ghi "Phần n"** trong tiêu đề (người lạ thấy "Phần 4" sẽ lướt qua; số phần đã có trên dải chữ trong video).
   - Cuối tiêu đề 1–2 hashtag (#lichsuvietnam, #bachdang, #ngoquyen…), số còn lại để trong mô tả. Tổng < ~70 ký tự.
   - Ví dụ E2: P1 `Một hàng cọc gỗ đánh chìm cả hạm đội? | Bạch Đằng 938 #lichsuvietnam` · P2 `Thắng giặc ngoài, chết vì người trong | Trước trận Bạch Đằng 938 #lichsuvietnam` · P3 `Một lời can bị bỏ ngoài tai | Nam Hán trước Bạch Đằng 938 #lichsuvietnam` · P4 `Giặc còn trên biển, Ngô Quyền đã làm gì? | Bạch Đằng 938 #ngoquyen` · P5 `Chỉ trong chốc lát, nước rút… | Trận Bạch Đằng 938 #lichsuvietnam` · P6 `Sau Bạch Đằng, Ngô Quyền làm gì? | Lịch sử Việt Nam 939 #ngoquyen`
-  - Mô tả Short: dùng chung mẫu kênh dưới đây (dòng tên video = tiêu đề Short). Thumbnail Short: `build/short/<mã>-p<n>/THUMB-<MÃ>-P<n>.jpg`.
+  - Mô tả Short: dùng chung mẫu kênh dưới đây (dòng tên video = tiêu đề Short). Thumbnail Short: `_luu-tru/su-viet/build/short/<mã>-p<n>/THUMB-<MÃ>-P<n>.jpg`.
   - **Playlist Short: `1-2p hay ho`** (chỉ playlist này, KHÔNG thêm "Ngược Dòng Sử Việt" – người dùng chốt 17/11/2026). Các mục còn lại của Short điền như bảng mặc định video dài; thẻ dùng bộ thẻ của tập.
   - Shorts remixing: Studio chỉ có "Allow video and audio" / "Allow only audio" → chọn **Allow only audio remixing**.
   - Sau khi bấm Schedule, Studio hay báo "We had trouble saving your video, retrying…" / hộp "Unsaved changes" – **bình thường, vẫn lưu** (người dùng xác nhận 17/11/2026). Không bấm "Discard changes"; chọn "Keep editing" nếu hộp hiện, rồi kiểm tra ở Content → Shorts (trạng thái Scheduled) và trang chi tiết video.

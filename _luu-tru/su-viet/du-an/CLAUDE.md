@@ -1,3 +1,5 @@
+> 📦 **LƯU TRỮ (03/12/2026).** Mọi đường dẫn `kb/ docs/ assets/ build/ data/ video/` trong file này nay nằm dưới `_luu-tru/su-viet/`. Riêng `scripts/` vẫn ở gốc.
+
 # Song Tử Kể Sử (trước: Ngược Dòng Sử Việt) – Bàn giao dự án
 
 > **📦 DỰ ÁN LƯU TRỮ (ít dùng).** Kênh sử Việt + mascot Gâu Nghệ + toàn bộ pipeline làm video sử. Chỉ mở file này khi làm việc về sử. Luật chung (đồng bộ cloud↔máy, môi trường kỹ thuật) nằm ở `CLAUDE.md` gốc. Nhân vật Tây Du đã tách sang `du-an/tay-du-ky/CLAUDE.md`.

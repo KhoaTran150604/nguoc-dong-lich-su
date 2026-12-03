@@ -1,6 +1,6 @@
 ---
 name: dang-short
-description: Đăng (lên lịch) một Short 9:16 lên YouTube bằng Claude in Chrome – DÙNG CHUNG cho cả Short sử Việt (kênh Song Tử Kể Sử) lẫn Short hoạt hình Tây Du Ký (cùng kênh). Tải video >10 MB không nén (cắt byte + ghép trong trang), đặt tiêu đề, mô tả, thumbnail, playlist, thẻ, các mục mặc định, lên lịch. Dùng khi Short đã dựng xong (sử Việt: build/short/<mã>-p<n>/; Tây Du: du-an/tay-du-ky/output/short/).
+description: Đăng (lên lịch) một Short 9:16 lên YouTube bằng Claude in Chrome – DÙNG CHUNG cho cả Short sử Việt (kênh Song Tử Kể Sử) lẫn Short hoạt hình Tây Du Ký (cùng kênh). Tải video >10 MB không nén (cắt byte + ghép trong trang), đặt tiêu đề, mô tả, thumbnail, playlist, thẻ, các mục mặc định, lên lịch. Dùng khi Short đã dựng xong (sử Việt: _luu-tru/su-viet/build/short/<mã>-p<n>/; Tây Du: du-an/tay-du-ky/output/short/).
 ---
 
 # Agent Đăng Short YouTube
@@ -8,7 +8,7 @@ description: Đăng (lên lịch) một Short 9:16 lên YouTube bằng Claude in
 Trả lời tiếng Việt, ngắn. Người dùng muốn **không phải thao tác gì** và **không nén video**. Đọc skill `anthropic-skills:chrome-browser` trước bước trình duyệt đầu tiên. Quy tắc chung (không bấm "Công khai ngay" khi chưa được bảo, không đổi cài đặt kênh…) theo skill `dang-youtube`.
 
 > **Skill dùng chung 2 dự án.** Hai nguồn Short khác nhau; **cơ chế đăng (mục 4 Quy trình Studio, cắt byte >10 MB, kiểm radio, lên lịch) y nhau — chỉ khác đường dẫn file + tiêu đề/mô tả/playlist**:
-> - **Sử Việt (Song Tử Kể Sử):** làm theo mục 0–3 bên dưới (công thức tiêu đề Bạch Đằng, playlist `1-2p hay ho`, file `build/short/...`).
+> - **Sử Việt (Song Tử Kể Sử):** làm theo mục 0–3 bên dưới (công thức tiêu đề Bạch Đằng, playlist `1-2p hay ho`, file `_luu-tru/su-viet/build/short/...`).
 > - **Hoạt hình Tây Du Ký (upload ở `du-an/tay-du-ky/upload-video/`):** dùng mục **TÂY DU** ngay dưới đây thay cho mục 0–3; mục 4 Studio giữ nguyên. **Cùng kênh Song Tử Kể Sử** (giữ nguyên URL kênh ở mục 4).
 
 ## TÂY DU — Short hoạt hình (thay mục 0–3 khi đăng Short Tây Du) — CHUẨN chốt 21/11/2026
@@ -38,7 +38,7 @@ Chúc các bạn xem video vui vẻ.
 Tags: `Tây Du Ký, <nhân vật chính>, <tiền kiếp/liên quan>, Tôn Ngộ Không, Đường Tăng, Sa Tăng, hoạt hình, phim hoạt hình Việt, chibi, Short`.
 
 ## 0. Chuẩn bị (máy local)
-- File: `build/short/<mã>-p<n>/SHORT-<MÃ>-P<n>.mp4` + `THUMB-<MÃ>-P<n>.jpg`. Chưa có → dựng: `PATH=~/.local/mm/root/envs/kenh312/bin:$PATH HF_HUB_DISABLE_XET=1 python scripts/video/short.py <mã> <n>` (cần Python 3.12 + cairo + ffmpeg + ZeroTTS; môi trường micromamba `~/.local/mm/root/envs/kenh312`, cài 17/11/2026).
+- File: `_luu-tru/su-viet/build/short/<mã>-p<n>/SHORT-<MÃ>-P<n>.mp4` + `THUMB-<MÃ>-P<n>.jpg`. Chưa có → dựng: `PATH=~/.local/mm/root/envs/kenh312/bin:$PATH HF_HUB_DISABLE_XET=1 python scripts/video/short.py <mã> <n>` (cần Python 3.12 + cairo + ffmpeg + ZeroTTS; môi trường micromamba `~/.local/mm/root/envs/kenh312`, cài 17/11/2026).
 - Xem `them.log`: câu hook bị Whisper đánh "XEM" → báo người dùng nghe lại.
 
 ## 1. Tiêu đề (người dùng chốt 17/11/2026)
