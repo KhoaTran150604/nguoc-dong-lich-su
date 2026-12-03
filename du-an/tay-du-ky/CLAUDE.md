@@ -2,6 +2,7 @@
 
 > Dự án **đang làm**. Trả lời người dùng bằng **tiếng Việt**, thân thiện, ngắn gọn.
 > Luật chung (đồng bộ cloud↔máy, môi trường) nằm ở `CLAUDE.md` gốc. File này chỉ về **nhân vật + kịch bản + animation** của Tây Du Ký.
+> Lịch sử quyết định (khung chibi, không cổ, vũ khí thấp, Gemini/Flow, Short 01, video pháp bảo…) chuyển từ memory 03/12: `quyet-dinh.md` — **không đọc mỗi phiên**, tra khi cần.
 
 ## Cấu trúc dự án
 ```

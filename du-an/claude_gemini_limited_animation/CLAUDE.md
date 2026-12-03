@@ -2,6 +2,7 @@
 
 > Trả lời người dùng bằng **tiếng Việt**, thân thiện, ngắn gọn.
 > Quy ước chung của master file nằm ở `../../CLAUDE.md`.
+> Lịch sử quyết định (giọng Đức Trí/NamMinh, VoiceStudio, Flow, Hyperframes, prompt nền, ké hàng xóm…) chuyển từ memory 03/12: `docs/quyet-dinh.md` — **không đọc mỗi phiên**, tra khi cần.
 
 ## Quyết định đã chốt (23/11/2026)
 

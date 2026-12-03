@@ -34,7 +34,7 @@ Trừ khi người dùng nhắc đích danh. `.claude/settings.json` đã chặn
 
 ### Môi trường
 - Python: `pip install cairosvg pillow numpy shapely fonttools brotli skia-python`; **ffmpeg**.
-- Font: `fonts/*.ttf`. Khóa API: `G:\My Drive\envpi_key.txt`.
+- Font: `fonts/*.ttf`. Khóa API: `G:\My Drive\env\api_key.txt`.
 
 ## 📂 Cấu trúc gốc
 ```
