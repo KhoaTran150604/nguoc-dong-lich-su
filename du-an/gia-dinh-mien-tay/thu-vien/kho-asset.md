@@ -64,6 +64,7 @@ Kiểu C: thân quả lê, đầu đè thân, không cổ. Persona: `persona.md`
 | · rón rén | `Stealth - Aakash Gandhi.mp3` | lén ăn vụng, lén làm gì đó |
 | · lật kèo náo loạn | `Slapstick Sports Jam - Joel Cummins.mp3` | giành nhau, cú lật |
 | · kết ấm | `Ghibli Station - The Mini Vandals.mp3` | cảnh cuối ban đêm, thương nhau |
+| **Nhạc đã dùng (luật #53: nghỉ ≥3 tập)** | | 01: Dog Park + hãy vâng lời · 02: Dog Park + Moonlight · 03: If I Had a Chicken + Apprehensive at Best · 04: Silly Snickerdoodle + Stealth · 05: Silly Snickerdoodle + Stealth → **tập 06–07 không dùng Snickerdoodle, Stealth** |
 | SFX | `am-thanh/sfx/` | còn ít – thêm SFX nào ghi vào đây |
 | Mix | `am-thanh/tron_am.py`, chuẩn −14 LUFS | `docs/am-thanh.md` mục 5 |
 

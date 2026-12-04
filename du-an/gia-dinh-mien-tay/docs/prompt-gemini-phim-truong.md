@@ -88,4 +88,46 @@ partly cut off by the right edge of the image.
 Walls light pale-yellow with a mint-green lower band, white ceramic floor tiles, a fluorescent tube light on the ceiling.
 ```
 
+## 3. BỐI CẢNH TO – Tầng trệt nhà Thanh, mặt cắt dọc (tập 06 "Mái tôn dột", luật #54)
+Bối cảnh 4320×2160 (**tỉ lệ 2:1**). Khung 9:16 sẽ trượt trên đó nên ảnh phải **đầy đủ cả trần lẫn sàn**, đồ đặt đúng vị trí theo bảng trong `kich-ban/06-mai-ton-dot.md`. Ref lưu: `docs/mau-tap06/ref-tang-tret.png` (ngày) và `ref-tang-tret-toi.png` (tối).
+Đính kèm `nen/phong-khach-co-nguoi.png` làm ref style, dán:
+```
+[STYLE REFERENCE]
+Use the attached image ONLY as the style reference: copy exactly its drawing style – flat 2D vector cartoon,
+thick even dark-brown outlines, flat fills with one simple darker shade, warm cream / mint-green / wood-brown palette,
+white marble-look floor tiles with thin grey veins, clean simple shapes. The people in the reference are only there
+to show the scale of furniture relative to the characters – do NOT draw any people.
+
+[RULES]
+- Very wide landscape image, aspect ratio exactly 2:1.
+- Straight-on side view of the WHOLE ground floor of a long narrow tube house, like a cutaway dollhouse / sitcom stage:
+  we look at the long side wall; the house runs from LEFT (street front) to RIGHT (back kitchen). Mild perspective, adult eye level.
+- Show the FULL height: floor at the bottom (~13% of the image height is floor), walls, and the ceiling area at the top:
+  NO flat ceiling – we see the underside of a corrugated metal roof (tôn) with dark wooden rafters and purlins, top ~25% of the image.
+- Scale: an adult chibi character would be about 25% of the image height. Doors about 40% of the image height.
+- Leave open floor space in front of everything for characters to walk the whole length of the house.
+- No people, no animals, no text, no letters, no logos, no watermark.
+- No gradients, no blur, no glow, no realistic lighting, no photo textures.
+
+[DESCRIPTION]
+Ground floor of a modest family tube house in a riverside town in the Mekong Delta, Vietnam, late afternoon, grey rainy sky outside.
+The corrugated metal roof is old: rusty orange-brown streaks and patches on the metal sheets; three round dark water-stain spots
+on the roof underside above the middle of the living room.
+From LEFT to RIGHT:
+1) (left 20%) The back end of the family grocery shop: a folding iron gate (cửa sắt kéo) pulled half down with a padlock hasp,
+   the wet street and rain visible through the gap; a red Honda Wave scooter parked inside; a low shop counter;
+   on the wall near the gate a metal hook holding a RED open-face motorbike helmet.
+2) (next 45%) The living room: a carved wooden sofa set with cushions against the back wall; a round wall clock above it;
+   a low wooden TV cabinet with an old black flat TV on top (right side of the living room); a potted plant;
+   a red plastic stool beside the TV cabinet; colorful patterned cement tiles (gạch bông) on the floor.
+3) (next 12%) The foot of a tiled staircase going UP to the right with a dark-green metal railing;
+   under the stairs three aluminium basins (thau nhôm) stacked together.
+4) (right 23%) A small simple kitchen: a wooden counter with an electric rice cooker and its inner pot full of washed rice beside it;
+   under the counter a plastic washing basin full of pots and pans soaking in water; a big glazed clay water jar (lu sành)
+   with a coconut-shell ladle (gáo dừa) on its lid; a mop leaning in the corner; a back door.
+Walls light pale-yellow with a mint-green lower band, a fluorescent tube light on the wall.
+```
+> ✅ **Bản gộp 1 prompt ra 2 ảnh (ngày + tối) cho agent Google Flow:** `docs/mau-tap06/prompt-boi-canh-tang-tret.md` – dùng file này.
+> Ảnh Gemini chỉ làm mẫu; Claude vẽ lại bằng code, đặt đồ theo **toạ độ trong kịch bản** (ưu tiên toạ độ nếu ảnh lệch).
+
 **Ghi chú khi vẽ lại bằng code:** giữ bố cục 3 phần theo ref; kích thước theo `nen/thuoc.py`; sàn dùng `gach.san_gach(c,'men_trang')` (đã chốt); dây snack đáy ≤ tầm với Thanh (y ≈ 850); quầy KHÔNG chắn lối đi (luật #26).
