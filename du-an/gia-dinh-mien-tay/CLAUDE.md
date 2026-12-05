@@ -4,7 +4,7 @@
 > Quy ước chung: `../../CLAUDE.md`.
 
 - Series Short 50–65s, nhà ống có tiệm tạp hoá ở thị trấn ven sông Cần Thơ. Nhân vật chính **Thanh** (mã code `bao`), Má, Ba, bé Út, Ngoại. Persona: `persona.md`.
-- Vẽ + chuyển động + dựng **100% bằng code** (skia). Giọng ElevenLabs. Đăng kênh Song Tử Kể Sử, playlist "Gia đình miền Tây". Mục tiêu **1 tập/ngày**.
+- Vẽ + chuyển động + dựng **100% bằng code** (skia). Giọng ElevenLabs. Đăng kênh Song Tử Kể Chuyện, playlist "Gia đình miền Tây". Mục tiêu **1 tập/ngày**.
 
 ## Làm tập mới → skill `san-xuat-mien-tay`
 6 bước, chỉ **2 điểm dừng chờ người dùng**: chọn chủ đề, và duyệt video thô trước khi ghép giọng. Kịch bản do **agent khác** chấm (≥85), không gửi Gemini.

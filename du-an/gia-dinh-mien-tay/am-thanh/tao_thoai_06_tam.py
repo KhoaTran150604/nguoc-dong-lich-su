@@ -34,6 +34,9 @@ CAU = [
     ('14_ma', 'Ừ. Giờ thì ướt rồi đó.'),
     ('15_ma', 'Lau xong rồi thì... con hứng thế nồi nghen.'),
     ('16_thanh', 'Má ơiii...'),
+    ('17_ma', 'Nhà hay vựa thau vậy con?'),
+    ('18_thanh', 'Dạ... tại con chó phá!'),
+    ('19_ma', 'Luật là luật. Lau cả nhà.'),
 ]
 
 if __name__ == '__main__':

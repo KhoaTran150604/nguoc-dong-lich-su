@@ -3,7 +3,7 @@
 - **ĐÃ ĐĂNG CÔNG KHAI NGAY 01/12/2026** (người dùng yêu cầu, không lên lịch): https://youtube.com/shorts/-Wlago2G6oA
 - Tải video 11 MB không nén (cắt 2 mảnh + ghép trong trang, SHA-256 khớp). Initial check: No issues found. Remix: chỉ audio.
 - File video: `video/ma-kiem-ra.mp4` (`video/ma_kiem_ra.py`) · Thumbnail: `video/thumbnail-03.jpg` (kiểu khung Hẻm Chibi: 2 dòng chữ trên + cảnh phòng + khoanh đỏ vật mấu chốt, `video/thumbnail_03.py`)
-- Kênh: Song Tử Kể Sử · Playlist: **Gia đình miền Tây** · Danh mục: Film & Animation · Không dành cho trẻ em · AI: Không · Ngôn ngữ: Vietnamese
+- Kênh: Song Tử Kể Chuyện · Playlist: **Gia đình miền Tây** · Danh mục: Film & Animation · Không dành cho trẻ em · AI: Không · Ngôn ngữ: Vietnamese
 - Related video: Đôi dép cho Má (tập 02)
 
 ## Tiêu đề

@@ -2,7 +2,7 @@
 
 - **Trạng thái:** đang đăng (chờ người dùng chọn giờ / công khai ngay)
 - File video: `video/muoi-con-kho.mp4` (`video/muoi_con_kho.py`, 14,4 MB → cắt byte khi tải) · Thumbnail: `video/thumbnail-05.jpg` (KIỂU STICKER: MƯỜI CON KHÔ / SAO ĐỨT THẲNG BĂNG?, Má cầm kéo lườm + Thanh gãi đầu + nong khô có 2 con cắt + Mực ngậm khô, `video/thumbnail_05.py`)
-- Kênh: Song Tử Kể Sử · Playlist: **Gia đình miền Tây** · Danh mục: Film & Animation · Không dành cho trẻ em · AI: Không · Ngôn ngữ: Vietnamese · Remix: chỉ âm thanh
+- Kênh: Song Tử Kể Chuyện · Playlist: **Gia đình miền Tây** · Danh mục: Film & Animation · Không dành cho trẻ em · AI: Không · Ngôn ngữ: Vietnamese · Remix: chỉ âm thanh
 - Related video: 13 bậc thang (tập 04)
 - Giọng: ElevenLabs Thanh "Nam" Bến Tre, Má "Lam Vy", dì Bảy = giọng dì Năm. Gói Free – nhớ nâng gói trước khi bật kiếm tiền.
 

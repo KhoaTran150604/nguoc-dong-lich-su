@@ -201,3 +201,16 @@ Với video Tây Du, người dùng coi **kịch bản là phần ăn tiền**: 
 **How to apply:** viết v1 → spawn 3+ subagent chấm /100 từng trục → gom góp ý sửa v2 → gửi lại chính các agent đó chấm lại (SendMessage, rẻ hơn) → chạy script Python gọi Gemini chấm chéo (key ở `G:\My Drive\env\api_key.txt`, dòng PowerShell chứa key sau `-Value`; model `gemini-2.5-flash`, tắt thinking + maxOutputTokens cao, ghi output ra file UTF-8 vì console Windows cp1252). Cuối cùng gom hết (kịch bản + điểm + đối soát asset) ra **1 artifact** để người dùng duyệt, **chưa render video**. Xem [[nhan-vat-chibi-tay-du]], [[gop-y-video-hoat-hinh]].
 
 **Cập nhật 29/11/2026 (Gia đình miền Tây tập 02 bản 3):** người dùng nói "ko cần agent" và tự chốt kịch bản khi Gemini chấm 92. Kịch bản sửa theo góp ý của người dùng thì chỉ cần Gemini chấm, không gọi hội đồng agent, trừ khi người dùng yêu cầu.
+
+## video-dai-ghep-short
+_"05/12/2026 – video dài 16:9 ghép từ các Short: đánh số theo view (cao nhất = Tập 01, luôn bắt đầu Tập 01), mỗi chuyển tập có title card + giọng Má đọc tên tập + nhạc YouTube Audio Library"_
+
+Người dùng chốt cách làm video dài 16:9 gộp các Short (05/12/2026):
+- **Đánh số theo view: tập view CAO NHẤT = Tập 01**, và **luôn mở màn bằng Tập 01** (hook mạnh nhất lên đầu). KHÔNG theo số Short gốc.
+- Lineup chỉ lấy Short **> 3k view**, **loại "Đám giỗ nhà ông Sáu"**. Tập mới chưa có view (vd tập 06) để **cuối**.
+- Mỗi điểm chuyển tập: **title card** (ảnh Gemini `nen/title_card.png` + ruy băng "TẬP 0X — tên") + **giọng Má ElevenLabs** (`BfchfKCM67ImGdaJ1smU`, mẫu "Tập <số>. <tên>") + **nhạc chuyển tập lấy từ YouTube Audio Library** (`Silent Partner - Spring In My Step`, thư mục `am-thanh/nhac/audio-library/happy/`) — **KHÔNG tự tạo nhạc**.
+- Mỗi tập **cắt bỏ end-card outro** ("SERIES/ĐĂNG KÝ") = thời lượng cảnh `'end'` trong script video.
+- Khung chiếu: Short 9:16 sắc nét ở giữa (PW=608, PX0=656), 2 bên nền khu phố nhòe, số tập góc trái, watermark kênh góc dưới trái.
+
+**Why:** đẩy tập mạnh lên đầu để giữ chân; video dài để cày 4000 giờ xem (Short cũ khán giả đã xem → nhìn retention, không nhìn view); nhạc phải nguồn miễn phí bản quyền của YouTube.
+**How to apply:** code ở `video-dai/khung_16_9.py` (render title/nền, `--tap <Short> --so <số bản dài>`) + `video-dai/ghep_full.py` (sửa list `EP` rồi chạy). Bản đăng đổi `-preset` sang `slow`, `-crf 18`. Nhật ký chi tiết: `docs/nhat-ky/2026-12-05-video-dai-ghep-short.md`. Liên quan [[chien-luoc-ke-hang-xom]], [[tap04-13-bac-thang-thanh-cong]], [[giong-gemini-tts-achird]].

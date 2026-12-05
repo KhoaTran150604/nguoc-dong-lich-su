@@ -81,12 +81,14 @@ def nv(c, ma, X, Gc=G, tt=None, bong=True):
 
 
 def nam_salon(c, ma='bao', x=1530, tt=None):
-    """nằm dài trên nệm salon: vẽ người xoay -90°, ĐẦU ở x (bên trái), chân duỗi về phải."""
+    """ngả người trên salon coi tivi: đầu kê GỐI cao tựa thành ghế (bên trái), thân nghiêng ~-72°, chân duỗi về phải."""
     Tp = NV[ma]['T'] * S_NV
-    c.save(); c.translate(x + Tp * 0.5, MAT_SALON - 18); c.rotate(-90)
+    # gối kê đầu ở thành ghế trái
+    c.drawPath(oval(x - 55, MAT_SALON - 48, 78, 44), to(0xFFE8D9B8)); c.drawPath(oval(x - 55, MAT_SALON - 48, 78, 44), net(3))
+    c.save(); c.translate(x + Tp * 0.40, MAT_SALON - 66); c.rotate(-72)
     ve_nv(c, ma, 0, Tp * 0.5, scale=S_NV, L=L_NV, tt=dict(dict(cam_dt=False, tay_kieu='buong'), **(tt or {})))
     c.restore()
-    return dict(dau=(x, MAT_SALON - 100), cam=(x + 40, MAT_SALON - 60))
+    return dict(dau=(x - 18, MAT_SALON - 150), cam=(x + 20, MAT_SALON - 110))
 
 
 def ao_mua(c, r, uot=False):

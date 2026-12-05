@@ -1,64 +1,60 @@
-# Tập 06 – "Mái tôn dột" – Short 9:16, ~116s, hài – bản 5 (03/12/2026)
+# Tập 06 – "Mái tôn dột" – Short 9:16, ~95–100s, hài – bản 7 (05/12/2026)
 
-> **Bản 5:** áp 4 điểm sửa của lần chấm bản 4 (73/100).
-> - Bỏ đồng hồ 5:35 + xe máy tưởng Má về (trùng đối thủ).
-> - Thanh **tự giành nón** rồi tự đổ.
-> - Sửa vật lý chỗ dột 5 và 2 khung lỗi.
-> - Thanh chùi vệt nước sàn.
+> **Bản 7 (đổi cao trào, người dùng duyệt 05/12):**
+> - **Bỏ hẳn cái nón làm đồ hứng** (bản 6 phi lý: hứng đầy nước rồi đem *treo lên móc* cho ướt sàn thay vì đem đổ). Nón bảo hiểm giờ về đúng vai **đồ Má đội đi xe** – Má đội lúc đi/về, không liên quan hứng dột.
+> - **Cao trào = CON CHÓ phá** (ý người dùng): Thanh **bao nỗ lực hứng khô hết**, đang tự hào → nghe **tiếng xe Má về**, con Mực mừng phóng ra đón → **tông đổ cái thau** → nước đổ ào ướt sàn + nệm → **phải lau cả nhà**. Thua vì chính con chó nhà mình, không phải thua mưa.
+> - **Bỏ câu "con hứng thế tô"** (bản 6 vô lý: tô đang hứng ngon có sao đâu). Kết xoáy vào **luật của Má** gieo từ đầu: *ướt một giọt = lau cả nhà* → giọt (đúng ra là cả thau nước) đổ ra → **"Luật là luật. Lau cả nhà."**
+> - **Bằng chứng** không còn là vòng nước rỉ kín đáo; giờ là **bãi nước đổ lồ lộ** do con chó → Má về thấy ngay, logic thẳng.
+> - Giữ: **sự cố gắng "chuyên gia hứng dột"** (3 thau lo 5 chỗ, có đoạn **trượt 1 thau đỡ 2 chỗ so le**), **một take liền không cắt** (chiều→tối bằng ánh sáng), **camera không giựt** (động ở Thanh, cao trào giữ khung rộng).
 >
-> **Độ dài (#55):** tối đa 2 phút, beat đầy đủ.
+> **Sửa 7 lỗi dựng (người dùng chỉ ở bản 6):**
+> 1. Dắt xe phải **đúng chiều** + **tay cầm ghi-đông** (bản 6 xe ngược, tay buông).
+> 2. Nằm ghế phải là **tư thế nằm thật** (lưng tựa nệm, chân gác, đầu kê thành ghế) – không xoay ngang nhân vật.
+> 3. Cái tô trên nóc tivi phải **thấy Thanh chạy đi lấy + trèo ghế đặt lên**, không tự hiện.
+> 4. Chỉnh thau phải **thấy Thanh đẩy/khiêng cái thau** (nước rơi chỗ mới nên phải dời) – không để thau tự trôi.
+> 5. (Đoạn máng nón **bỏ hẳn** → hết lỗi đi quá chỗ máng.)
+> 6. **Xe đi theo Má** (giữa phim tiệm trống, không có xe); lúc về Má **chạy xe tới rồi bước xuống**, không đi bộ vào.
+> 7. Lau nhà phải **tay nắm cán chổi/cây lau**.
 >
-> **Khung 6 nhịp (#47) + 2 cú lật (#45):** luật → mánh → "Ủa?" → chống chế → bằng chứng 1 (hột gạo) → chống chế lần 2 "con đâu có phạm luật" → **chính Thanh làm đổ nón, tự phạm luật** → phạt êm.
+> **Độ dài:** dưới 100s, beat gọn hơn bản 6 (bỏ đoạn treo nón + 2 cú lật rườm rà).
 >
-> **Cách dựng (#50, #54):** 1 bối cảnh TO cố định, khung 9:16 trượt/zoom. 7 đoạn liền, **chỉ 1 lần cắt** (chiều → tối, giữ nguyên khung salon có Thanh đang ngủ).
->
-> **Nhạc (#53):** không dùng Silly Snickerdoodle, Stealth.
->
-> **Tiêu đề:** "3 cái thau – 5 chỗ dột". Không dùng mốc giờ, không cảnh "nghe xe tưởng Má về" (gần H92P3ZVguYQ của đối thủ).
+> **Tiêu đề:** "3 cái thau – 5 chỗ dột". Không dùng mốc giờ.
 
-**Câu một dòng:** Nhà dột ba chỗ có ba cái thau – mưa lớn dột thêm hai chỗ, Thanh lấy nón của Ba và lòng nồi gạo ra hứng.
+**Câu một dòng:** Nhà dột ba chỗ có ba cái thau – mưa lớn dột thêm hai chỗ, Thanh vật lộn như chuyên gia hứng khô được hết, rồi con chó nghe tiếng Má về mừng quá tông đổ cái thau, thế là phải đi lau cả nhà.
 
-**Mô-típ:** vật cản môi trường + lặp có biến → mánh che giấu → **chính Thanh tự làm mình phạm luật**.
+**Mô-típ:** vật cản môi trường + lặp có biến → cố gắng hết sức, THẮNG → **một tai nạn ngoài ý muốn (con chó) phá sạch** → phạt đúng luật đã gieo.
 
-**Ý chính:**
-- Chiều, giọt dột đầu tiên rơi "tách". Má mặc áo mưa vội đi giao hàng và dặn:
+**Ý chính (một take liền, không cắt):**
+- Chiều, giọt dột đầu tiên rơi "tách". Má (đồ bộ hoa, khoác áo mưa, cầm **nón bảo hiểm**) dặn:
   - dột **ba chỗ**, có **ba cái thau**;
-  - **ướt sàn một giọt là tối lau nguyên nhà**;
-  - gạo vo sẵn trong lòng nồi, tới giờ thì bấm.
-- Mưa ào, Thanh đặt đủ 3 thau, bật tivi nằm coi: "Dễ ợt!".
-- Gió giật, tôn rỉ xê dịch:
-  - **Chỗ 4** rơi trúng con Mực trên salon, nệm thấm nhỏ xuống sàn. Thanh **lấy vạt áo chùi vệt nước** rồi lấy **nón bảo hiểm của Ba** ra hứng.
-  - **Chỗ 5** rơi ngay **nóc tivi**, màn hình chớp nhiễu. Thau rửa thì ngập xoong chảo, nên Thanh chộp **lòng nồi gạo** đặt lên tivi, vài hột gạo văng ra.
-- Mưa nhỏ dần. Gạo ngập nước dột đục, lẫn vụn rỉ. Thanh đem vô bếp **vo lại cho sạch**. Đang hứng vòi lần hai thì ngoài kia vang "tách – xẹt": giọt cuối rơi xuống nóc tivi trống, tivi nhiễu. Thanh giật mình **vặn vòi hết cỡ** (lố nước), bấm nút, chạy ra chùi tivi.
-- Tạnh mưa. Thanh bưng nón đầy nước ra cửa định đổ, nhưng **cửa sắt Má khoá ngoài**. Thanh **treo tạm nón lên móc** ("lát đổ"), rồi nằm vật ra salon, **ngủ quên**.
-- Tối, Má về:
-  - Sàn khô, 3 thau đúng chỗ: "Giỏi!". Nhưng cơm **nhão như cháo**.
-  - Thanh chống chế: "gạo mùa mưa hút nước".
-  - Má bưng nồi đi ngang tivi. Giọt dột "tách" **trúng hột gạo trên nóc tivi** → bằng chứng 1.
-  - Thanh gỡ gạc lần 2: "nhưng sàn khô re, con đâu có phạm luật!". Má nhìn vệt ố thứ 4, nhìn vết tròn trên nệm, rồi liếc qua cái nón oằn trên móc.
-  - Thanh hoảng, **giành chạy tới trước**: "Để con cất cho!". Giật nón xuống mạnh tay, **nước ĐỔ ÀO lên chân chính mình**, lênh láng ra sàn.
-- Phạt êm, đúng luật đã dặn: Thanh lau nguyên nhà.
-- Lau xong, chỗ dột 5 lại "tách" trên nóc tivi trống, tivi "xẹt". Má đưa tô cháo. Thanh đứng lên ghế đẩu cạnh kệ, **giơ tô đúng chỗ lòng nồi hồi chiều**: "hứng thế nồi".
+  - **ướt sàn một giọt là tối lau nguyên nhà**.
+  - Má **đội nón, dắt xe Wave ra** (đúng chiều, tay cầm ghi-đông), nổ máy đi. Cửa sắt kéo xuống, khoá ngoài. **Xe rời khung — tiệm trống.**
+- Mưa ào, Thanh đặt đủ 3 thau đúng chỗ (3/3), bật tivi **nằm coi** cạnh con Mực: "Dễ ợt!".
+- Gió giật, tôn rỉ xê dịch, **dột thêm hai chỗ** – giờ 3 thau lo 5 chỗ:
+  - **Chỗ 4** rơi ngay **nóc tivi**, màn hình chớp nhiễu. Thanh bật dậy, **chạy ra lấy cái tô**, kéo **ghế đẩu đỏ**, **trèo lên đặt tô** lên nóc tivi. Số "4/3".
+  - **Chỗ 5** rơi trước salon, **so le với chỗ 1** – Thanh hết thau, phải **kéo cái thau qua–lại** đỡ hai chỗ cho kịp, mặt nghiêm túc chuyên gia. Số "5/3".
+- **Cao trào "chuyên gia":** Thanh canh nhịp, **đẩy–kéo thau**, chạy tới lui, cuối cùng **chộp thêm cái ca** đặt nốt chỗ còn hở → **cả 5 chỗ đều có đồ hứng, sàn khô re**. Thanh quẹt mồ hôi, cười mãn nguyện: "Năm chỗ… mà sàn khô re!".
+- Mưa ngớt. Thanh nằm vật ra salon thở, con Mực leo lên nằm cạnh. **Giữ nguyên khung — ánh sáng tối dần, mưa tạnh, đèn vàng bật** (chiều→tối, KHÔNG CẮT).
+- **Cao trào thật:** *brum brum* — **tiếng xe Má về** phía trái. Con Mực **bật dậy mừng**, phóng xuống salon chạy về phía cửa → **tông trúng cái thau trước salon** → **nước ĐỔ ÀO** ra sàn, ướt nệm. Thanh chết trân.
+- Má **chạy xe tới, bước xuống xe**, mở khoá, kéo cửa "RẸT" vô nhà — khựng nhìn **bãi nước + con Mực cụp đuôi + trận địa thau/tô + Thanh đứng hình**.
+- Má nhìn quanh: "Nhà hay vựa thau vậy con?". Thanh chỉ con chó mếu máo: "Dạ… tại con chó phá!". Má thản nhiên dúi cây lau: **"Luật là luật. Lau cả nhà."**
+- Thanh ôm cây lau mếu "Má ơiii…". Lau được một đường thì một giọt mới "tách" rơi trúng đầu nó. Tối màn.
 
 **Điểm ăn tiền:**
 1. **0s có sự cố + luật có số** (3 chỗ, 3 thau, 1 giọt = lau nguyên nhà). Người xem tự đếm theo.
-2. **Đếm bằng mắt trong MỘT khung**: 5 chỗ dột gom trong x 1650–2400, số "3/3 → 4/3 → 5/3" nảy góc khung. Tắt tiếng vẫn hiểu.
-3. **Đoạn mánh không thoại**: mỗi lần dột đều có đủ *phát hiện → tìm đồ → thử → phản ứng*.
-4. **Điểm mù (#31)**: cái nón trĩu nước, đỏ chói, treo lộ liễu trên móc từ 57s tới 95s. Khán giả thấy, Thanh ngủ quên.
-5. **Hai cú lật**:
-   - hột gạo bắt tội lấy nồi;
-   - câu "con đâu có phạm luật" bị **chính tay Thanh** dội ngược, nên luật đầu phim được gặt đúng nguyên văn. Má không gài, con tự vấp.
-6. **Thanh vẫn tốt bụng**: vo lại gạo sạch, lố nước chỉ vì giật mình. Cháo ăn được, không ghê.
-7. Con Mực vai phụ lặp lại (#42).
+2. **Đếm bằng mắt trong MỘT khung**: 5 chỗ dột gom trong 1 dải ngang, số "3/3 → 4/3 → 5/3" nảy góc khung. Tắt tiếng vẫn hiểu.
+3. **Sự cố gắng gây cười + THẮNG**: 3 thau lo 5 chỗ → đẩy–kéo thau, trèo ghế đặt tô, chộp ca → rốt cuộc **hứng khô được hết**. Khán giả thở phào cùng Thanh.
+4. **Cú lật bất ngờ, logic**: thắng mưa rồi lại **thua con chó nhà mình** – nó mừng Má về nên phá. Không ai ngờ, mà nghĩ lại thì quá hợp lý.
+5. **Gặt đúng luật gieo đầu phim**: "ướt một giọt = lau cả nhà" → cả thau nước đổ ra → Má phán đúng nguyên văn. Má không gài, tai nạn tự tới.
+6. **Thanh vẫn giỏi/cố gắng**: nó làm đúng hết, chỉ xui. Thương + buồn cười.
+7. **Con Mực vai phụ → thành nhân vật bẻ cua**: nằm coi tivi cùng (C), bị giọt doạ (D), và chính nó gây hoạ cuối (G). Cuối phim ngồi ngoe nguẩy đuôi vô tội bên Thanh đang lau.
 
-**Nhân vật:** Thanh (`bao`), Má (`ma`, đồ bộ hoa; áo mưa khi đi), con Mực (`ve_con_muc`). 2 người nói.
+**Nhân vật:** Thanh (`bao`), Má (`ma`, đồ bộ hoa; áo mưa + nón bảo hiểm khi đi/về), con Mực (`ve_con_muc`). 2 người nói.
 
 **Số liệu:**
 - Mưa chiều miền Tây 16–17 giờ, rào 30–45 phút rồi tạnh, tối lâm râm.
-- Thau nhôm Ø40 cm. Nồi cơm điện 1,8 L.
-- Nón bảo hiểm nửa đầu đựng ~1,5 L nước, đổ ra loang ~1 m quanh chân.
-- Bếp là phòng riêng sau vách ngăn (cửa thông không cánh), có bồn rửa + vòi nước, bếp ga đôi.
-- Cửa sắt kéo có ổ khoá ngoài.
+- Thau nhôm Ø40 cm. Thau đầy ~đổ loang ~1–1,5 m quanh chỗ lật.
+- Cửa sắt kéo có ổ khoá ngoài. Xe Wave đi theo Má (giữa phim không có mặt).
 
 ---
 
@@ -82,40 +78,45 @@
 
 | Vùng | x | Đồ cố định |
 |---|---|---|
-| ① Cuối tiệm | 0–900 | Cửa sắt kéo ở mép trái (chiều: kéo nửa + **ổ khoá**; tối: mở) · kệ hàng 260–640 · quầy kính thấp 660–880 · **móc nón đỏ của Ba (770, 960)** + áo mưa Má treo cạnh · **xe Wave** tâm x 420 |
+| ① Cuối tiệm | 0–900 | Cửa sắt kéo ở mép trái (chiều: kéo nửa + **ổ khoá**; tối: mở) · kệ hàng 260–640 · quầy kính thấp 660–880 · móc treo (770, 960) · **xe Wave tâm x 420 — ĐI THEO MÁ: chỉ có mặt ở A–B (Má dắt ra) và G (Má chạy về); giữa phim tiệm trống, móc trống** |
 | ② Phòng khách | 900–2760 | Tranh thêu trên salon · **salon** 1450–2010 (con Mực nằm nệm x 1850) · **đồng hồ** (2050, 760) · **ghế đẩu đỏ** x 2085 · **kệ tivi** 2150–2650 · **tivi** tâm x 2400, **nóc tivi y 935** · cây kim tiền x 2700 |
 | ③ Cầu thang | 2790–3530 | Thang 9 bậc lên **gác lửng** trên bếp · **3 thau chồng dưới gầm thang x 3330** |
-| ④ Bếp (phòng riêng) | vách ngăn 3550–3610 · bếp 3610–4320 | Ô cửa thông không cánh (đà cửa y 880) · trên là **gác lửng** (sàn gác y 640, thùng đồ cũ) · tường ốp gạch xanh · bàn bếp 3690–4150: **bếp ga** 3760, **nồi cơm** 3880, **lòng nồi gạo** 3975, **bồn rửa inox + vòi, ngập xoong chảo** 4090 · giá chén trên bồn · **cửa sau** 4190–4300 · **cây lau nhà** x 3660 · sàn gạch tàu |
+| ④ Bếp (phòng riêng) | vách ngăn 3550–3610 · bếp 3610–4320 | Ô cửa thông không cánh (đà cửa y 880) · trên là gác lửng · tường ốp gạch xanh · bàn bếp 3690–4150: bếp ga 3760 · bồn rửa inox + vòi 4090 · **giá chén trên bồn (lấy cái tô + cái ca ở đây)** · cửa sau 4190–4300 · **cây lau nhà x 3660** · sàn gạch tàu |
 
 **Chỗ dột** (khung tâm (2050, 1200)·1.0 thấy cả 5):
 
-| Chỗ | x | Rơi xuống | Vệt ố |
-|---|---|---|---|
-| D1 | 1650 | sàn trước salon | ✅ từ đầu |
-| D2 | 2050 | sàn dưới đồng hồ | ✅ từ đầu |
-| D3 | 2250 | sàn giữa nhà | ✅ từ đầu |
-| D4 | 1850 | nệm salon (thấm, nhỏ xuống sàn nếu không hứng) | ❌ mới (tối: ướt sẫm) |
-| D5 | 2400 | **nóc tivi** (y 935) | ❌ mới (tối: ướt sẫm, vẫn nhỏ) |
+| Chỗ | x | Rơi xuống | Đồ hứng | Vệt ố |
+|---|---|---|---|---|
+| D1 | 1650 | sàn trước salon | thau 1 | ✅ từ đầu |
+| D2 | 2050 | sàn dưới đồng hồ | thau 2 | ✅ từ đầu |
+| D3 | 2250 | sàn giữa nhà | thau 3 | ✅ từ đầu |
+| D4 | 2400 | **nóc tivi** (y 935) | **cái tô** (Thanh trèo ghế đặt) | ❌ mới |
+| D5 | 1780 | sàn trước salon (**so le D1**) | **cái ca** (sau màn trượt thau) | ❌ mới |
 
-> ⚠️ Toạ độ **y** của cột "Khung" trong bảng đoạn liền dưới đây viết theo bản nháp cũ (chân 1880). Khi làm storyboard tính lại theo chân y 1650 bằng `gioi_han_khung()` – x giữ nguyên.
+> **Con Mực tông đổ THAU 1 (D1, x1650)** ở đoạn G → nước loang trước salon + ướt mép nệm.
+> ⚠️ Cột x/y chỉ gợi ý; khi dựng tính theo chân y 1650 + `gioi_han_khung()`, **lệch thì theo code** `mai_ton_dot.py`.
 
-**Đồ "nhìn là biết Việt Nam" (#35):** mái tôn sóng rỉ, kèo gỗ, gạch thông gió, cửa sắt kéo, xe Wave, nồi cơm điện, thau nhôm, bồn rửa inox, bếp ga đôi, gạch tàu, cây lau nhà, ghế đẩu nhựa đỏ.
+**Đồ "nhìn là biết Việt Nam" (#35):** mái tôn sóng rỉ, kèo gỗ, gạch thông gió, cửa sắt kéo, xe Wave, nón bảo hiểm, thau nhôm, bồn rửa inox, bếp ga đôi, gạch tàu, cây lau nhà, ghế đẩu nhựa đỏ.
 
 ---
 
-## Bảng đoạn liền (khung = tâm x,y · zoom)
+## Bảng đoạn liền – MỘT TAKE, KHÔNG CẮT
 
-| Đoạn | Thời gian | Khung | Hình | Thoại / âm thanh |
-|---|---|---|---|---|
-| **A** Luật | 0–9s | **(2025, 1180)·1.0 giữ tới 5s** → lia phải (2950, 1400)·1.3 → (3800, 1350)·1.4 → lia về trái | **0s:** sấm "ĐÙNG", giọt đầu "tách" từ vệt D2 xuống sàn.<br>Má (áo mưa) chống nạnh, **chỉ lần lượt 3 vệt ố**; số 1-2-3 nảy theo ngón tay.<br>**Nói xong luật** mới hất tay về cầu thang, khung lia theo: **chồng 3 thau**, rồi qua bếp: **lòng nồi gạo**, bồn rửa **ngập xoong chảo**.<br>Lia về theo Má | Má: "Dột **ba chỗ**, **ba cái thau**. **Ướt một giọt**, tối lau nguyên nhà!" (0,5–4,5s) |
-| **B** Má đi, 3 thau | 9–21s | Theo Má (800, 1300)·1.2 → giữ ở cửa → zoom ra **(2025, 1180)·1.0** | Má vừa dắt xe vừa **chỉ ngược về bếp**. Ra mưa, kéo cửa sắt xuống, **bấm ổ khoá ngoài "cạch"**. Trong khung lọt **nón đỏ của Ba trên móc**.<br>**Mưa ào**, D1–D3 nhỏ giọt. Thanh chạy phải ra khỏi khung, ôm 3 thau vô lại, đặt D3 → D2 → D1 ("tong–tong–tong" liền nhịp). Số "**3/3**" ✔.<br>Thanh bật tivi (tiếng cải lương), nằm dài trên salon cạnh con Mực | Má: "Gạo vo rồi, tới giờ bấm nồi nghen!"<br>Thanh (nói chồng tiếng kéo cửa sắt): "Dạ con biết rồi Má!"<br>Thanh (gác chân): "Ba chỗ ba thau. **Dễ ợt!**" |
-| **C** Dột 4, dột 5 | 21–43s | **(2025, 1180)·1.0** → gió "RẦM" tilt **lên trần** (1950, 680)·1.5 → xuống (1850, 1400)·1.4 → lia trái (800, 1250)·1.4 → về **(2025, 1180)·1.0** → (2400, 1300)·1.6 → lia phải (3800, 1350)·1.4 → về tivi → **cận nóc tivi** (2400, 1330)·2.4 → **(2025, 1180)·1.0** | **KHÔNG THOẠI ~18s.**<br><br>**Dột 4:** gió giật, tilt lên thấy **tấm tôn rỉ xê dịch**, vụn rỉ rơi lả tả. D4 "tách" **trúng mũi con Mực**, Mực nhảy xuống. Nệm loang ướt, **nhỏ "tong" một giọt xuống sàn gạch**. Thanh bật dậy, **quỳ xuống lấy vạt áo cá lóc chùi lẹ vệt nước** rồi ngó trước ngó sau. Ánh mắt lướt qua **nón đỏ trên móc** → chạy trái giật nón, đặt lên nệm hứng. Số "**4/3**" đỏ.<br><br>**Dột 5:** Thanh vừa thở ra thì D5 "tách" trên **nóc tivi**, **màn hình chớp nhiễu "xẹt"**. Thanh ôm đầu chạy vô bếp. Bồn rửa ngập xoong: lắc đầu. **Chộp lòng nồi gạo**, chạy ra đặt lên nóc tivi. Cận: **vài hột gạo văng ra nằm trên nóc tivi đen**. Tivi hết nhiễu. Số "**5/3**".<br><br>Rộng: Thanh đứng giữa 5 cột giọt, mắt đảo theo từng giọt, cười run | Nhạc "đánh trùm" (Final Boss) · SFX gió, tôn rầm, tách, tong, xẹt nhiễu, chân lẹp xẹp |
-| **D** Vo gạo, cái nón | 43–64s | **Cận lòng nồi** (2400, 1330)·2.4 → lia phải theo Thanh (3800, 1350)·1.4 (thấy nồi + bồn rửa) → giữ → lia trái theo Thanh (2400, 1300)·1.4 → (1850, 1300)·1.4 → theo Thanh ra cửa (800, 1250)·1.2 → về salon **(1750, 1300)·1.4** | Mưa nhỏ dần.<br>Thanh nhấc lòng nồi xuống. Cận: **nước đục ngầu, vụn rỉ nổi trên gạo**.<br>Thanh ôm vô bếp, hứng **vòi nước ở bồn rửa**, **vo, chắt** một lần: vụn rỉ trôi theo nước, gạo trắng lại. Đang hứng vòi lần hai thì ngoài phòng khách **"tách – XẸT"** (giọt cuối rơi xuống nóc tivi trống). Thanh giật bắn, **vặn vòi hết cỡ**, nước ào đầy lòng nồi (lố tay). Nhét vô nồi, bấm "tạch", đèn đỏ.<br>Chạy ra **lấy vạt áo chùi nóc tivi**. Mưa tạnh hẳn.<br>Thanh ra salon **bưng cái nón đầy nước** (đi khép nép, nước sóng sánh) tới cửa sắt. Lay cửa: **khoá ngoài, kẹt cứng**. Thanh **treo tạm nón lên móc**; móc oằn xuống, nước sóng sánh sát miệng nón **nhưng không tràn**.<br>Về salon, nhìn sàn khô bóng, chống nạnh, rồi **nằm vật ra ngủ**. Con Mực leo lên nằm cạnh | Thanh: [thì thầm] "**Thôi xong…**"<br>SFX vo gạo xào xạc, nút "tạch", cửa sắt lạch cạch<br>Thanh (treo nón): "Lát đổ…"<br>Thanh (nằm xuống): "Năm chỗ… mà **sàn khô re!**" |
-| ✂️ **E** Cơm nhão, hột gạo | 64–84s | **Cắt duy nhất, cùng khung salon (1750, 1300)·1.4**, tối, đèn tuýp, lâm râm mưa. Thanh đang ngủ y nguyên → lia trái theo tiếng cửa (900, 1300)·1.4 → theo Má lia phải vô bếp (3800, 1350)·1.4 → theo Má về (2400, 1300)·1.4 → **cận nóc tivi** (2400, 1330)·2.4 → tilt lên (2400, 700)·1.5 → trung 2 người (2250, 1350)·1.4 | Tiếng ổ khoá, **cửa sắt kéo lên "rẹt"**, Thanh giật mình ngồi dậy. Má (áo mưa ướt) đi vô, ngó sàn khô, 3 thau vẫn tong tong đúng chỗ, gật gù (đi ngang móc, không để ý nón).<br>Vô bếp mở nồi, xới: **cơm nhão nhoẹt**, vá kéo lên chảy dây. Má khựng. Thanh ló đầu vô bếp, gãi đầu.<br>Má bưng nồi ra phòng khách. **Đi ngang tivi: "tách"**, giọt D5 rơi **trúng ngay hột gạo trên nóc tivi**. Má dừng. Cận: hột gạo trắng ướt trên nóc tivi đen. Má **ngước lên**: vệt ố mới ướt sẫm. Nhìn xuống Thanh | Má: "Sàn khô. Giỏi!"<br>Má: "**Trời đất quỷ thần ơi!** Cơm gì mà **nhão như cháo** dị?"<br>Thanh (lúc Má đang bưng nồi đi): "Dạ… gạo mùa mưa nó… **hút nước** đó Má."<br>Má: "Hút nước… mà gạo **leo lên nóc tivi** hút hả con?" |
-| **F** Cái nón | 84–100s | Trung (2250, 1350)·1.4 → lia trái theo ánh mắt Má (1850, 1100)·1.4 (vệt ố 4 + nệm loang) → **(1200, 1180)·1.0** (thấy móc nón x 760 bên trái, Má bên phải) → trung (850, 1350)·1.4 | Thanh **ưỡn ngực**, chỉ xuống sàn.<br>Má không cãi, ngước lên **vệt ố thứ 4 trên salon**, nhìn **nệm loang một vòng tròn đúng cỡ đáy nón**. Ánh mắt Má trượt sang trái: **nón đỏ oằn trên móc**.<br>Thanh thấy, **mặt tái**, phóng lên trước Má, **giành nhấc nón xuống**. Giật mạnh quá → nón chúi, **nước ĐỔ ÀO lên chân Thanh**, loang ra sàn gạch bông quanh chỗ đứng.<br>Thanh đứng chết trân giữa vũng nước, nón trên tay. Im 1 nhịp (lâm râm). Má khoanh tay | Thanh: "Dạ… nhưng **sàn khô re** mà Má! Con **đâu có phạm luật**!"<br>Thanh (phóng tới): "Để… để con cất cho Má!"<br>SFX nước ào<br>Má (nhẹ nhàng): "Ừ. **Giờ thì ướt rồi đó.**" |
-| **G** Phạt êm | 100–116s | (1500, 1300)·1.2 → trung (2400, 1450)·1.4 → zoom ra (2025, 1180)·1.0 → end card 1,5s | Thanh cầm **cây lau nhà** lau từ cửa vô tới giữa nhà, mồ hôi nhễ nhại. Má ngồi salon ăn cháo; con Mực nằm **trên nệm cạnh Má**.<br>Thanh lau tới trước kệ tivi thì **D5 "tách" xuống nóc tivi trống, màn hình "xẹt"**. Thanh nhìn Má.<br>Má **đưa tô cháo cho Thanh**, hất cằm về ghế đẩu. Thanh **kéo ghế đẩu sát cạnh kệ, đứng lên**, hai tay **giơ tô cháo lên đúng chỗ lòng nồi đặt hồi chiều**, ngay dưới D5. "Tách", rơi vô tô.<br>Con Mực trên nệm ngửa mặt hứng giọt D4 | Má: "Lau xong rồi thì… **con hứng thế nồi** nghen."<br>SFX tách<br>Thanh: "Má ơiii…"<br>Nhạc kết |
+> **Nguyên tắc camera:** chuyển động nằm ở **Thanh**, không ở máy. Camera chỉ **trượt chậm / zoom nhẹ**; cao trào "chuyên gia" (E) **giữ khung rộng đứng yên** để Thanh chạy đẩy–kéo thau *bên trong khung*. 5 chỗ dột gom trong 1 dải ngang (x 1650–2400). Chiều→tối chuyển bằng **ánh sáng**, không cắt cảnh. (Khung tâm x,y·zoom chỉ gợi ý; **lệch thì theo code** `mai_ton_dot.py`.)
 
-**Đếm:** 17 câu thoại (~160 âm tiết trong 116s, thưa, có thở), 2 người nói. Đoạn C **~18s không thoại**, đoạn D phần lớn không thoại, có 3 câu lẩm bẩm. Đúng 1 lần cắt.
+| Đoạn | Hình | Thoại / âm thanh |
+|---|---|---|
+| **A** Luật (chiều) | **0s:** sấm "ĐÙNG", giọt đầu "tách" từ vệt D2 xuống sàn. Má (áo mưa, cầm nón bảo hiểm) chống nạnh, **chỉ lần lượt 3 vệt ố**; số 1-2-3 nảy theo ngón tay. | Má: "Dột **ba chỗ**, **ba cái thau**. **Ướt một giọt**, tối lau nguyên nhà!" |
+| **B** Má đi (**bằng xe**) | Má **đội nón**, **dắt xe Wave ra đúng chiều, tay cầm ghi-đông** → nổ máy "brum brum" đi khuất trái. Kéo cửa sắt "RẸT RẸT", **bấm ổ khoá ngoài "CẠCH"**. **Xe + Má rời khung, tiệm trống.** | Thanh (chồng tiếng cửa): "Dạ con biết rồi Má!" |
+| **C** Bày thau, nằm coi | **Mưa ào**, D1–D3 nhỏ giọt. Thanh ôm 3 thau đặt D3→D2→D1 ("tong–tong–tong"). Số "**3/3**" ✔. Bật tivi (cải lương), **nằm thật trên salon** (lưng tựa nệm, chân gác thành ghế, đầu kê) cạnh con Mực. | Thanh (gác chân): "Ba chỗ ba thau. **Dễ ợt!**" |
+| **D** Dột 4 (tivi) + lấy tô | Gió "RẦM", tilt lên **tôn rỉ xê dịch**, vụn rỉ rơi. D4 "tách" **nóc tivi**, màn hình nhiễu "XẸT". Thanh bật dậy, **chạy ra giá chén lấy cái tô**, **kéo ghế đẩu đỏ tới, trèo lên đặt tô** lên nóc tivi hứng (thấy rõ hành động). Số "**4/3**". | [không thoại] → Thanh: [thì thầm] "**Thôi xong…**" |
+| **E** Dột 5 + "chuyên gia" (**GIỮ KHUNG RỘNG, ~10s không thoại**) | D5 "tách" trước salon, **so le với D1** – Thanh hết thau, **hai tay đẩy–kéo một cái thau qua lại** đỡ D1↔D5 cho kịp từng giọt, mặt nghiêm túc, chạy tới lui, mồ hôi. Cuối cùng **chộp cái ca** đặt nốt chỗ hở → **cả 5 có đồ hứng, sàn khô re**. Số "**5/3**" nảy. *Camera đứng yên khung rộng; chỉ Thanh động.* | Nhạc "đánh trùm" (Final Boss) · SFX gió, tôn rầm, tách, tong, xẹt nhiễu, chân lẹp xẹp · (cuối) Thanh: "Năm chỗ… mà **sàn khô re!**" |
+| **F** Thở phào → **tối dần** | Mưa ngớt. Thanh **nằm vật ra salon** thở; con Mực leo lên nằm cạnh. **Giữ nguyên khung — ánh sáng tối dần, mưa tạnh, đèn vàng bật** (sang tối, KHÔNG CẮT). | Nhạc lắng (The Drive, nhỏ dần) |
+| **G** Má về + **CON CHÓ PHÁ** | *Brum brum* — **tiếng xe Má về** phía trái. Con Mực **bật dậy mừng**, phóng xuống salon chạy về phía cửa → **tông trúng THAU 1 (D1)** → **nước ĐỔ ÀO** ra sàn, ướt mép nệm. Thanh **chết trân**. Má **chạy xe tới, bước xuống xe**, mở khoá "CẠCH", kéo cửa "RẸT" vô — **khựng** nhìn bãi nước + con Mực cụp đuôi + trận địa thau/tô. | SFX: xe brum, chó chạy, **thau lật "RỔN" + nước "ÀO"**, cửa RẸT · Nhạc "Inescapable" nhấn cú đổ rồi **tắt** |
+| **H** Phán xử | Má đảo mắt trận địa thau + cái tô trên nóc tivi. Thanh **chỉ con chó**, mếu máo. Má **thản nhiên lấy cây lau nhà dúi cho Thanh**, hất cằm ra bãi nước. | Má: "Nhà hay **vựa thau** vậy con?"<br>Thanh: "Dạ… **tại con chó phá**!"<br>Má: "Luật là luật. **Lau cả nhà.**" |
+| **I** Kết | Thanh **hai tay nắm cán cây lau**, lau từ vũng nước ra, mặt thiểu não. Con Mực ngồi cạnh **ngoe nguẩy đuôi vô tội**. Lau được một đường, **một giọt mới "tách" rơi trúng đầu Thanh**; nó ngước lên méo xệch. Tối màn. | Thanh: "**Má ơiii…**"<br>(tách) · Nhạc kết ấm |
+
+**Đếm:** 9 câu thoại (~95 âm tiết, thưa, có thở), 2 người nói. Đoạn E **~10s không thoại** (chuyên gia). **MỘT TAKE LIỀN, 0 lần cắt** (chiều→tối bằng ánh sáng).
 
 ---
 
@@ -123,46 +124,39 @@
 
 | Thông tin | Gặt ở | Gieo ở | Gieo bằng gì |
 |---|---|---|---|
-| Nhà có đúng 3 chỗ dột, 3 thau | B, C ("4/3") | A | 3 vệt ố trong khung + Má chỉ; khung lia tới chồng 3 thau |
-| **Ướt sàn = lau nguyên nhà** | F (nón đổ), G (lau) | A | Câu luật 0,5–4,5s |
-| Phải hứng D4 bằng mọi giá | C | C | Nệm thấm, nhỏ "tong" xuống sàn; Thanh chùi bằng vạt áo |
-| Nón bảo hiểm của Ba ở đâu | C | B | Nón đỏ trên móc, lọt khung lúc Má ra cửa |
-| Lòng nồi gạo vo sẵn ở bếp | C | A–B | Khung lia qua bếp ở A + câu Má ở B |
-| Vì sao không lấy xoong | C | A | Bồn rửa ngập xoong chảo |
-| Vì sao phải cứu tivi | C | B (Thanh bật tivi coi) | Màn hình chớp nhiễu khi bị dột |
-| Dột thêm + vụn rỉ | C, D | A (trần rỉ loang) | Gió "RẦM", tilt lên thấy tôn xê dịch, vụn rỉ rơi |
-| Gạo dơ → vo lại → lố nước | E (cơm nhão) | D | Cận nước đục → vo, chắt → "tách–xẹt" làm giật mình vặn vòi hết cỡ |
-| Vì sao nón không được đổ | D | B | Má bấm ổ khoá ngoài cửa sắt |
-| **Nón còn nguyên nước trên móc** | F | D | Treo tạm, móc oằn, "Lát đổ…" rồi ngủ quên (#31) |
-| Vì sao Thanh quên | D–E | D | Nằm ngủ trên salon; tối Má về đánh thức |
-| Hột gạo trên nóc tivi | E | C | Cận gạo văng lúc đặt lòng nồi |
-| D5 còn dột lúc tối | E, G | D ("tách–xẹt" giọt cuối), E | Lâm râm + "tách" trúng hột gạo |
-| Vết nón trên nệm | F | C | Nón đặt trên nệm hứng D4 |
-| Thanh nói xạo | E | persona | Gãi đầu |
-| "Hứng thế nồi" | G | C | Lòng nồi từng nằm đúng chỗ đó trên nóc tivi |
+| Nhà có đúng 3 chỗ dột, 3 thau | C ("3/3"), D ("4/3") | A | 3 vệt ố trong khung + Má chỉ |
+| **Ướt sàn = lau nguyên nhà** | H (phán), I (lau) | A | Câu luật đầu phim |
+| 3 thau không đủ cho 5 chỗ | D, E | A–D | Số đếm "3/3 → 4/3 → 5/3" |
+| Vì sao phải cứu tivi | D | C (Thanh bật tivi coi) | Màn hình chớp nhiễu khi bị dột |
+| Dột thêm + vụn rỉ | D, E | A (trần rỉ loang) | Gió "RẦM", tilt lên thấy tôn xê dịch |
+| Thanh hứng khô được hết | E | E | Chộp ca đặt nốt, "sàn khô re", sàn sạch |
+| **Xe Má đi rồi mới về** | G | B | Má dắt xe ra, tiệm trống suốt giữa phim |
+| **Con chó sẽ mừng Má về** | G | C, F | Con Mực nằm cạnh Thanh coi tivi / ngủ – thân với nhà |
+| **Tai nạn đổ thau** | G | C | Thau đặt ngay trước salon, cạnh chỗ chó nằm → đường chó chạy ra cửa |
+| Vì sao đổ đúng lúc Má về | G | G | Chó nghe tiếng xe → mừng → phóng ra đón → tông thau |
+| Thanh chống chế đổ thừa | H | persona | Chỉ con chó "tại con chó phá" |
+| Dột vẫn còn lúc tối | I | F, E | "Tách" rơi trúng đầu Thanh lúc lau |
 
 ---
 
 ## Asset
 
-| Có sẵn | Phải làm mới |
+| Có sẵn | Phải làm mới / sửa |
 |---|---|
-| `ve_nv` bao, ma; `ve_con_muc`; `phong_khach.py`: bo_salon, dong_ho, ke_tivi, tivi, cay_chau, cau_thang, non_bao_hiem; `bong_bong`; `xe_wave`; ghế đẩu (tập 05) | **Bối cảnh to 4320×2160** + **bản tối** (người dùng vẽ ref → Claude vẽ code): trần tôn rỉ + kèo, 3 vệt ố + 2 vệt mới, cửa sắt kéo có ổ khoá, gầm cầu thang, bếp |
-| | Thau nhôm ×3 · bồn rửa ngập xoong chảo · nồi cơm điện + lòng nồi + gạo (sạch / nước đục vụn rỉ) · bồn rửa inox + vòi + bếp ga · cây lau nhà |
-| | Cột giọt dột · vũng nước · dòng nước đổ ào · mưa ngoài cửa · màn hình tivi nhiễu · áo mưa Má · tô cháo · số đếm "3/3, 4/3, 5/3" |
-| | Động tác mới: quỳ chùi sàn bằng vạt áo, vo gạo, bưng nón đầy nước đi khép nép, ngủ trên salon, lau nhà, đứng ghế giơ tô |
+| `ve_nv` bao, ma; `ve_con_muc`; `phong_khach.py`: bo_salon, dong_ho, ke_tivi, tivi, cay_chau, cau_thang; `bong_bong`; `xe_wave`; ghế đẩu (tập 05); **bối cảnh to 4320×2160 + bản tối** (`nen/tang_tret.py`); thau nhôm ×3; cây lau nhà; cột giọt; vũng nước; **dòng nước đổ ào** (thau lật); tivi nhiễu; áo mưa + **nón bảo hiểm Má**; số đếm; cái tô (bản 6) | **Cái ca** (hứng D5) · động tác **đẩy–kéo thau "chuyên gia"** · **Thanh trèo ghế đặt tô** · **con Mực phóng chạy + tông thau** · **thau lật đổ nước ào** · **nằm salon tư thế thật** · **Má dắt/chạy xe đúng chiều, tay cầm ghi-đông** · **chuyển sáng chiều→tối liền khung** |
+| **Bỏ (so với bản 6):** nón làm đồ hứng, treo nón lên móc, "lát đổ", vòng nước rỉ trên nệm (nem_loang) làm bằng chứng, 2 cú lật, câu "hứng thế tô" | |
 
 ---
 
-## Nhạc dự kiến (#53, nghe thử rồi chốt)
+## Nhạc (#53, không lặp tập 04–05)
 
 | Đoạn | Bài | Lý do |
 |---|---|---|
-| A–B | **cần bài vui mới** (`happy/` mới có 2 bài cũ). Tạm dùng `nhac-hieu-v1` tự làm | Không lặp Snickerdoodle |
-| C | `dramatic/Myuu - Final Boss.mp3` | Phóng đại kiểu "đánh trùm" cho mấy giọt nước → hài |
-| D | `dramatic/Kevin MacLeod - The Drive.mp3`, cắt phụt ở "tách–xẹt", nhỏ dần khi Thanh ngủ | Vo gạo, giấu nón |
-| E–F | `dramatic/Ugonna Onyekwe - Inescapable.mp3` (đầu bài −28 dB, lên dần), **tắt hẳn lúc nước đổ ào** | Má lần ra từng bằng chứng |
-| G | **cần bài ấm/vui mới** | Kết |
+| A–C | bài vui (Sugar Zone) | Mở, bày thau, "dễ ợt" |
+| D–E | `dramatic/Myuu - Final Boss.mp3` | "Đánh trùm" cho mấy giọt + cao trào chuyên gia → hài |
+| F | `dramatic/Kevin MacLeod - The Drive.mp3`, nhỏ dần khi Thanh thở/tối dần | Thở phào, chuyển tối |
+| G | `dramatic/Ugonna Onyekwe - Inescapable.mp3` nhấn cú chó tông đổ, **tắt hẳn** lúc nước đổ ào | Tai nạn |
+| H–I | bài ấm/vui (Spring In My Step) | Phán xử êm + kết |
 
 ---
 
@@ -173,13 +167,9 @@
 | Vòng 1 | **71/100** | 19 | 17 | 21 | 14 |
 | Vòng 2 | **75/100** | 18 | 20 | 21 | 16 |
 | Vòng 3 | **74/100** | 18 | 20 | 21 | 15 |
-| Bản 4 (người dùng cho chấm lại) | **73/100** | 18 | 20 | 21 | 14 |
 
-**Bản 4 bị chê:**
-- C, D thiếu thời gian.
-- D chùng, và trùng đối thủ (đồng hồ 5:35 + xe tưởng Má về).
-- Nón nhỏ giọt mà Má vẫn khen sàn khô.
-- Dột 5 rơi xuống nóc tivi chứ không xuống sàn.
-- 2 khung lọt mép.
+**Bản 5** dựng thành video (giọng ElevenLabs) nhưng người dùng chê **lòng nồi gạo đi hứng + cơm nhão phi lý**.
 
-**Bản 5:** sửa hết các điểm trên. Chờ người dùng duyệt.
+**Bản 6** (dựng 04/12): bỏ cơ chế gạo, nhấn "chuyên gia hứng dột", hứng D5 bằng tô, bằng chứng = vòng nước rỉ trên nệm, một take liền. Người dùng xem video rồi chê tiếp: **cái nón hứng nước rồi treo lên móc vô lý**; câu **"con hứng thế tô"** vô lý (tô đang hứng ngon); + 7 lỗi dựng (xe ngược, nằm ngang, tô tự hiện, thau tự trôi, đi quá chỗ máng, xe ở nhà khi Má chưa về, cầm chổi không bằng tay).
+
+**Bản 7 (người dùng duyệt 05/12):** bỏ hẳn nón-hứng (nón = đồ Má đi xe); cao trào đổi thành **con chó mừng Má về, tông đổ thau → lau cả nhà**; kết xoáy đúng luật "ướt một giọt = lau cả nhà", bỏ câu "hứng thế tô"; sửa 7 lỗi dựng. Chờ dựng lại video + chấm.

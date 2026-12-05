@@ -1,7 +1,7 @@
 # Đăng YouTube – Gia đình miền Tây tập 01 "Hội ăn lẹ" (Short 9:16, 55s)
 
 - File video: `video/hoi-an-le.mp4` · Thumbnail: `video/thumbnail-01.jpg` (cảnh đám giỗ, chữ "ĐÁM GIỖ NHÀ ÔNG SÁU"; dựng bằng `video/thumbnail_01.py`)
-- Kênh: Song Tử Kể Sử · **Lên lịch 29/11/2026 15:30** (giờ VN) · Danh mục: Phim và hoạt hình · Không dành cho trẻ em
+- Kênh: Song Tử Kể Chuyện · **Lên lịch 29/11/2026 15:30** (giờ VN) · Danh mục: Phim và hoạt hình · Không dành cho trẻ em
 - Nội dung đã chỉnh sửa/tổng hợp (AI): **Không** (hoạt hình, không giống người/cảnh thật)
 
 ## Tiêu đề (đã dùng bản A) – trọng tâm "đám giỗ nhà ông Sáu", KHÔNG đưa Elsu lên tiêu đề/thumbnail/từ khoá

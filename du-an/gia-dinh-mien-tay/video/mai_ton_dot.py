@@ -70,7 +70,7 @@ def kf(T, ds):
 _NEN = {}
 
 
-def nen(gio='chieu', uot=(), non=True, cua=None, xe=True, long_noi=True):
+def nen(gio='chieu', uot=(), non=True, cua=None, xe=True, long_noi=False):
     key = (gio, tuple(uot), non, cua, xe, long_noi)
     if key not in _NEN:
         _NEN[key] = TT.ve(gio, dot=(1, 2, 3), uot=uot, non_tren_moc=non, cua=cua, xe=xe, co_long_noi=long_noi).makeImageSnapshot()
@@ -191,6 +191,47 @@ def non_tay(c, hx, hy, day=True, huong=1, nghieng=0):
     c.restore()
 
 
+def to_hung(c, x, y, s=1.0, day=True):
+    """cái tô sứ hứng nước – đáy ở (x, y), miệng loe, chỉ xanh miền Tây."""
+    w, h = 62 * s, 30 * s
+    p = poly([(x - w, y - h), (x + w, y - h), (x + w * 0.6, y), (x - w * 0.6, y)])
+    c.drawPath(p, to(0xFFF2EFE8)); c.drawPath(p, net(3))
+    c.drawPath(oval(x, y - h, w, 11 * s), to(0xFFE6DFD2)); c.drawPath(oval(x, y - h, w, 11 * s), net(3, 0xFF3E6E9A))
+    if day:
+        c.drawPath(oval(x, y - h, w * 0.78, 8 * s), to(S.NUOC))
+
+
+def ca_hung(c, x, y, s=1.0):
+    """cái ca nhựa hứng nước – trụ xanh, quai bên phải; đáy ở (x, y)."""
+    w, h = 26 * s, 54 * s
+    c.drawRect(skia.Rect.MakeXYWH(x - w, y - h, 2 * w, h), to(0xFF6FA8D8)); c.drawRect(skia.Rect.MakeXYWH(x - w, y - h, 2 * w, h), net(3))
+    c.drawPath(oval(x, y - h, w, 8 * s), to(0xFF4E86B8)); c.drawPath(oval(x, y - h, w, 8 * s), net(3))
+    c.drawPath(oval(x, y - h, w * 0.7, 6 * s), to(S.NUOC))
+    q = skia.Path(); q.moveTo(x + w, y - h + 10 * s); q.quadTo(x + w + 24 * s, y - h * 0.5, x + w, y - 12 * s)
+    c.drawPath(q, net(6 * s, 0xFF6FA8D8))
+
+
+def xe_di(c, x, y, s=1.0):
+    """xe Wave quay ĐẦU SANG TRÁI (hướng đi ra cửa) – lật ngang xe_wave quanh trục x."""
+    c.save(); c.translate(2 * x, 0); c.scale(-1, 1); xe_wave(c, x, y, s); c.restore()
+
+
+def thau_do(c, x, Gc, k):
+    """thau bị tông LẬT NGHIÊNG + nước ĐỔ loang ra sàn (k=0..1)."""
+    c.save(); c.rotate(-52, x, Gc); S.thau(c, x - 10, Gc, nuoc=False); c.restore()
+    S.vung_nuoc(c, x - 70 * k, Gc + 22, 44 + 230 * k, 16 + 34 * k)
+    if k < 0.6:
+        c.drawPath(poly([(x - 30, Gc - 60), (x + 20, Gc - 60), (x - 90 * k - 40, Gc + 10), (x - 90 * k - 120, Gc + 20)]), to(0xB08FC4E6))
+
+
+def cho(c, x, y, s=0.62, lean=0, chay=False):
+    """con Mực: ngồi (lean=0) hoặc phóng chạy (lean nghiêng + vạch tốc độ phía sau phải)."""
+    c.save(); c.rotate(lean, x, y); ve_con_muc(c, x, y, s, 3.5); c.restore()
+    if chay:
+        for i in range(3):
+            c.drawLine(x + 70 + i * 24, y - 70 - i * 12, x + 120 + i * 24, y - 70 - i * 12, net(5, 0xFF9AA0A4))
+
+
 def toi_phu(c, a=0x48203560):
     c.drawRect(skia.Rect.MakeWH(W, H), to(a))
 
@@ -241,45 +282,40 @@ def a01(c):
 
 
 def a02(c):
-    """Má hất tay về cầu thang – khung lia phải: chồng 3 thau → bếp (lòng nồi, bồn ngập xoong) → lia về theo Má."""
+    """Má chỉ về gầm cầu thang (chồng 3 thau) rồi quay ra – lia nhẹ, KHÔNG qua bếp."""
     T = V['T']
-    cam(c, T, [(0, *CZ1), (1.2, 3150, Y14, 1.4), (2.3, 3150, Y14, 1.4), (3.2, 3900, Y14, 1.4), (4.3, 3900, Y14, 1.4),
-               (5.6, 1600, 1250, 1.2)], nen())
-    xm, dm = di_toi(T, 4.3, 6.0, 1720, 1100)
-    m = nv(c, 'ma', xm, G + 20, dict(bc='thuong', tay={1: (110, -10)} if T < 1.4 else {}, nhin=0.6 if T < 4.3 else -0.6,
+    cam(c, T, [(0, *CZ1), (1.2, 3150, Y14, 1.4), (2.4, 3150, Y14, 1.4), (3.8, 1600, 1250, 1.2)], nen())
+    xm, dm = di_toi(T, 2.4, 4.2, 1720, 1200)
+    m = nv(c, 'ma', xm, G + 20, dict(bc='thuong', tay={1: (110, -10)} if T < 1.6 else {}, nhin=0.6 if T < 2.4 else -0.6,
                                       **(di(T) if dm else {})))
     ao_mua(c, m)
-    nv(c, 'bao', 2380, G + 40, dict(bc='so', nhin=0.6 if T < 4.3 else -0.6))
+    nv(c, 'bao', 2380, G + 40, dict(bc='so', nhin=0.6 if T < 2.4 else -0.6))
     S.ra(c)
-    if 1.2 < T < 2.4:
+    if 1.2 < T < 2.6:
         x, y = S.S(TT.THAU_X, TT.TUONG_SAN - 40)
         S.mui_ten(c, [(x + 140, y - 300), (x + 120, y - 160), (x + 10, y - 70)], col=0xDDD8352B)
-    if 3.2 < T < 4.4:
-        x, y = S.S(TT.LONG_NOI_X, TT.TUONG_SAN - 290)
-        S.mui_ten(c, [(x - 150, y - 300), (x - 120, y - 150), (x, y - 40)], col=0xDDD8352B)
-        x, y = S.S(TT.BON_RUA_X, TT.TUONG_SAN - 300)
-        S.mui_ten(c, [(x + 150, y - 330), (x + 130, y - 170), (x + 20, y - 50)], col=0xDD2E86DE)
 
 
 # ================================================================== B · Má đi, 3 thau
 def a03(c):
-    """Má dắt xe ra cửa, vừa đi vừa chỉ ngược về bếp; nón đỏ của Ba trên móc lọt khung."""
+    """Má (áo mưa có mũ) DẮT XE (đầu xe quay TRÁI – hướng đi) tay cầm ghi-đông, ra cửa rồi khuất. Xe + Má rời khung, tiệm trống."""
     T = V['T']
-    n = nen(cua='mo', xe=False)
-    cam(c, T, [(0, 1300, 1250, 1.2), (2.0, 760, 1250, 1.2)], n)
-    t_di = moc(0, 0.4) + 1.6
-    xx, dx = di_toi(T, t_di, t_di + 2.4, TT.XE_X, -420)
-    xe_wave(c, xx, GAP_XE, 1.8)
-    xm, dm = di_toi(T, 0, 0.8, 1000, TT.XE_X + 170)
-    if T > t_di:
-        xm = xx + 170
-    m = nv(c, 'ma', xm, G + 30, dict(bc='thuong', tay={1: (120, 0)} if 0.8 < T < t_di else {-1: (60, 30)},
-                                      nhin=0.6 if T < t_di else -0.5, **(di(T) if dm or dx else {})))
+    n = nen(cua='mo', xe=False, non=False)
+    cam(c, T, [(0, 560, 1250, 1.1), (3.0, 500, 1200, 1.1)], n)
+    t_di = 0.6
+    xx, dx = di_toi(T, t_di, t_di + 3.2, 560, -420)
+    xe_di(c, xx, GAP_XE, 1.7)
+    xm = xx - 320                                        # Má đứng BÊN TRÁI, TÁCH HẲN khỏi thân xe (tránh tấm chắn chân thò sau vai)
+    m = nv(c, 'ma', xm, G + 30, dict(bc='thuong', tay_kieu='buong', nhin=-0.5, **(di(T, 1.6) if dx else {})))
     ao_mua(c, m)
-    nv(c, 'bao', 1150, G + 10, dict(bc='vui', nhin=-0.6))
+    # TODO(acc sau): vẽ MỘT cẳng tay (màu da, KHÔNG xanh) từ mép phải áo mưa với sang NẮM ghi-đông.
+    #   Ghi-đông/tay lái nằm ở cột trước xe (trái xe, sau khi xe_di lật). Grip cũ (xx-150, GAP_XE-300)
+    #   nằm quá CAO (ngang kính/gương) nên tay thành thanh chĩa lên. Cần hạ grip xuống ngang hông
+    #   (~GAP_XE-170) và đặt Má sát ghi-đông hơn (vd xm=xx-240) để cẳng tay NGẮN, chúc nhẹ xuống.
+    #   Đã thử nhiều lần chưa ưng → tạm để Má buông tay trong áo mưa (áo choàng che tay, dắt xe hiểu theo bối cảnh).
+    nv(c, 'bao', 1000, G + 10, dict(bc='vui', nhin=-0.6))
     S.ra(c)
     mua_cua_s(c, T)
-    bb(c, 'Gạo vo rồi, **tới giờ bấm nồi** nghen!', 560, 300, S.S(*m['dau']), size=42, rong=820)
 
 
 def mua_cua_s(c, T):
@@ -461,81 +497,65 @@ def a09(c):
 
 
 def a10(c):
-    """D5 'tách' trên NÓC TIVI, màn hình nhiễu 'XẸT'. Thanh ôm đầu, chạy vô bếp: bồn ngập xoong → lắc đầu → chộp lòng nồi."""
+    """D5 'tách' nóc tivi, màn hình nhiễu 'XẸT'. Thanh hoảng, chộp cái TÔ đặt lên nóc tivi hứng. 5/3. '[thì thầm] Thôi xong…'."""
     T = V['T']
-    co_ln = T < 3.0
-    cam(c, T, [(0, 1850, Y14, 1.4), (0.5, 2350, 1300, 1.5), (1.7, 2350, 1300, 1.5), (2.4, 3900, Y14, 1.4), (3.2, 3900, Y14, 1.4),
-               (4.0, 2400, 1300, 1.4)], nen(uot=(4, 5) if T > 0.5 else (4,), non=False, long_noi=co_ln))
+    cam(c, T, [(0, 1850, Y14, 1.4), (0.6, 2350, 1250, 1.5), (2.4, 2350, 1250, 1.5), (3.6, 2100, 1120, 1.12)],
+        nen(uot=(4, 5) if T > 0.5 else (4,), non=False))
     thau3(c, T)
     S.nem_loang(c)
     PK.non_bao_hiem(c, D[4], MAT - 130, 0xFFD8352B, 1, 62)
     giot(c, D[4], TT.DOT_Y + 40, MAT - 150, T, 1.0, 0.0)
     if T > 0.5:
         giot(c, D[5], TT.DOT_Y + 40, NOC - 10, T, 0.8, 0.3)
-    if 0.7 < T < 4.6:
+    co_to = T > 2.3
+    if 0.7 < T < 2.3:
         S.nhieu_tivi(c)
-    elif T < 0.7:
-        tivi_bat(c, T)
-    if T < 1.7:
-        t = nv(c, 'bao', 2150, G + 20, dict(bc='so', tay={-1: (160, 60), 1: (160, 60)} if T > 0.8 else {}, nhin=0.6))
-    elif T < 2.6:
-        x, dang = di_toi(T, 1.7, 2.6, 2150, 3980)
-        t = nv(c, 'bao', x, G + 20, dict(bc='so', nhin=0.6, **(di(T, 2.8) if dang else {})))
-    elif T < 3.2:
-        t = nv(c, 'bao', 3980, G + 20, dict(bc='so', tay={1: (60, 10)} if T > 2.9 else {}, nhin=0.7, nghieng=8 * math.sin(T * 20) if T < 2.9 else 0))
     else:
-        x, dang = di_toi(T, 3.2, 4.2, 3980, 2550)
-        t = nv(c, 'bao', x, G + 20, dict(bc='so', tay={-1: (80, 20)}, nhin=-0.6, **(di(T, 2.8) if dang else {})))
-    if T > 3.0:
-        hx, hy = t[-1] if T > 3.2 else t[1]
-        TT.long_noi(c, hx, hy + 20, 'sach')
+        tivi_bat(c, T)
+    if co_to:
+        to_hung(c, TT.TIVI_X, NOC - 6, 1.0)
+    if T < 0.9:
+        t = nv(c, 'bao', 2150, G + 20, dict(bc='so', tay={-1: (160, 60), 1: (160, 60)} if T > 0.4 else {}, nhin=0.6))
+    elif T < 2.3:
+        x, dang = di_toi(T, 0.9, 2.0, 2150, 2520)
+        t = nv(c, 'bao', x, G + 20, dict(bc='so', tay={1: (120, 20)} if T > 1.6 else {}, nhin=0.6, **(di(T, 2.8) if dang else {})))
+    else:
+        t = nv(c, 'bao', 2560, G + 20, dict(bc='so', nhin=0.2))
     S.ra(c)
     if 0.6 < T < 1.6:
         tt_(c, 'XẸT!', *S.S(TT.TIVI_X + 60, NOC + 120), T - 0.6, size=100, goc=-8)
     if T > 0.8:
         tt_(c, '5/3', 880, 360, T - 0.8, size=110, goc=-6, col=0xFFFF5A4A)
-    if 2.6 < T < 2.95:
-        bx, by = S.S(TT.BON_RUA_X, TT.TUONG_SAN - 300)
-        c.drawLine(bx - 50, by - 60, bx + 50, by + 40, net(12, 0xFFD8352B)); c.drawLine(bx + 50, by - 60, bx - 50, by + 40, net(12, 0xFFD8352B))
+    bb(c, '[thì thầm] **Thôi xong…**', 540, 1700, S.S(*t['dau']), size=44, rong=560)
 
 
 def a11(c):
-    """Cận nóc tivi: lòng nồi đặt xuống, vài hột gạo văng ra nằm trên nóc tivi đen. Tivi hết nhiễu."""
+    """CHUYÊN GIA (GIỮ KHUNG RỘNG, máy đứng yên, ~10s KHÔNG THOẠI): Thanh canh nhịp giọt, đẩy–kéo thau qua lại,
+    chạy giữa cụm thau và tivi (nhấc tô đổ), mặt quyết tâm. Số 5/3."""
     T = V['T']
-    cam(c, T, [(0, 2400, 960, 2.0), (1.0, 2400, 900, 2.4)], nen(uot=(4, 5), non=False, long_noi=False))
-    if T < 0.5:
-        S.nhieu_tivi(c)
-        TT.long_noi(c, TT.TIVI_X, lerp(NOC - 200, NOC + 4, muot(T / 0.5)), 'sach', s=1.3)
-    else:
-        tivi_bat(c, T)
-        S.long_noi_tivi(c)
-        n = 3 if T > 0.7 else 0
-        if n:
-            S.hot_gao(c, n)
-    giot(c, D[5], 520, NOC - 80, T, 0.8, 0.3)
-    S.ra(c)
-    if 0.45 < T < 1.2:
-        tt_(c, 'CẠCH', 540, 1500, T - 0.45, size=80, goc=-4)
-    if T > 0.8:
-        for dx in (-120, -96, 110):
-            x, y = S.S(TT.TIVI_X + dx, NOC - 4)
-            c.drawCircle(x, y, 34, net(6, 0xFFD8352B))
-
-
-def a12(c):
-    """Rộng: Thanh đứng giữa 5 cột giọt, mắt đảo theo từng giọt, cười run."""
-    T = V['T']
-    cam(c, T, [(0, 2100, 1060, 1.12), (2.0, *CZ1)], nen(uot=(4, 5), non=False, long_noi=False))
-    thau3(c, T)
+    cam(c, T, [(0, 2100, 1080, 1.1)], nen(uot=(4, 5), non=False))   # MÁY ĐỨNG YÊN – chỉ Thanh động
+    sw = math.sin(T * 2.2)
+    for d in (1, 2, 3):
+        dx = int(26 * sw) if d == 2 else int(-16 * sw) if d == 1 else int(12 * sw)
+        S.thau(c, D[d] + dx)
+        giot(c, D[d] + dx, TT.DOT_Y + 40, G - 44, T, 0.9 + d * 0.13, d * 0.37)
+    S.nem_loang(c)
     PK.non_bao_hiem(c, D[4], MAT - 130, 0xFFD8352B, 1, 62)
     giot(c, D[4], TT.DOT_Y + 40, MAT - 150, T, 1.0, 0.0)
     tivi_bat(c, T)
-    S.long_noi_tivi(c); S.hot_gao(c)
+    o_tivi = (T % 3.4) < 1.4                       # pha đứng ở tivi nhấc tô đổ
+    to_hung(c, TT.TIVI_X, NOC - 6, 1.0, day=not o_tivi)
     giot(c, D[5], TT.DOT_Y + 40, NOC - 60, T, 0.8, 0.3)
-    nhin = math.sin(T * 5)
-    nv(c, 'bao', 2560, G + 40, dict(bc='cuoi_guong', nhin=nhin, nhun=0.01 * math.sin(T * 40)))
+    xr = lerp(2000, 2500, math.sin(T * 1.85) * 0.5 + 0.5)
+    quet = 24 * math.sin(T * 11)
+    nv(c, 'bao', xr, G + 20, dict(bc='gian', tay={-1: (40 + quet, 20), 1: (40 - quet, 24)},
+                                   nhin=0.6 if math.sin(T * 1.85) > 0 else -0.5, nhun=0.02 * abs(math.sin(T * 9))))
     S.ra(c)
     tt_(c, '5/3', 880, 360, 1.0, size=110, goc=-6, col=0xFFFF5A4A)
+    if (T % 3.4) < 0.5:
+        tt_(c, 'đổ!', *S.S(TT.TIVI_X - 10, NOC + 160), (T % 3.4), size=56, goc=-6)
+    elif 1.8 < (T % 3.4) < 2.3:
+        tt_(c, 'đẩy!', 540, 1680, (T % 3.4) - 1.8, size=56, goc=-4)
 
 
 # ================================================================== D · Vo gạo, cái nón
@@ -585,40 +605,32 @@ def a14(c):
 
 
 def a15(c):
-    """Chạy ra lấy vạt áo chùi nóc tivi · mưa tạnh · bưng nón đầy nước khép nép ra cửa · lay cửa: khoá ngoài
-    · treo tạm nón lên móc: "Lát đổ…"."""
+    """Mưa ngớt. Thanh bưng nón đầy nước khép nép ra cửa → cửa khoá ngoài kẹt cứng → treo tạm nón lên móc: "Lát đổ…"."""
     T = V['T']
-    t_treo = moc(0, 6.2) - 0.3
+    t_treo = moc(0, 4.3) - 0.3
     co_non_moc = T > t_treo
-    cam(c, T, [(0, 2350, 1300, 1.4), (1.8, 2350, 1300, 1.4), (2.6, 1850, Y14, 1.4), (3.2, 1850, Y14, 1.4), (5.0, 800, 1250, 1.2)],
-        nen(uot=(4, 5), non=co_non_moc, long_noi=False))
-    thau3(c, T, roi=T < 2.0)
+    cam(c, T, [(0, 1850, Y14, 1.4), (0.6, 1850, Y14, 1.4), (2.6, 800, 1250, 1.2)],
+        nen(uot=(4, 5), non=co_non_moc))
+    thau3(c, T, roi=T < 1.2)
     S.nem_loang(c)
-    if T < 2.8:
+    if T < 1.0:
         PK.non_bao_hiem(c, D[4], MAT - 130, 0xFFD8352B, 1, 62)
         c.drawPath(oval(D[4], MAT - 130 + 62 * 1.4, 62 * 0.8, 11), to(S.NUOC))
-    if T < 1.8:
-        t = nv(c, 'bao', 2280, G + 30, dict(bc='so', tay={1: (150, 40 + 30 * math.sin(T * 12))}, nhin=0.6))
-    elif T < 2.8:
-        x, dang = di_toi(T, 1.8, 2.6, 2280, 1950)
-        t = nv(c, 'bao', x, G + 30, dict(bc='so', tay={-1: (50, 20)} if T > 2.5 else {}, nhin=-0.6, **(di(T) if dang else {})))
-    elif T < 4.9:
-        x, dang = di_toi(T, 2.8, 4.9, 1950, 330)
+    if T < 1.0:
+        t = nv(c, 'bao', 1950, G + 30, dict(bc='so', tay={-1: (60, 20)} if T > 0.5 else {}, nhin=-0.6))
+    elif T < t_treo:
+        x, dang = di_toi(T, 1.0, t_treo, 1950, 330)
         t = nv(c, 'bao', x, G + 30, dict(bc='so', tay={-1: (50, 20), 1: (50, 20)}, nhin=-0.3, **(di(T, 1.3, 0.35) if dang else {})))
     else:
-        t = nv(c, 'bao', 330 if T < t_treo - 0.5 else lerp(330, 640, muot((T - t_treo + 0.5) / 0.5)), G + 30,
-               dict(bc='so', tay={-1: (110, 20)} if T < t_treo else {}, nhin=-0.7 if T < t_treo else 0.4,
-                    nghieng=4 * math.sin(T * 25) if T < t_treo - 0.6 else 0))
-    if 2.6 < T < t_treo:
+        t = nv(c, 'bao', lerp(330, 640, muot((T - t_treo) / 0.6)), G + 30,
+               dict(bc='so', tay={-1: (110, 20)} if T < t_treo + 0.4 else {}, nhin=-0.7 if T < t_treo + 0.2 else 0.4))
+    if 1.0 < T < t_treo:
         hx, hy = t[-1]
         non_tay(c, hx + 30, hy + 10, huong=-1, nghieng=4 * math.sin(T * 6))
     S.ra(c)
-    if T < 1.8:
-        tt_(c, 'chùi chùi', 540, 560, T, size=60, goc=-4)
-    if 4.9 < T < t_treo - 0.3:
-        tt_(c, 'lạch cạch', 300, 620, T - 4.9, size=60, goc=-6)
-    if 4.4 < T < t_treo:
-        hu.icon(c, '?', *S.S(t['dau'][0] + 60, t['dau'][1] - 40), 1.0, t=T - 4.4)
+    if t_treo - 1.2 < T < t_treo:
+        hu.icon(c, '?', *S.S(t['dau'][0] + 60, t['dau'][1] - 40), 1.0, t=T - (t_treo - 1.2))
+        tt_(c, 'lạch cạch', 300, 620, T - (t_treo - 1.2), size=60, goc=-6)
     bb(c, 'Lát đổ…', 760, 360, S.S(*t['dau']), size=46, rong=360)
 
 
@@ -647,7 +659,27 @@ def a16(c):
         tt_(c, 'Zzz', *S.S(1500, MAT - 200), T - tz, size=70, goc=-10, col=0xFFFFFFFF)
 
 
-# ================================================================== E · TỐI – cơm nhão, hột gạo  (✂ cắt duy nhất)
+# ================================================================== CHIỀU → TỐI (cross-dissolve · KHÔNG CẮT)
+def a_toi(c):
+    """F: Thanh thở phào nằm nghỉ, con Mực leo lên nằm cạnh – nền chiều MỜ DẦN sang TỐI (đèn vàng), KHÔNG cắt cảnh."""
+    T = V['T']
+    k = muot(min(1.0, T / 2.4))
+    S.cam(c, 1700, Y14, 1.4, nen(uot=(4, 5), non=False))      # nền chiều + set transform (toạ độ world)
+    if k > 0:
+        nt = nen('toi', uot=(4, 5), non=False)
+        c.saveLayerAlpha(None, int(255 * k))
+        c.drawImageRect(nt, skia.Rect.MakeWH(nt.width(), nt.height()), skia.Rect.MakeWH(TT.W, TT.H), S.LOC)
+        c.restore()
+    for d in (1, 2, 3):
+        S.thau(c, D[d])
+    to_hung(c, TT.TIVI_X, NOC - 6, 1.0); ca_hung(c, D[4], G - 36)
+    nam(c, 1530, dict(bc='vui', chop=1))
+    cho(c, 1770, MAT - 4, 0.56)
+    S.ra(c)
+    tt_(c, 'Zzz', *S.S(1500, MAT - 220), T, size=64, goc=-10, col=0xFFFFFFFF)
+
+
+# ================================================================== E · TỐI (liền mạch, không cắt)
 def a17(c):
     """CÙNG KHUNG salon, tối, lâm râm: tiếng ổ khoá + cửa sắt kéo lên 'RẸT' → Thanh giật mình ngồi dậy."""
     T = V['T']
@@ -682,27 +714,19 @@ def a18(c):
 
 
 def a19(c):
-    """Bếp: Má mở nồi, xới: cơm nhão nhoẹt, vá kéo lên chảy dây · Thanh ló đầu vô bếp gãi đầu."""
+    """CÚ LẬT 1: Má đi ngang salon, ánh mắt dừng ở VÒNG NƯỚC RỈ loang trên nệm (chỗ con Mực); Thanh gãi đầu chống chế."""
     T = V['T']
-    cam(c, T, [(0, 1000, Y14, 1.4), (1.6, 3850, Y14, 1.4)], nen('toi', long_noi=False))
-    xm, dm = di_toi(T, 0, 1.6, 1150, 3900)
-    xoi = T > 1.9
-    m = nv(c, 'ma', xm, G + 20, dict(bc='ngac_nhien' if T > moc(0, 2.4) else 'thuong', tay={1: (110, 20)} if xoi else {},
-                                      nhin=0.3, **(di(T) if dm else {})))
-    if xoi:
-        hx, hy = m[1]
-        keo = 40 * abs(math.sin(T * 2.5))
-        c.drawLine(hx, hy, hx + 60, hy - 70 - keo * 0.3, net(10, 0xFF8C939A))
-        p = skia.Path(); p.moveTo(hx + 60, hy - 70); p.cubicTo(hx + 80, hy - 20, hx + 40, hy + 10 + keo, hx + 70, hy + 60 + keo)
-        c.drawPath(p, net(12, 0xFFFBF8EE)); c.drawPath(p, net(2, 0xFF6B5E52))
-    xt = lerp(3300, 3540, muot((T - moc(1, 4.0) + 0.6) / 0.5))
-    if T > moc(1, 4.0) - 0.8:
-        nv(c, 'bao', xt, G + 30, dict(bc='so', tay_kieu='gai_gay', nhin=0.8))
+    cam(c, T, [(0, 1000, Y14, 1.4), (1.2, 1850, Y14, 1.4), (2.6, 1850, Y14, 1.4)], nen('toi'))
+    thau3(c, T * 0.5)
+    S.nem_loang(c)
+    xm, dm = di_toi(T, 0, 1.4, 1150, 2050)
+    m = nv(c, 'ma', xm, G + 20, dict(bc='thuong' if T < 1.8 else 'ngac_nhien', nhin=-0.6, **(di(T) if dm else {})))
+    ao_mua(c, m, uot=True)
+    nv(c, 'bao', 2450, G + 30, dict(bc='so', tay_kieu='gai_gay' if T > 1.8 else 'buong', nhin=-0.6))
     S.ra(c)
-    if xoi and T < moc(0, 2.4) + 0.4:
-        tt_(c, 'nhão nhoẹt…', 540, 1640, T - 1.9, size=60, goc=-4)
-    bb(c, '**Trời đất quỷ thần ơi!** Cơm gì mà **nhão như cháo** dị?', 540, 300, S.S(*m['dau']), size=40, rong=900)
-    bb(c, 'Dạ… gạo mùa mưa nó… **hút nước** đó Má.', 460, 1680, S.S(3540, G - 400), size=38, rong=720)
+    if T > 1.8:
+        S.mat_nhin(c, S.S(*m['mat']), S.S(1850, MAT - 10))
+        hu.icon(c, '?', *S.S(m['dau'][0] + 40, m['dau'][1] - 50), 1.0, t=T - 1.8)
 
 
 def a20(c):
@@ -821,7 +845,7 @@ def a25(c):
     S.ra(c)
     if 0.9 < T < 1.9:
         tt_(c, 'tách – XẸT', *S.S(TT.TIVI_X + 40, NOC - 120), T - 0.9, size=70, goc=-6)
-    bb(c, 'Lau xong rồi thì… **con hứng thế nồi** nghen.', 540, 300, S.S(*m['dau']), size=40, rong=880)
+    bb(c, 'Lau xong rồi thì… **con hứng thế tô** nghen.', 540, 300, S.S(*m['dau']), size=40, rong=880)
 
 
 def a26(c):
@@ -850,32 +874,189 @@ def a26(c):
     bb(c, 'Má ơiii…', 820, 380, S.S(*t['dau']), size=48, rong=360)
 
 
+# ================================================================== D · Dột 4 (nóc tivi) + trèo ghế đặt tô
+def aD(c):
+    """Gió RẦM, tôn rỉ xê dịch → D5 'tách' NÓC TIVI, màn hình 'XẸT'. Thanh chạy lấy tô, kéo ghế đẩu, TRÈO lên đặt tô. 4/3. '[thì thầm] Thôi xong…'."""
+    T = V['T']
+    lac(c, T, 0.1, 0.5, 12)
+    cam(c, T, [(0, 1980, 1120, 1.12), (0.8, 2150, 900, 1.25), (3.6, 2200, 1060, 1.12)], nen(uot=(5,) if T > 0.8 else (), non=False))
+    thau3(c, T)
+    if 0.2 < T < 1.3:
+        ri_roi(c, T, x0=2250, x1=2560)
+    if T > 1.0:
+        giot(c, D[5], TT.DOT_Y + 40, NOC - 10, T, 0.8, 0.2)
+    co_to = T > 3.0
+    if 1.1 < T < 3.0:
+        S.nhieu_tivi(c)
+    else:
+        tivi_bat(c, T)
+    gx_ghe = lerp(2700, TT.TIVI_X + 150, muot((T - 1.9) / 0.8)) if T > 1.9 else 2700
+    T5.ghe_nhua(c, gx_ghe, G + 70, 1.4, 3)
+    if co_to:
+        to_hung(c, TT.TIVI_X, NOC - 6, 1.0)
+    if T < 0.8:
+        nam(c, 1530, dict(bc='ngac_nhien'))
+    elif T < 2.0:
+        x, dang = di_toi(T, 0.9, 1.9, 1720, TT.TIVI_X + 150)
+        nv(c, 'bao', x, G + 20, dict(bc='so', tay={1: (90, 20)} if T > 1.6 else {}, nhin=0.6, **(di(T, 2.6) if dang else {})))
+    else:
+        ly = lerp(G + 20, G - 96, muot((T - 2.0) / 0.7))          # trèo LÊN ghế (chân ở mặt ghế)
+        nv(c, 'bao', TT.TIVI_X + 150, ly, dict(bc='so', tay={-1: (150, -60)} if T > 2.4 else {}, nhin=-0.3))
+    S.ra(c)
+    if 0.1 < T < 1.2:
+        tt_(c, 'RẦM!', 540, 520, T - 0.1, size=120, goc=-8)
+    if 1.1 < T < 2.3:
+        tt_(c, 'tách–XẸT!', *S.S(TT.TIVI_X + 20, NOC + 130), T - 1.1, size=80, goc=-8)
+    if T > 1.2:
+        tt_(c, '4/3', 880, 360, T - 1.2, size=110, goc=-6, col=0xFFFF5A4A)
+    bb(c, '[thì thầm] **Thôi xong…**', 540, 1700, S.S(1760, MAT - 60), size=44, rong=560)
+
+
+# ================================================================== E · Dột 5 (salon) + CHUYÊN GIA trượt thau + ca
+def aE(c):
+    """D4 'tách' trước salon (so le D1). Thanh hết thau → TRƯỢT một thau qua lại D1↔D4, rồi chộp CÁI CA đặt nốt → cả 5 chỗ có đồ hứng, SÀN KHÔ. 5/3. 'Năm chỗ… mà sàn khô re!'."""
+    T = V['T']
+    cam(c, T, [(0, 2050, 1120, 1.08)], nen(uot=(4, 5), non=False))       # MÁY ĐỨNG YÊN – chỉ Thanh động
+    tivi_bat(c, T)
+    to_hung(c, TT.TIVI_X, NOC - 6, 1.0)
+    giot(c, D[5], TT.DOT_Y + 40, NOC - 60, T, 0.9, 0.2)
+    for d in (2, 3):
+        S.thau(c, D[d]); giot(c, D[d], TT.DOT_Y + 40, G - 44, T, 0.9 + d * 0.1, d * 0.3)
+    t_ca = 6.5
+    if T < t_ca:
+        ph = math.sin(T * 2.3) * 0.5 + 0.5                              # 0..1 trượt qua lại
+        xthau = lerp(D[1], D[4], ph)
+        S.thau(c, xthau)
+        giot(c, D[1], TT.DOT_Y + 40, G - (44 if ph < 0.4 else 8), T, 0.85, 0.0)
+        giot(c, D[4], TT.DOT_Y + 40, (G - 44 if ph > 0.6 else G - 8), T, 0.8, 0.3)
+        quet = 24 * math.sin(T * 11)
+        nv(c, 'bao', xthau + 95, G + 20, dict(bc='gian', tay={-1: (60 + quet, 24), 1: (60 - quet, 24)},
+                                              nhin=-0.5 if ph < 0.5 else 0.5, nhun=0.02 * abs(math.sin(T * 9))))
+    else:
+        S.thau(c, D[1]); giot(c, D[1], TT.DOT_Y + 40, G - 44, T, 0.85, 0.0)
+        ca_hung(c, D[4], G - 36)
+        giot(c, D[4], TT.DOT_Y + 40, G - 40, T, 0.8, 0.3)
+        nv(c, 'bao', 2000, G + 20, dict(bc='vui', tay_kieu='chong_nanh', nhin=0.4))
+    S.ra(c)
+    tt_(c, '5/3', 880, 360, 1.0, size=110, goc=-6, col=0xFFFF5A4A)
+    if T < t_ca and (T % 1.6) < 0.5:
+        tt_(c, 'đẩy!', *S.S(D[1] + 130, 1680), (T % 1.6), size=56, goc=-4)
+    if T > t_ca + 0.3:
+        hu.icon(c, 'mo_hoi', *S.S(2000, G - 470), 1.0, t=T - t_ca - 0.3)
+    bb(c, 'Năm chỗ… mà **sàn khô re!**', 520, 420, S.S(1950, MAT - 60), size=44, rong=640)
+
+
+# ================================================================== G · Má về + CON CHÓ PHÁ
+def aG(c):
+    """G (TỐI): 'brừm' xe Má về → con Mực mừng PHÓNG ra cửa → TÔNG đổ thau D1, nước ĐỔ ÀO. Má chạy xe tới, BƯỚC XUỐNG, kéo cửa 'RẸT' vô, khựng."""
+    T = V['T']
+    cua = 'mo' if T > 3.4 else 'khong' if T > 2.9 else None
+    cam(c, T, [(0, 1700, Y14, 1.4), (1.6, 1450, 1300, 1.2), (3.6, 1150, 1300, 1.18)],
+        nen('toi', uot=(4, 5), non=False, cua=cua, xe=T > 3.1))
+    for d in (2, 3):
+        S.thau(c, D[d])
+    to_hung(c, TT.TIVI_X, NOC - 6, 1.0); ca_hung(c, D[4], G - 36)
+    t_tong = 2.4
+    if T < t_tong:
+        S.thau(c, D[1])
+    else:
+        thau_do(c, D[1], G, muot((T - t_tong) / 1.1))
+    if T < 1.0:
+        cho(c, 1850, MAT - 4, 0.58)
+    elif T < t_tong:
+        cx, _ = di_toi(T, 1.0, t_tong, 1850, 1625)
+        cho(c, cx, G - 6, 0.6, lean=-14, chay=True)
+    else:
+        cho(c, 1580, G - 6, 0.56)
+    if T < 1.2:
+        nam(c, 1530, dict(bc='vui', chop=1))
+    elif T < t_tong:
+        nv(c, 'bao', 1560, MAT, dict(ngoi=True, bc='ngac_nhien', nhin=-0.6))
+    else:
+        nv(c, 'bao', 1560, G + 20, dict(bc='ngac_nhien', tay={-1: (120, -30), 1: (120, -30)}, nhin=-0.7))
+    if T > 3.1:
+        xm, dm = di_toi(T, 3.4, 5.2, 360, 1020)
+        m = nv(c, 'ma', xm, G + 20, dict(bc='ngac_nhien', nhin=0.6, **(di(T) if dm else {})))
+        ao_mua(c, m, uot=True)
+    S.ra(c)
+    if 0.2 < T < 1.5:
+        tt_(c, 'brừm brừm', 240, 460, T - 0.2, size=66, goc=-6, col=0xFFFFFFFF)
+    if t_tong < T < t_tong + 1.1:
+        tt_(c, 'RỔN–ÀO!', *S.S(1560, G - 140), T - t_tong, size=104, goc=-8)
+    if 2.9 < T < 3.9:
+        tt_(c, 'RẸT!', 200, 600, T - 2.9, size=100, goc=-8, col=0xFFFFFFFF)
+
+
+# ================================================================== H · Phán xử
+def aH(c):
+    """Má nhìn trận địa thau + tô + bãi nước. 'Nhà hay vựa thau?' · Thanh chỉ chó 'tại con chó phá!' · Má dúi cây lau 'Luật là luật. Lau cả nhà.'."""
+    T = V['T']
+    cam(c, T, [(0, 1480, 1300, 1.15), (1.4, 1850, 1250, 1.12)], nen('toi', uot=(4, 5), non=False, cua='mo', xe=True))
+    for d in (2, 3):
+        S.thau(c, D[d])
+    to_hung(c, TT.TIVI_X, NOC - 6, 1.0); ca_hung(c, D[4], G - 36)
+    thau_do(c, D[1], G, 1.0)
+    cho(c, 1560, G - 6, 0.56)
+    dua = T > moc(2, 4.5)
+    m = nv(c, 'ma', 1230, G + 10, dict(bc='lau_ca', tay_kieu='buong' if dua else 'chong_nanh', nhin=0.6))
+    ao_mua(c, m, uot=True)
+    if dua:
+        hx, hy = m[-1]
+        c.drawLine(hx, hy, hx + 70, hy + 300, net(12, 0xFF3E7CC4))           # đưa cây lau
+        c.drawPath(oval(hx + 70, hy + 304, 40, 10), to(0xFFE9E4D8))
+    t = nv(c, 'bao', 1950, G + 30, dict(bc='so', tay_kieu='gai_gay' if T < 2.6 else 'buong', nhin=-0.6))
+    S.ra(c)
+    bb(c, 'Nhà hay **vựa thau** vậy con?', 500, 360, S.S(*m['dau']), size=44, rong=640)
+    bb(c, 'Dạ… **tại con chó phá**!', 560, 1650, S.S(*t['dau']), size=44, rong=560)
+    bb(c, 'Luật là luật. **Lau cả nhà.**', 500, 360, S.S(*m['dau']), size=44, rong=640)
+
+
+# ================================================================== I · Lau nhà + kết
+def aI(c):
+    """Thanh HAI TAY NẮM cán cây lau, lau từ vũng nước; Mực ngoe nguẩy vô tội. Giọt mới 'tách' trúng đầu Thanh. 'Má ơiii…'."""
+    T = V['T']
+    cam(c, T, [(0, 1700, 1300, 1.2), (3.0, 1620, 1250, 1.15)], nen('toi', uot=(4, 5), non=False))
+    for d in (2, 3):
+        S.thau(c, D[d])
+    to_hung(c, TT.TIVI_X, NOC - 6, 1.0); ca_hung(c, D[4], G - 36); S.thau(c, D[1])
+    S.vung_nuoc(c, 1520, G + 30, max(24, 170 - T * 42), 30)
+    nv(c, 'ma', 1980, MAT, dict(ngoi=True, bc='vui', nhin=0.6))
+    cho(c, 2120, MAT - 4, 0.56)
+    quet = 50 * math.sin(T * 6)
+    t = nv(c, 'bao', 1600, G + 20, dict(bc='khoc_nen', tay={-1: (50, 24), 1: (50, 24)}, nhin=-0.3, **di(T, 1.2, 0.3)))
+    hx, hy = t[1]
+    c.drawLine(hx, hy, 1470 + quet, G + 30, net(12, 0xFF3E7CC4))             # cán cây lau trong tay
+    c.drawPath(oval(1470 + quet, G + 34, 42, 10), to(0xFFE9E4D8))
+    if T > 3.0:
+        giot(c, 1600, TT.DOT_Y + 40, t['dau'][1] - 10, T, 1.2, 0.0)
+    S.ra(c)
+    tt_(c, 'xoẹt xoẹt', 540, 1700, T % 0.8, size=56, goc=-4)
+    if T > 3.4:
+        tt_(c, 'tách', *S.S(1600, G - 430), T - 3.4, size=60, goc=6)
+    bb(c, '**Má ơiii…**', 760, 360, S.S(*t['dau']), size=48, rong=380)
+
+
 def a_end(c):
     hu.end_card(c, t=V['T'])
 
 
-# (tên, bắt đầu, kết thúc, hàm) – mốc GỐC; cảnh có thoại tự giãn
+# (tên, bắt đầu, kết thúc, hàm) – mốc GỐC; cảnh có thoại tự giãn. BẢN 7: MỘT TAKE, không cắt (chiều→tối qua a_toi); cao trào CON CHÓ.
 CANH = [
-    ('01', 0.0, 5.2, a01), ('02', 5.2, 11.2, a02),
-    ('03', 11.2, 16.2, a03), ('04', 16.2, 19.2, a04), ('05', 19.2, 24.4, a05), ('06', 24.4, 28.4, a06),
-    ('07', 28.4, 31.4, a07), ('08', 31.4, 35.6, a08), ('09', 35.6, 40.4, a09), ('10', 40.4, 45.2, a10),
-    ('11', 45.2, 47.6, a11), ('12', 47.6, 50.6, a12),
-    ('13', 50.6, 53.0, a13), ('14', 53.0, 58.6, a14), ('15', 58.6, 66.0, a15), ('16', 66.0, 70.6, a16),
-    ('17', 70.6, 72.8, a17), ('18', 72.8, 76.4, a18), ('19', 76.4, 83.0, a19), ('20', 83.0, 88.6, a20),
-    ('21', 88.6, 93.0, a21), ('22', 93.0, 95.6, a22), ('23', 95.6, 101.4, a23),
-    ('24', 101.4, 106.0, a24), ('25', 106.0, 110.0, a25), ('26', 110.0, 114.6, a26),
-    ('end', 114.6, 116.2, a_end),
+    ('01', 0.0, 5.0, a01), ('03', 5.0, 10.0, a03), ('04', 10.0, 13.5, a04),
+    ('05', 13.5, 18.5, a05), ('06', 18.5, 23.0, a06),
+    ('D', 23.0, 29.0, aD), ('E', 29.0, 40.0, aE),
+    ('toi', 40.0, 43.5, a_toi),
+    ('G', 43.5, 50.5, aG), ('H', 50.5, 57.5, aH), ('I', 57.5, 62.5, aI),
+    ('end', 62.5, 64.0, a_end),
 ]
 NHIP = {}
-TRE = {'01': 0.5, '03': 0.4, '04': 0.6, '06': 1.6, '13': 0.6, '15': 6.2, '16': 2.4, '18': 2.4, '19': 2.4,
-       '20': 2.2, '21': 0.4, '23': 0.3, '25': 1.8, '26': 1.6}
-GAP = {13: 0.8}
-RUT = {'02': 0.85, '05': 0.9, '07': 0.9, '09': 0.92, '10': 0.92, '12': 0.8, '14': 0.92, '22': 0.9, '24': 0.85}  # tăng tốc cảnh không thoại để ≤ 2 phút        # nghỉ giữa "Để con cất…" và "Giờ thì ướt rồi đó" (nước đổ)
+TRE = {'01': 0.5, '04': 0.6, '06': 1.6, 'D': 1.4, 'E': 6.8, 'H': 0.6, 'I': 1.2}
+GAP = {}
+RUT = {'03': 0.95, '05': 0.92, 'toi': 1.0, 'G': 0.95}          # tăng tốc cảnh không thoại
 THOAI_DIR = os.path.join(GOC, 'am-thanh', 'thoai-06' if not THO and os.path.isdir(os.path.join(GOC, 'am-thanh', 'thoai-06'))
                          else 'thoai-06-tam')
-MA_CAU = ['01_ma', '02_ma', '03_thanh', '04_thanh', '05_thanh', '06_thanh', '07_thanh', '08_ma', '09_ma', '10_thanh',
-          '11_ma', '12_thanh', '13_thanh', '14_ma', '15_ma', '16_thanh']
-SO_AM = [14, 8, 5, 6, 2, 2, 6, 4, 12, 9, 11, 13, 6, 6, 9, 2]
+MA_CAU = ['01_ma', '03_thanh', '04_thanh', '05_thanh', '07_thanh', '17_ma', '18_thanh', '19_ma', '16_thanh']
+SO_AM = [14, 5, 6, 2, 6, 6, 5, 6, 2]
 CAU = []
 for ma_, sa in zip(MA_CAU, SO_AM):
     f = os.path.join(THOAI_DIR, ma_ + '.wav')
@@ -1055,52 +1236,63 @@ def chuoi(f, t0, t1, nhip):
     return [(t0 + i * nhip, f()) for i in range(int((t1 - t0) / nhip))]
 
 
+# ─── nhạc + SFX theo mốc GỐC BẢN 7 (0-64) ───
+# A-C vui setup (0-23) → D+E dột leo ghế + CHUYÊN GIA trượt thau Final Boss (23-40)
+# → F thở phào/tối The Drive (40-45.9) → G chó tông đổ + H phán xử Inescapable (45.9-57.5)
+# → I lau nhà/kết Spring (57.5+)
 BAI = dict(
     vui=('happy/Silent Partner - Sugar Zone.mp3', 0.0, [
-        (0, 0.0), (0.5, 0.0), (1.0, 0.75), (19.2, 0.75), (20.0, 0.55), (28.0, 0.6), (28.4, 0.0)]),
-    trum=('dramatic/Myuu - Final Boss.mp3', 28.3, [
-        (0, 0.0), (28.3, 0.0), (28.6, 1.0), (50.0, 1.0), (50.6, 0.0)]),
-    drive=('dramatic/Kevin MacLeod - The Drive.mp3', 50.6, [
-        (0, 0.0), (50.6, 0.0), (51.4, 0.6), (55.9, 0.7), (56.0, 0.0), (57.0, 0.0), (57.6, 0.6), (66.0, 0.55),
-        (68.0, 0.25), (70.6, 0.0)]),
-    tra=('dramatic/Ugonna Onyekwe - Inescapable.mp3', 72.8, [
-        (0, 0.0), (72.8, 0.0), (74.0, 0.3), (83.0, 0.5), (93.0, 0.8), (97.0, 0.85), (97.6, 0.0)]),
-    ket=('happy/Silent Partner - Spring In My Step.mp3', 101.4, [
-        (0, 0.0), (101.4, 0.0), (102.2, 0.7), (114.6, 0.85), (116.2, 0.6)]),
+        (0, 0.0), (0.8, 0.0), (1.4, 0.75), (21.5, 0.7), (23.0, 0.0)]),
+    trum=('dramatic/Myuu - Final Boss.mp3', 23.0, [
+        (0, 0.0), (23.0, 0.0), (23.4, 1.0), (39.0, 1.0), (40.0, 0.0)]),
+    drive=('dramatic/Kevin MacLeod - The Drive.mp3', 40.0, [
+        (0, 0.0), (40.0, 0.0), (40.4, 0.55), (45.0, 0.5), (45.9, 0.0)]),
+    tra=('dramatic/Ugonna Onyekwe - Inescapable.mp3', 45.9, [
+        (0, 0.0), (45.9, 0.0), (46.3, 0.5), (50.5, 0.7), (56.5, 0.85), (57.5, 0.0)]),
+    ket=('happy/Silent Partner - Spring In My Step.mp3', 57.5, [
+        (0, 0.0), (57.5, 0.0), (58.0, 0.7), (63.5, 0.8), (64.0, 0.6)]),
 )
 SFX = [
-    (0.0, sam(0.9)), (0.85, tach(0.4)), (2.6, tach(0.3)), (4.1, tach(0.3)),
+    # A (0-5): mở sấm + giọt nhỏ giọt
+    (0.0, sam(0.9)), (0.85, tach(0.4)), (2.8, tach(0.3)), (4.1, tach(0.3)),
     (1.0, pop(0.25)), (1.6, pop(0.25)), (2.2, pop(0.3)),
-    (14.0, xe_may(2.4, 0.22)),
-    (16.3, cua_keo(1.4, 0.4)), (18.2, cach(0.5)),
-    (19.3, sam(0.35)),
-    (21.9, tong(0.4, 760)), (22.5, tong(0.4, 820)), (23.1, tong(0.4, 900)), (23.4, ding(1800, 0.15)),
-    (25.0, cach(0.3)),
-    (28.6, ram(0.8)), (28.4, gio(2.4, 0.35)),
-    (32.3, tach(0.45, 2200)), (33.4, tong(0.2, 500)), (33.0, soat(0.3, 0.3)),
-    (35.8, ding(1500, 0.18)), (37.3, soat(0.2, 0.3)),
-    (40.9, tach(0.4)), (41.1, xet(0.9, 0.3)), (43.4, cach(0.3)), (45.7, cach(0.45)), (45.9, tach(0.2, 2600)),
-    (54.4, nuoc(1.0, 0.18, 800, 5000)), (55.4, soat(0.8, 0.2)), (56.0, tach(0.4)), (56.1, xet(0.6, 0.3)),
-    (56.2, nuoc(1.2, 0.35, 300, 4000)), (57.6, cach(0.45)),
-    (58.8, soat(0.6, 0.25)), (63.6, cua_keo(0.6, 0.3)), (64.4, cua_keo(0.5, 0.3)),
-    (70.9, cach(0.4)), (71.1, cua_keo(1.0, 0.45)),
-    (85.2, tach(0.5, 1600)), (85.6, ding(700, 0.2)),
-    (97.4, nuoc(1.4, 0.5, 150, 2500)), (97.5, ding(500, 0.15)),
-    (108.1, tach(0.35)), (108.2, xet(0.6, 0.25)), (112.0, tach(0.35)), (112.4, tach(0.3)),
-] + chuoi(lambda: dep(0.22), 9.6, 11.2, 0.36) + chuoi(lambda: dep(0.25), 19.2, 20.2, 0.22) \
-  + chuoi(lambda: dep(0.25), 20.9, 22.0, 0.22) + chuoi(lambda: mong(0.12), 32.4, 33.8, 0.12) \
-  + chuoi(lambda: dep(0.28), 36.2, 37.4, 0.2) + chuoi(lambda: dep(0.28), 37.7, 38.9, 0.2) \
-  + chuoi(lambda: dep(0.28), 42.1, 43.0, 0.2) + chuoi(lambda: dep(0.28), 43.6, 44.6, 0.2) \
-  + chuoi(lambda: dep(0.18), 61.4, 63.5, 0.45) + chuoi(lambda: dep(0.22), 73.2, 75.0, 0.38) \
-  + chuoi(lambda: dep(0.22), 76.4, 78.0, 0.38) + chuoi(lambda: soat(0.4, 0.2), 101.6, 106.0, 0.66)
+    # B (5-10): Má dắt xe ra rồi nổ máy chạy
+    (6.4, xe_may(2.6, 0.22)),
+    # C (10-13.5): cửa sắt kéo + bấm khoá
+    (10.0, cua_keo(1.4, 0.4)), (11.9, cach(0.5)),
+    # (13.5-18.5): mưa ào + đặt 3 thau
+    (13.5, sam(0.35)),
+    (16.1, tong(0.4, 760)), (16.7, tong(0.4, 820)), (17.3, tong(0.4, 900)),
+    # (18.5-23): bật tivi
+    (19.1, ding(1400, 0.14)),
+    # D (23-29): gió RẦM + D5 tách nóc tivi (XẸT) + kéo ghế + đặt tô
+    (23.0, gio(2.2, 0.35)), (23.1, ram(0.8)),
+    (24.1, tach(0.45, 2200)), (24.2, soat(0.35, 0.3)),
+    (25.0, cua_keo(0.5, 0.22)), (26.0, cach(0.35)),
+    # E (29-40): CHUYÊN GIA trượt thau + chộp ca
+    (31.5, tach(0.3)), (33.5, tach(0.3)), (35.6, cach(0.35)), (36.0, ding(1700, 0.14)),
+    # F (40-43.5): thở phào, tối – yên
+    (41.5, ding(900, 0.1)),
+    # G (43.5-50.5): brừm xe Má về + chó TÔNG thau đổ nước + cửa RẸT
+    (43.6, xe_may(2.0, 0.24)),
+    (45.9, tong(0.5, 700)), (45.95, nuoc(1.3, 0.45, 150, 2600)), (46.0, ding(500, 0.14)),
+    (46.4, cua_keo(1.0, 0.42)),
+    # H (50.5-57.5): phán xử – dúi cây lau
+    (54.5, soat(0.3, 0.18)),
+    # I (57.5-62.5): lau nhà xoẹt xoẹt + giọt trúng đầu Thanh
+    (61.0, tach(0.35)), (61.1, pop(0.2)),
+] + chuoi(lambda: dep(0.22), 6.6, 8.6, 0.34) \
+  + chuoi(lambda: soat(0.3, 0.16), 29.0, 35.3, 0.42) \
+  + chuoi(lambda: dep(0.2), 47.0, 49.5, 0.4) \
+  + chuoi(lambda: soat(0.4, 0.2), 57.8, 62.0, 0.5)
 
 
 def mua(N):
-    """tiếng mưa trên mái tôn theo thời gian GỐC: lớn dần → ào → nhỏ dần → tạnh → tối lâm râm."""
+    """tiếng mưa trên mái tôn theo thời gian GỐC: lớn dần → ào (đặt thau) → giữ to qua CHUYÊN GIA → ngớt khi tối → lâm râm lúc phán xử/lau nhà."""
     tt = np.arange(N) / SR
     t_cu = np.interp(tt, [g[1] for g in GIAN], [g[0] for g in GIAN])
-    g = np.interp(t_cu, [0, 19.0, 19.6, 47.0, 50.6, 58.6, 60.0, 70.6, 70.7, 116.2],
-                  [0.35, 0.4, 0.9, 0.9, 0.55, 0.3, 0.0, 0.0, 0.18, 0.18])
+    g = np.interp(t_cu, [0, 13.0, 13.6, 29.0, 40.0, 43.5, 50.0, 57.5, 64.0],
+                  [0.35, 0.4, 0.9, 0.9, 0.55, 0.3, 0.22, 0.18, 0.18])
     y = on(N, 1500, 9000) * 0.6 + loc(R.standard_normal(N), 'lowpass', 500) * 0.4
     return (y * g * 0.22).astype(np.float32)
 
