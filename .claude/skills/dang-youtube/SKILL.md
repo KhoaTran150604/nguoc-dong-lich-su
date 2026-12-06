@@ -1,6 +1,6 @@
 ---
 name: dang-youtube
-description: Đăng (lên lịch) video của kênh Song Tử Kể Sử lên YouTube bằng Claude in Chrome điều khiển YouTube Studio của người dùng – tải file, điền tiêu đề/mô tả/thẻ/playlist/đối tượng, lên lịch 18:00. Dùng khi video đã render xong và có file thông tin đăng docs/videos/<MÃ>-dang-youtube.md.
+description: Đăng (lên lịch) video của kênh Song Tử Kể Chuyện lên YouTube bằng Claude in Chrome điều khiển YouTube Studio của người dùng – tải file, điền tiêu đề/mô tả/thẻ/playlist/đối tượng, lên lịch 18:00. Dùng khi video đã render xong và có file thông tin đăng docs/videos/<MÃ>-dang-youtube.md.
 ---
 
 # Agent Đăng YouTube
@@ -41,7 +41,7 @@ Mỗi video **chỉ tuỳ chỉnh 3 thứ: Tiêu đề, Thumbnail, Tags**. Mô t
 | Audience | **No, it's not made for kids** |
 | Age restriction | Không giới hạn (mặc định) |
 | Paid promotion | Để mặc định (không tick) |
-| AI use | **No** |
+| AI use | **Yes** (người dùng chốt 03/12: luôn gắn nhãn AI) |
 | Automatic chapters / places / concepts | Giữ bật (mặc định) |
 | Video language | **Vietnamese** |
 | Caption certification | None |
@@ -68,14 +68,14 @@ Người dùng muốn **xem thao tác trực tiếp** và đã đăng nhập kê
 ## Quy trình (YouTube Studio)
 1. Mở trang tải lên của kênh (người dùng đưa, 17/11/2026):
    `https://studio.youtube.com/channel/UCov2XGUicGnDqyU9CcZwMNg/videos/upload?d=ud&filter=%5B%5D&sort=%7B%22columnType%22%3A%22date%22%2C%22sortOrder%22%3A%22DESCENDING%22%7D`
-   Kiểm tra đang đăng nhập đúng kênh **Song Tử Kể Sử** (avatar Văn – Võ). Sai kênh → dừng, hỏi.
+   Kiểm tra đang đăng nhập đúng kênh **Song Tử Kể Chuyện** (avatar Văn – Võ). Sai kênh → dừng, hỏi.
 2. Hộp "Tải video lên" → chọn file video. **Không bấm "Select files"** (hộp chọn file macOS nằm ngoài trang, Claude không điều khiển được; `file_upload` chỉ nhận < 10 MB/lần). Cách đã chạy được 17/11/2026:
    a. `split -b 9000000 <video> build/upload-chunks/part_` rồi đổi tên thành `part_xx.bin` (thư mục nằm trong `build/` nên git bỏ qua). Lưu ý: KHÔNG `cd` vào thư mục mảnh, để còn xoá được sau.
    b. `javascript_tool`: tạo `<input type=file id=claude-chunk aria-label="claude chunk input">`; khi `change` thì lưu `file.arrayBuffer()` vào `window.__chunks[file.name]`.
    c. `file_upload` từng mảnh vào ô đó, **mỗi lần một lệnh gọi riêng** (gộp nhiều mảnh trong browser_batch bị tính chung giới hạn 10 MB).
    d. Ghép theo tên đã sắp xếp → `new File([...], '<tên gốc>.mp4', {type:'video/mp4'})`; so SHA-256 (`crypto.subtle.digest`) với `shasum -a 256` của file gốc.
    e. Khớp mã → gán vào `input[type=file]` của YouTube bằng `DataTransfer`, phát sự kiện `change`; xoá ô tạm, đặt `window.__chunks=null`. Xong thì xoá `build/upload-chunks/`. Chờ tải lên xong (thanh tiến độ). Báo người dùng % tải lên ở các mốc.
-3. **Chi tiết**: tiêu đề, mô tả (dán nguyên văn từ file thông tin đăng – đã chốt ở Bước 0), thumbnail (nếu có file), playlist (tạo "Ngược Dòng Sử Việt" nếu chưa có), **Không dành cho trẻ em**. "Hiện thêm": thẻ, ngôn ngữ Tiếng Việt, danh mục Giáo dục. Mục **AI use** (trong "Show more"): luôn chọn **No** (người dùng chốt 17/11/2026). **Shorts remixing**: chọn **Don’t allow remixing**. Category: Education (các ô Type/Problems để trống). Ngôn ngữ: Vietnamese.
+3. **Chi tiết**: tiêu đề, mô tả (dán nguyên văn từ file thông tin đăng – đã chốt ở Bước 0), thumbnail (nếu có file), playlist (tạo "Ngược Dòng Sử Việt" nếu chưa có), **Không dành cho trẻ em**. "Hiện thêm": thẻ, ngôn ngữ Tiếng Việt, danh mục Giáo dục. Mục **AI use** (trong "Show more"): luôn chọn **Yes** (người dùng đổi 03/12/2026, thay quyết định "No" ngày 17/11). **Shorts remixing**: chọn **Don’t allow remixing**. Category: Education (các ô Type/Problems để trống). Ngôn ngữ: Vietnamese.
 4. **Yếu tố video**: thêm màn hình kết thúc (video gần nhất + nút đăng ký) nếu có tuỳ chọn – không bắt buộc.
 5. **Kiểm tra**: ghi lại kết quả kiểm tra bản quyền/ chính sách.
 6. **Chế độ hiển thị** → **Lên lịch** → ngày + **18:00**, múi giờ **GMT+7 (Việt Nam)**.

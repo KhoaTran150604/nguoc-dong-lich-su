@@ -25,7 +25,7 @@ Trừ khi người dùng nhắc đích danh. `.claude/settings.json` đã chặn
 - `scripts/` hiện còn lẫn code sử Việt (`video/ short/ bando/ …`) vì `hoathinh/` import chéo — sẽ tách ở bước sau.
 
 ### Đăng YouTube (Claude in Chrome / trình duyệt app)
-- Skill **`dang-short`** (Short 9:16) + **`dang-youtube`** (video dài): **chỉ lên lịch, không "Công khai ngay"** (trừ khi người dùng bảo). Kênh **Song Tử Kể Sử**.
+- Skill **`dang-short`** (Short 9:16) + **`dang-youtube`** (video dài): **chỉ lên lịch, không "Công khai ngay"** (trừ khi người dùng bảo). Kênh **Song Tử Kể Chuyện**.
 
 ### Đồng bộ cloud ↔ máy nhà
 - **`main` là nhánh chuẩn.** Phiên cloud làm trên nhánh `claude/…` → kết thúc tạo PR vào main.

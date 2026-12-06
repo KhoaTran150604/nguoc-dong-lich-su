@@ -30,11 +30,13 @@ Kiểu C: thân quả lê, đầu đè thân, không cổ. Persona: `persona.md`
 |---|---|---|---|
 | **Phòng khách** góc 1 hiên trong · góc 2 gian thờ · góc 3 tivi + cầu thang | `nen/phong_khach.py` | `phong-khach.png`, `phong-khach-dem.png` | ✅ chốt 29/11 |
 | **Trước tiệm** (mặt tiền tạp hoá, vỉa hè, đường) | `nen/truoc_tiem.py` | `truoc-tiem.png`, `truoc-tiem-chieu.png` | ✅ dùng tập 02 |
+| **Tầng trệt tiệm + phòng khách** (camera trượt, 4320×2160) | `nen/tang_tret.py` (thước `TT`: DOT, DOT_Y, G_DUNG, TUONG_SAN, THAU_X) | — | ✅ dùng tập 06 |
 | Sân rạp đám giỗ nhà chú Sáu | `nen/dam_gio.py` (`ve_san_rap`, `ve_ban_tho`) | `san-rap.png`, `ban-tho.png` | ⚠️ tỉ lệ cũ (trước `thuoc.py`) |
 | Phòng ngủ chú Sáu | `nen/phong_ngu.py` | `phong-ngu.png` | ⚠️ tỉ lệ cũ |
 | Tiệm tạp hoá bên trong · Bếp + nhà sau · Phòng Thanh · Sân sau · Đầu xóm · Trường | — | — | ❌ chưa vẽ (danh sách ở `docs/rule-ve-phim-truong.md` mục 6) |
 
 **Đồ có sẵn trong `phong_khach.py`** (gọi được riêng): ban_tho_than_tai, lich_bloc (lật được), dong_ho, tu_lanh, choi_long_ga, tranh_theu, anh_cuoi, hoanh_phi, tu_tho, bo_salon, ban_tra, giay_khen, cay_chau, ke_tivi, tivi, be_ca, loa_modem, cau_thang, tu_kinh, quat_treo, vong_xep, non_bao_hiem, thung_mi, ket_nuoc, bao_gao, binh_gas, dep_to_ong, ke_dep, xe_truoc (xe máy nhìn đầu), bong_bong (bong bóng thoại).
+**Đồ tập 06 (`storyboard/sb_tap06.py` + `video/mai_ton_dot.py`):** thau (có/không nước), vung_nuoc, cot_giot, ao_mua (áo mưa Má), nam_salon (nằm salon có gối), xe_di (Wave quay trái, chữ xuôi), tay_dat_xe (Má đứng sau xe nắm ghi-đông), thau_do (thau lật + nước đổ), cho (Mực ngồi/phóng), ca_hung.
 **Đồ trong `dam_gio.py`:** cay_dua, cay_chuoi, ghe_nhua, ban_tron, thung_bia, lon_nuoc, bong_den, xe_wave, xe_airblade, chau_kieng.
 
 ## 3. Đạo cụ & màn hình chèn – `ui/`
@@ -64,7 +66,7 @@ Kiểu C: thân quả lê, đầu đè thân, không cổ. Persona: `persona.md`
 | · rón rén | `Stealth - Aakash Gandhi.mp3` | lén ăn vụng, lén làm gì đó |
 | · lật kèo náo loạn | `Slapstick Sports Jam - Joel Cummins.mp3` | giành nhau, cú lật |
 | · kết ấm | `Ghibli Station - The Mini Vandals.mp3` | cảnh cuối ban đêm, thương nhau |
-| **Nhạc đã dùng (luật #53: nghỉ ≥3 tập)** | | 01: Dog Park + hãy vâng lời · 02: Dog Park + Moonlight · 03: If I Had a Chicken + Apprehensive at Best · 04: Silly Snickerdoodle + Stealth · 05: Silly Snickerdoodle + Stealth → **tập 06–07 không dùng Snickerdoodle, Stealth** |
+| **Nhạc đã dùng (luật #53: nghỉ ≥3 tập)** | | 01: Dog Park + hãy vâng lời · 02: Dog Park + Moonlight · 03: If I Had a Chicken + Apprehensive at Best · 04: Silly Snickerdoodle + Stealth · 05: Silly Snickerdoodle + Stealth · 06: Sugar Zone + Final Boss + The Drive + Inescapable + Spring In My Step → **tập 07–09 tránh các bản này** |
 | SFX | `am-thanh/sfx/` | còn ít – thêm SFX nào ghi vào đây |
 | Mix | `am-thanh/tron_am.py`, chuẩn −14 LUFS | `docs/am-thanh.md` mục 5 |
 
@@ -74,3 +76,11 @@ Kiểu C: thân quả lê, đầu đè thân, không cổ. Persona: `persona.md`
 | 02 | `docs/mau-tap02/` (+ `ghi-chu-mau.md`) | bánh mì, dép kẹp, bịch đen, kẹo, tiền 20k, lịch bloc, thùng giấy, tờ giấy xé, xe bánh mì, người bán dạo, mặt tiền tạp hoá |
 
 Tập mới: `docs/mau-tapNN/` + `ghi-chu-mau.md` cùng mẫu bảng *Đồ vật | Đặc điểm rút từ mẫu | Vẽ thế nào*.
+
+## 6. Kiểu thumbnail đã dùng (mỗi tập một kiểu, trừ ngoại lệ sticker)
+| Tập | Kiểu | File |
+|---|---|---|
+| 01 | cảnh đám giỗ + chữ to | `video/thumbnail_01.py` |
+| 02, 04, 05 | STICKER viền trắng, nền vàng chấm bi | `video/thumbnail_02.py` (hàm `sticker`, `chu`) |
+| 03 | 2 dòng chữ trên + toàn cảnh 1 phòng (khung Hẻm Chibi) | `video/thumbnail_03.py` |
+| 06 | ĐÊM MƯA + KHUNG NỔ TRUYỆN TRANH: nền xanh đêm mưa xiên, dải mái tôn dột trên đỉnh, nổ răng cưa trắng + chữ hiệu ứng "ÀO!" | `video/thumbnail_06.py` |

@@ -25,10 +25,11 @@ EP = [
     (4, 'muoi-ba-bac.mp4', 1.8),        # Tap 02 (12K)
     (3, 'ma-kiem-ra.mp4', 2.0),         # Tap 03 (5.1K)
     (2, 'doi-dep-cho-ma-v3.mp4', 0.0),  # Tap 04 (3.5K, khong co outro)
+    (6, 'mai-ton-dot.mp4', 1.5),        # Tap 05 (moi, chua co view -> de cuoi)
 ]
 
-VENC = ['-r', '24', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '20',
-        '-preset', 'veryfast', '-video_track_timescale', '12288']
+VENC = ['-r', '24', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '18',
+        '-preset', 'slow', '-video_track_timescale', '12288']
 AENC = ['-c:a', 'aac', '-ar', '48000', '-ac', '2', '-b:a', '192k']
 
 

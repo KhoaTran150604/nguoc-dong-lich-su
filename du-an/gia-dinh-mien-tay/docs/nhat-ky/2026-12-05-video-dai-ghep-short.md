@@ -6,6 +6,8 @@
 ## TRẠNG THÁI
 - ✅ Đã dựng xong **bản nháp 4 tập** (encode veryfast để duyệt): `video-dai/gia-dinh-mien-tay-tong-hop.mp4` (4:31, 1920×1080).
 - ⏳ **Đang chờ tập 06 "Mái tôn dột"** xong → gộp thành 5 tập → render **full HD preset cao** → đăng.
+- ✅ (cập nhật 05/12 chiều) **Đã ghép 5 tập, bản đăng** (preset slow, crf 18): `video-dai/gia-dinh-mien-tay-tong-hop.mp4` — 5:37, 1920×1080, 24fps, 41 MB. Tập 06 = **Tập 05** (để cuối), cắt outro 1.5s, giọng `chuyen-tap/tap06-ten.mp3` ("Tập năm. Mái tôn dột.", 21 credit). Bước 1–6 mục "CÒN LẠI" đã xong, còn bước 7 (đăng).
+- ✅ (06/12) Bỏ tag `[thì thầm]` bị in lên bong bóng thoại "Thôi xong…" trong `video/mai_ton_dot.py` → render lại `mai-ton-dot.mp4` + ghép lại bản dài (5:37). Short 06 trên YouTube vẫn là bản cũ còn tag.
 - Chưa commit git (mọi file đã nằm trên Google Drive).
 
 ## LUẬT ĐÃ CHỐT (người dùng quyết phiên này)

@@ -4,7 +4,7 @@
 > **Thể loại:** Sitcom tranh luận xếp hạng — thầy trò cãi nhau "pháp bảo nào bá nhất"
 > **Khung hình:** NGANG **16:9 — 1920×1080**, 24fps (video DÀI, không phải Short dọc)
 > **Thời lượng mục tiêu:** ~13–16 phút (15 pháp bảo đào sâu + chung kết)
-> **Kênh:** Song Tử Kể Sử · phong cách chibi Bộ Bút
+> **Kênh:** Song Tử Kể Chuyện · phong cách chibi Bộ Bút
 > **Mục tiêu:** vừa giải trí (thầy trò cãi lộn) vừa nhồi info thú vị + chốt bằng **bảng xếp hạng gây tranh luận** → nổ comment
 
 ---

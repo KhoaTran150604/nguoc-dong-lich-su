@@ -12,7 +12,7 @@
 | 03 | Má mà kiếm ra là biết tay Má! | 😂 | https://youtube.com/shorts/-Wlago2G6oA |
 | 04 | 13 bậc thang (Giả bộ học) – Má lên lầu, Thanh dọn hiện trường game | 😂 | https://youtube.com/shorts/sqWd9fwUaJ4 |
 | 05 | Mười con khô – Mực tha khô, Thanh cắt đôi cho đủ | 😂 | `kich-ban/05-kho-ca.md` |
-| 06 | Mái tôn dột – 3 thau, 5 chỗ dột, nón Ba + lòng nồi (~116s, bối cảnh to) | 😂 | đang làm – `kich-ban/06-mai-ton-dot.md` (duyệt bản 5, 03/12) |
+| 06 | Mái tôn dột – 3 thau, 5 chỗ dột, con Mực tông đổ thau (62,8s, bản 7) | 😂 | ✅ đã làm – lên lịch 19:00 05/12 – `docs/06-mai-ton-dot-dang-youtube.md` |
 
 ## Chưa làm – xếp hạng (30/11/2026)
 Trục: Đồng cảm · Chất miền Tây · Hook · Khác đối thủ · Chi phí (dùng lại asset nhiều = điểm cao)

@@ -4,6 +4,12 @@ Khuôn code: `video/doi_dep_cho_ma_v3.py` (import storyboard làm hàm vẽ cả
 Lệnh: `python video/<slug>.py --thu` (2 khung mỗi cảnh → PNG duyệt nhanh) · `python video/<slug>.py --tho` (mp4 thô) · không cờ = bản cuối.
 Lưu ý kỹ thuật: surface skia tạo kiểu **RGBA** khi pipe ffmpeg `rgba`, không thì đảo màu.
 
+## Chuyển động – gọi từ thư viện (máy dựng `may-dung/`, chốt 06/12/2026)
+- Cảnh có nhân vật di chuyển/làm việc: viết **kịch bản máy** `may-dung/kich-ban/tapNN-<canh>.txt` gọi tên động tác (`thu-vien/dong-tac.md`), chạy `python may-dung/dung.py <file> --kiem` → **0 lỗi ❌** mới render. `--so-do` xem mặt bằng + đường đi.
+- Động tác chưa có trong thư viện → quay lại bước 2d, **không** viết tay trong `video/<slug>.py`.
+- Mỗi lúc một người diễn: người phản ứng đợi người kia (`ma+0.1 thanh giat`).
+- Phim trường mới (phòng khác, ngoài trời) → khai "giấy tờ" một lần trong `may-dung/phim_truong.py` (sàn đi được, đồ cố định, mặt đỡ) rồi mới dùng.
+
 ## Chuyển động – phải hợp lý
 - **Chuyển động là quan trọng nhất**: nhân vật đi lại, làm việc, tương tác, không đứng yên rồi cắt. Khung không đứng im quá ~3s (chớp mắt, nhún thở, đổi biểu cảm, liếc).
 - Nhịp chậm, rõ: easing, đủ khung trung gian, mỗi hành động có đầu–giữa–cuối. Không "đùng đùng".

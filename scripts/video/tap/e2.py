@@ -340,8 +340,8 @@ _S = dict(video=('build/e2/E2-1080p60.mp4' if os.path.exists(os.path.join(ROOT, 
           loi_doc='docs/videos/E2-loi-doc.txt', giong='assets/e2/E2-GiaHuy-v2', tail=7.0, nhan='BẠCH ĐẰNG 938')
 _SO = {2: 'hai', 3: 'ba', 4: 'bốn', 5: 'năm', 6: 'sáu'}
 def _p(n, tu, den, hook, hook_doc, cuoi=False):
-    dan_doc = (['Xem bản đầy đủ trên kênh Song Tử Kể Sử nhé.'] if cuoi else
-               [f'Xem tiếp phần {_SO[n + 1]},', 'hoặc xem bản đầy đủ trên kênh Song Tử Kể Sử nhé.'])
+    dan_doc = (['Xem bản đầy đủ trên kênh Song Tử Kể Chuyện nhé.'] if cuoi else
+               [f'Xem tiếp phần {_SO[n + 1]},', 'hoặc xem bản đầy đủ trên kênh Song Tử Kể Chuyện nhé.'])
     return {**_S, 'tu': tu, 'den': den, 'phan': f'PHẦN {n}', 'n': n, 'cuoi': cuoi, 'hook': hook, 'hook_doc': hook_doc,
             'dan_doc': dan_doc, 'them': f'build/short/e2-p{n}/them'}
 SHORTS = {

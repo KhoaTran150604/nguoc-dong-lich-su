@@ -1,4 +1,4 @@
-"""Linh vật kênh "Song Tử Kể Sử": hai anh em sinh đôi hoạt họa (chibi), cùng style vector với video.
+"""Linh vật kênh "Song Tử Kể Chuyện": hai anh em sinh đôi hoạt họa (chibi), cùng style vector với video.
 
     python3 scripts/brand/song_tu.py            → assets/brand/song-tu/avatar-*.png (800×800)
 Em VÀNG (người kể): búi tóc, cài trâm, cầm cuộn sử. Em ĐỎ (người trận): mũ trụ tua đỏ, cầm cờ.

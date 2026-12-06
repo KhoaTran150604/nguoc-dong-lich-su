@@ -7,7 +7,7 @@
       "Read(**/.render_cache/**)",
       "Read(**/.waveform-cache/**)",
       "Read(**/.thumbnails/**)",
-      "Read(**/*.mp4)",
+      // "Read(**/*.mp4)",
       "Read(**/*.mov)",
       "Read(**/*.mp3)",
       "Read(**/*.wav)",

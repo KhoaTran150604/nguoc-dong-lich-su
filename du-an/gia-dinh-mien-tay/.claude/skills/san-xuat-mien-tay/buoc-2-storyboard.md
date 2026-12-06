@@ -24,4 +24,11 @@ Kiểm từng khung (Read ảnh):
 - Đồ vật trung tâm của tập to, rõ khi xem trên điện thoại.
 - Nhân vật đủ tay chân, không cổ, đúng trang phục theo cảnh (ở nhà / đi học).
 
-Không có điểm dừng ở đây. Gửi người dùng `storyboard-tapNN.png` để họ xem trong lúc mình dựng tiếp; người dùng góp ý thì sửa.
+## 2d. Kiểm động tác – thiếu thì VIẾT VÀO THƯ VIỆN TRƯỚC KHI DỰNG
+Liệt kê động tác từng cảnh, đối với `thu-vien/dong-tac.md` (mục ✅).
+- Đủ hết → sang bước 3, chỉ việc gọi tên trong kịch bản máy.
+- Thiếu động tác → ghi vào mục 🟡 của `thu-vien/dong-tac.md` (đầu–giữa–cuối, ai dùng) → viết vào `may-dung/dong_tac.py` (dùng được cho **mọi** nhân vật, không viết riêng cho tập) → thêm ô vào trang duyệt `dung.py` → ⏸ **gửi người dùng duyệt động tác mới**. Duyệt xong mới chuyển lên mục ✅ và dựng.
+- Nhân vật lần đầu đi ngang mà chưa có hình ¾ → làm trong `may-dung/xoay.py`, soi, gửi duyệt cùng lúc.
+- **Không** tự chế chuyển động riêng trong `video/<slug>.py` để né bước này.
+
+Không có điểm dừng ở đây (trừ khi có động tác mới). Gửi người dùng `storyboard-tapNN.png` để họ xem trong lúc mình dựng tiếp; người dùng góp ý thì sửa.

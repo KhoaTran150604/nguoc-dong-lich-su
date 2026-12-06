@@ -214,3 +214,23 @@ Người dùng chốt cách làm video dài 16:9 gộp các Short (05/12/2026):
 
 **Why:** đẩy tập mạnh lên đầu để giữ chân; video dài để cày 4000 giờ xem (Short cũ khán giả đã xem → nhìn retention, không nhìn view); nhạc phải nguồn miễn phí bản quyền của YouTube.
 **How to apply:** code ở `video-dai/khung_16_9.py` (render title/nền, `--tap <Short> --so <số bản dài>`) + `video-dai/ghep_full.py` (sửa list `EP` rồi chạy). Bản đăng đổi `-preset` sang `slow`, `-crf 18`. Nhật ký chi tiết: `docs/nhat-ky/2026-12-05-video-dai-ghep-short.md`. Liên quan [[chien-luoc-ke-hang-xom]], [[tap04-13-bac-thang-thanh-cong]], [[giong-gemini-tts-achird]].
+
+## di-ngang-goc-3-4
+_"06/12/2026 – nhân vật đi ngang phải XOAY ¾ về hướng đi (không đi chính diện kiểu cua bò); tay vung ngược chân"_
+
+Người dùng thấy đi ngang mà mặt nhìn thẳng máy (bước–khép) "như cua". Đã thử 4 kiểu (¾ · nghiêng hẳn · đi chéo về máy · cắt cảnh) – `may-dung/thu_di.py`, `ra/thu-4-kieu-di.mp4` – người dùng **chốt ¾**.
+- Đi ngang (máy dựng `di`): người xoay ¾ về hướng đi, hai chân bước qua nhau, chân trụ đứng yên (pha bước tính theo quãng đi), **tay vung ngược chân, trễ 1 nhịp, vung tới thì khuỷu gập**, người hơi đổ tới trước.
+- Vẽ ¾: `may-dung/xoay.py` (dùng chung số đo/mặt/tóc của `nhan_vat.py`). Hiện mới làm kỹ cho **Thanh (`bao`)**; nhân vật khác cần soi lại tóc ¾ khi dùng.
+- Nghiêng hẳn chỉ dùng cho cảnh đi xa/chạy; cắt cảnh dùng cho quãng đi dài.
+
+**Why:** đi chính diện mà dịch ngang nhìn giả; ¾ vẫn thấy 2 mắt + biểu cảm mà bước chân tự nhiên.
+**How to apply:** kịch bản máy gọi `di` như cũ – máy tự chọn ¾ khi đi ngang là chính.
+
+## thu-vien-dong-tac-9-mot-luc-mot-nguoi
+_"06/12/2026 – chốt 9 động tác máy dựng; MỖI LÚC CHỈ MỘT NGƯỜI DIỄN"_
+
+Người dùng duyệt `may-dung/ra/duyet-dong-tac.mp4` + `duyet-dong-tac-2.mp4` và chốt thư viện: **đứng thở · đi (¾ khi đi ngang) · lên/xuống ghế · đặt đồ · ngồi/đứng dậy · chỉ tay · chống nạnh · giật mình**. Động tác viết 1 lần dùng cho mọi nhân vật (máy lấy số đo từng người); riêng hình xoay ¾ làm 1 lần cho mỗi nhân vật (đã có Thanh, Má).
+- Lỗi người dùng bắt ở ô ghép: Má chỉ và Thanh giật mình **chạy cùng lúc** → rối. Luật: **một lúc một người diễn**, người phản ứng đợi người kia xong. Kịch bản máy có cú pháp `ma+0.1 thanh giat` (đợi Má xong + 0,1s); máy báo ⚠️ "diễn CÙNG LÚC" nếu 2 người chồng giờ.
+
+**Why:** khán giả chỉ nhìn được một chỗ; diễn đè nhau thì mất cú phản ứng.
+**How to apply:** viết kịch bản máy theo nhịp hỏi–đáp: người A làm xong → `A+0.1` người B phản ứng. Gặp ⚠️ cùng lúc thì dời, trừ khi cố ý (vd cả nhà cùng giật mình).

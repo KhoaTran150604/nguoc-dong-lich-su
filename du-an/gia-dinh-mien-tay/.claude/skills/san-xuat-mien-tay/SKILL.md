@@ -16,6 +16,7 @@ Mục tiêu nhịp: **1 tập/ngày**. Vì vậy dùng lại tối đa, không v
 5. Tập trước gần nhất (`kich-ban/`, `video/*.py`) làm khuôn.
 6. `thu-vien/bang-cham-video.md`: điểm tập trước. **Tập này phải cao hơn**, và 2 tiêu chí thấp nhất của tập trước phải tăng ≥2 điểm. Ghi ngay từ đầu: tập này sửa 2 tiêu chí nào, sửa bằng cách gì.
 7. `thu-vien/doi-thu/hem-chibi-cach-dung.md`: 10 kỹ thuật dựng học từ Hẻm Chibi.
+8. `thu-vien/dong-tac.md`: động tác đã có trong máy dựng. Tập cần động tác mới → ghi + viết + duyệt **trước khi dựng** (bước 2d).
 
 ## 6 bước – có 2 điểm DỪNG chờ người dùng (⏸)
 

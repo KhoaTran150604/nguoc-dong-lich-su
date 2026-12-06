@@ -446,7 +446,7 @@ TOC = dict(bao=toc_bao, ma=toc_ma, di_nam=toc_di_nam, ba=toc_ba, ut=toc_ut, ngoa
 
 
 # =================================================================== tư thế tay
-def tu_the(kieu, X, vx, vy, day, hong_y, tw, b_hong, hcx, hcy, hw, hh, cw, goc=None):
+def tu_the(kieu, X, vx, vy, day, hong_y, tw, b_hong, hcx, hcy, hw, hh, cw, goc=None, keo=None):
     """Trả về list (vai, khuỷu, tay, hướng ngón cái, sau_lưng).
     goc = {-1/1: (vai_độ, khuỷu_độ)}: góc tính từ phương thẳng đứng hướng xuống,
     dương = mở ra ngoài / giơ lên. Có goc thì bỏ tư thế đặt tên của bên đó."""
@@ -456,6 +456,7 @@ def tu_the(kieu, X, vx, vy, day, hong_y, tw, b_hong, hcx, hcy, hw, hh, cw, goc=N
         a = (X + s * vx, vy)
         if goc and s in goc:
             t1, t2 = [math.radians(v) for v in goc[s]]
+            dai = (day - vy + cw * 1.2) * (keo or {}).get(s, 1.0)      # keo: tay duỗi dài thêm khi với (co giãn hoạt hình)
             m = (a[0] + s * math.sin(t1) * dai * 0.5, a[1] + math.cos(t1) * dai * 0.5)
             b2 = (m[0] + s * math.sin(t1 + t2) * dai * 0.5, m[1] + math.cos(t1 + t2) * dai * 0.5)
             mc = (2 * m[0] - (a[0] + b2[0]) / 2, 2 * m[1] - (a[1] + b2[1]) / 2)
@@ -650,6 +651,23 @@ NV = {
 VI_TRI_TAY = {}   # ma -> {-1/1: (x, y) bàn tay} của lần vẽ gần nhất
 
 
+def chan_ik(hip, ank, Ld, s):
+    """chân 2 đoạn (đùi = cẳng ≈ Ld/2): trả (điểm điều khiển cong, cổ chân). Gối gập ra NGOÀI phía s.
+    Bàn chân xa quá tầm thì bị kéo về (chân duỗi thẳng, không giãn dài)."""
+    l = Ld * 0.515
+    dx, dy = ank[0] - hip[0], ank[1] - hip[1]
+    d = math.hypot(dx, dy) or 1e-6
+    if d > 2 * l * 0.999:
+        k_ = 2 * l * 0.999 / d
+        ank = (hip[0] + dx * k_, hip[1] + dy * k_); d = 2 * l * 0.999
+    half = math.acos(d / (2 * l)); phi = math.atan2(dx, dy)
+    goi = (hip[0] + l * math.sin(phi + s * half), hip[1] + l * math.cos(phi + s * half))
+    giua = ((hip[0] + ank[0]) / 2, (hip[1] + ank[1]) / 2)          # nhìn chính diện: gối chủ yếu nhô về phía máy
+    k_ = 0.45 + 0.5 * max(0.0, min(1.0, (half - 0.5) / 0.5))        # gập ít: gối nép; gập nhiều (bước lên bậc): gối nhô rõ
+    goi = (giua[0] + (goi[0] - giua[0]) * k_, giua[1] + (goi[1] - giua[1]) * k_)
+    return (2 * goi[0] - (hip[0] + ank[0]) / 2, 2 * goi[1] - (hip[1] + ank[1]) / 2), ank
+
+
 def ve_nv(c, ma, X, G, scale=1.0, L=5.5, tt=None):
     """tt = tư thế 1 khung hình (khoá nào cũng tuỳ chọn):
       bc biểu cảm · mo độ mở miệng khi nói 0..1 · chop 1=nhắm · nhin liếc -1..1
@@ -694,7 +712,7 @@ def ve_nv(c, ma, X, G, scale=1.0, L=5.5, tt=None):
             return None
         return (d['hoa'], cw * 1.6, 'cham' if d.get('cham') else 'hoa')
 
-    tay = tu_the(kieu_tay, X, vx, vy, day, hong_y, b * 1.3, b, hcx, hcy, hw, hh, cw, goc=tt.get('tay'))
+    tay = tu_the(kieu_tay, X, vx, vy, day, hong_y, b * 1.3, b, hcx, hcy, hw, hh, cw, goc=tt.get('tay'), keo=tt.get('tay_keo'))
     mau_tay_ao = da if ao['kieu'] in ('thun', 'ba_lo', 'do_bo') else ao['mau']
     VI_TRI_TAY[ma] = {(1 if pa[0] > X else -1): pb for (pa, pm, pb, hg, sau) in tay}
 
@@ -712,6 +730,10 @@ def ve_nv(c, ma, X, G, scale=1.0, L=5.5, tt=None):
         hip = (X + s * b * 0.45, hong_y - cw * 0.5)
         mid = (X + s * (b * 0.55 + nhac * cw * 1.8), (hong_y + Gc) / 2 - nhac * chan_dai * 0.08)
         ank = (X + s * b * 0.50, Gc - cw * 0.8)
+        cd = (tt.get('chan_dat') or {}).get(s)
+        if cd is not None:          # máy dựng: đặt bàn chân tự do (dx, dy) so với chỗ đứng → gối gập theo IK
+            mid, ank = chan_ik(hip, (X + s * b * 0.50 + cd[0], G - cw * 0.8 + cd[1]), chan_dai - cw * 0.3, s)
+            Gc = ank[1] + cw * 0.8
         if quan['kieu'] == 'short':
             B.ong([hip, mid, ank], cw, da)
         else:

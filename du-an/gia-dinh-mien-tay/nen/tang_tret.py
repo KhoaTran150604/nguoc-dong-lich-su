@@ -231,7 +231,7 @@ def moc_non(c, co_non=True):
 
 
 # =================================================================== ② phòng khách
-def phong_khach(c, gio):
+def phong_khach(c, gio, ghe_dau=True):
     global NOC_TIVI
     den_tuyp(c, 1500, 420, sang_den=(gio == 'toi'))
     PK.dong_ho(c, *DONG_HO, r=52)
@@ -243,7 +243,8 @@ def phong_khach(c, gio):
     NOC_TIVI = top - 18 - 210
     PK.cay_chau(c, CAY_X, TUONG_SAN + 70, 300)
     import tap05 as T5
-    T5.ghe_nhua(c, GHE_DAU_X, TUONG_SAN + 90, 1.25, LN_NHO)
+    if ghe_dau:
+        T5.ghe_nhua(c, GHE_DAU_X, TUONG_SAN + 90, 1.25, LN_NHO)
     # gạch thông gió trên cao
     PK.bong_gio(c, 1000, 1400, y=TUONG_TOP + 40); PK.bong_gio(c, 2480, 2700, y=TUONG_TOP + 40)
 
@@ -377,7 +378,7 @@ def vach_ngan(c):
 
 
 # =================================================================== ráp
-def ve(gio='chieu', dot=None, uot=None, non_tren_moc=True, cua=None, xe=True, thau=True, co_long_noi=True):
+def ve(gio='chieu', dot=None, uot=None, non_tren_moc=True, cua=None, xe=True, thau=True, co_long_noi=True, ghe_dau=True):
     """gio 'chieu' (mưa, cửa sắt kéo xuống) | 'toi' (đèn tuýp, cửa mở, 2 vệt ố mới ướt sẫm)."""
     dot = (1, 2, 3) if dot is None else dot
     uot = ((4, 5) if gio == 'toi' else ()) if uot is None else uot
@@ -388,7 +389,7 @@ def ve(gio='chieu', dot=None, uot=None, non_tren_moc=True, cua=None, xe=True, th
     moc_non(c, non_tren_moc)
     bep(c, gio, co_long_noi)
     san(c)
-    phong_khach(c, gio)
+    phong_khach(c, gio, ghe_dau)
     cau_thang(c)
     if thau:
         thau_chong(c, THAU_X, TUONG_SAN + 70)

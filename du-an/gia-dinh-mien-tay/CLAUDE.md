@@ -17,6 +17,8 @@
 | `ngan-hang-chu-de.md` | ≥10 chủ đề xếp hạng + tập đã làm |
 | `bang-cham-video.md` | 10 tiêu chí chấm video. **Tập sau phải cao điểm hơn tập trước** |
 | `quyet-dinh.md` | Lịch sử quyết định (giọng, tên NV, phim trường, thumbnail…) chuyển từ memory 03/12. **Không đọc mỗi phiên**, tra khi cần lý do cũ |
+| `dong-tac.md` | Thư viện động tác máy dựng (`may-dung/`) – gọi tên trong kịch bản máy. Thiếu thì ghi + viết + duyệt trước khi dựng |
+| `viet-kich-ban.md` | Nền tảng viết kịch bản (Pixar, McKee, Story Circle, case study *Bao*) – đọc khi viết video dài |
 | `doi-thu/` | Research đối thủ (Hẻm Chibi) – skill `research-doi-thu`; `hem-chibi-cach-dung.md` = 10 kỹ thuật dựng |
 
 ## Tài liệu kỹ thuật
@@ -30,3 +32,5 @@
 | 02 | Đôi dép cho Má | https://youtube.com/shorts/s-Q38Fa_fLc |
 | 03 | Má mà kiếm ra là biết tay Má! | https://youtube.com/shorts/-Wlago2G6oA |
 | 04 | 13 bậc thang (Giả bộ học) | https://youtube.com/shorts/sqWd9fwUaJ4 |
+| 05 | Mười con khô | `docs/05-muoi-con-kho-dang-youtube.md` |
+| 06 | Mái tôn dột | https://youtube.com/shorts/cz1cuI3Oypc (lịch 19:00 05/12) |

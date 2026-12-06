@@ -24,7 +24,7 @@ import sb_tap06 as S  # noqa: E402
 from nhan_vat import to, net, oval, poly, ve_nv, ve_con_muc  # noqa: E402
 import hieu_ung as hu  # noqa: E402
 from mo_mieng import tinh_mo  # noqa: E402
-from dam_gio import xe_wave  # noqa: E402
+from dam_gio import xe_wave, chu as chu_xe  # noqa: E402
 
 TT, PK, T5 = S.TT, S.PK, S.T5
 W, H, FPS, SR = 1080, 1920, 24, 44100
@@ -214,6 +214,25 @@ def ca_hung(c, x, y, s=1.0):
 def xe_di(c, x, y, s=1.0):
     """xe Wave quay ĐẦU SANG TRÁI (hướng đi ra cửa) – lật ngang xe_wave quanh trục x."""
     c.save(); c.translate(2 * x, 0); c.scale(-1, 1); xe_wave(c, x, y, s); c.restore()
+    # chữ 'Wave' bị lật thành 'evaW' → vẽ lại dải cam + chữ xuôi (toạ độ = dải gốc lật quanh x)
+    c.drawPath(poly([(x + 120 * s, y - 102 * s), (x + 20 * s, y - 102 * s), (x + 27 * s, y - 94 * s), (x + 118 * s, y - 94 * s)]), to(0xFFF2A33A))
+    k = 0xFFE5532D
+    c.drawRect(skia.Rect.MakeLTRB(x + 30 * s, y - 121 * s, x + 112 * s, y - 103 * s), to(k))
+    chu_xe(c, 'Wave', x + 70 * s, y - 106 * s, 17 * s, 0xFFFFFFFF)
+
+
+XM_DX = 10                                               # Má so với tâm xe (đứng ngang yếm/đầu yên)
+GRIP = (-55, -197)                                      # đầu ghi-đông phía yên (toạ độ xe_wave gốc, trước khi lật)
+
+
+def tay_dat_xe(c, m, xx, y, s):
+    """tay áo mưa ngắn từ vai trước của Má với tới, bàn tay màu da NẮM đầu ghi-đông (vẽ SAU xe)."""
+    gx, gy = xx + GRIP[0] * s, y + GRIP[1] * s
+    x, yc = m['hc']; hh = m['hh']
+    vx, vy = x - hh * 0.42, yc + hh * 0.52                 # vai trước (Má nhìn trái)
+    p = skia.Path(); p.moveTo(vx, vy); p.quadTo((vx + gx) / 2, max(vy, gy) + hh * 0.12, gx + 14, gy)
+    c.drawPath(p, net(hh * 0.30, 0xFF2E5A3A)); c.drawPath(p, net(hh * 0.30 - 6, 0xFF6FB57E))   # tay áo mưa
+    c.drawPath(oval(gx, gy, hh * 0.15, hh * 0.13), to(0xFFF0C9A0)); c.drawPath(oval(gx, gy, hh * 0.15, hh * 0.13), net(3))
 
 
 def thau_do(c, x, Gc, k):
@@ -304,15 +323,11 @@ def a03(c):
     cam(c, T, [(0, 560, 1250, 1.1), (3.0, 500, 1200, 1.1)], n)
     t_di = 0.6
     xx, dx = di_toi(T, t_di, t_di + 3.2, 560, -420)
-    xe_di(c, xx, GAP_XE, 1.7)
-    xm = xx - 320                                        # Má đứng BÊN TRÁI, TÁCH HẲN khỏi thân xe (tránh tấm chắn chân thò sau vai)
-    m = nv(c, 'ma', xm, G + 30, dict(bc='thuong', tay_kieu='buong', nhin=-0.5, **(di(T, 1.6) if dx else {})))
+    # Má đứng PHÍA SAU xe (vẽ trước xe): xe che thân dưới → hết lỗi yếm kem thò sau vai.
+    m = nv(c, 'ma', xx + XM_DX, GAP_XE - 20, dict(bc='thuong', tay_kieu='buong', nhin=-0.5, **(di(T, 1.6) if dx else {})))
     ao_mua(c, m)
-    # TODO(acc sau): vẽ MỘT cẳng tay (màu da, KHÔNG xanh) từ mép phải áo mưa với sang NẮM ghi-đông.
-    #   Ghi-đông/tay lái nằm ở cột trước xe (trái xe, sau khi xe_di lật). Grip cũ (xx-150, GAP_XE-300)
-    #   nằm quá CAO (ngang kính/gương) nên tay thành thanh chĩa lên. Cần hạ grip xuống ngang hông
-    #   (~GAP_XE-170) và đặt Má sát ghi-đông hơn (vd xm=xx-240) để cẳng tay NGẮN, chúc nhẹ xuống.
-    #   Đã thử nhiều lần chưa ưng → tạm để Má buông tay trong áo mưa (áo choàng che tay, dắt xe hiểu theo bối cảnh).
+    xe_di(c, xx, GAP_XE, 1.7)
+    tay_dat_xe(c, m, xx, GAP_XE, 1.7)
     nv(c, 'bao', 1000, G + 10, dict(bc='vui', nhin=-0.6))
     S.ra(c)
     mua_cua_s(c, T)
@@ -526,7 +541,7 @@ def a10(c):
         tt_(c, 'XẸT!', *S.S(TT.TIVI_X + 60, NOC + 120), T - 0.6, size=100, goc=-8)
     if T > 0.8:
         tt_(c, '5/3', 880, 360, T - 0.8, size=110, goc=-6, col=0xFFFF5A4A)
-    bb(c, '[thì thầm] **Thôi xong…**', 540, 1700, S.S(*t['dau']), size=44, rong=560)
+    bb(c, '**Thôi xong…**', 540, 1700, S.S(*t['dau']), size=44, rong=560)
 
 
 def a11(c):
@@ -566,7 +581,7 @@ def a13(c):
     tivi_bat(c, T)
     S.long_noi_tivi(c, 'duc'); S.hot_gao(c)
     S.ra(c)
-    bb(c, '[thì thầm] **Thôi xong…**', 540, 1700, (540, 1080), size=46, rong=600)
+    bb(c, '**Thôi xong…**', 540, 1700, (540, 1080), size=46, rong=600)
 
 
 def a14(c):
@@ -909,7 +924,7 @@ def aD(c):
         tt_(c, 'tách–XẸT!', *S.S(TT.TIVI_X + 20, NOC + 130), T - 1.1, size=80, goc=-8)
     if T > 1.2:
         tt_(c, '4/3', 880, 360, T - 1.2, size=110, goc=-6, col=0xFFFF5A4A)
-    bb(c, '[thì thầm] **Thôi xong…**', 540, 1700, S.S(1760, MAT - 60), size=44, rong=560)
+    bb(c, '**Thôi xong…**', 540, 1700, S.S(1760, MAT - 60), size=44, rong=560)
 
 
 # ================================================================== E · Dột 5 (salon) + CHUYÊN GIA trượt thau + ca
@@ -1333,6 +1348,11 @@ def main():
     dem_bong()
     TONG = CANH[-1][2]
     s = skia.Surface.MakeRaster(skia.ImageInfo.Make(W, H, skia.kRGBA_8888_ColorType, skia.kPremul_AlphaType))
+    if '--khung' in sys.argv:                            # --khung 6.0 [6.4 ...] → ảnh khung đơn (soi nhanh)
+        for a in sys.argv[sys.argv.index('--khung') + 1:]:
+            t = float(a); khung(s.getCanvas(), t)
+            out = os.path.join(DIR, f'khung-{t:.2f}.png'); s.makeImageSnapshot().save(out, skia.kPNG); print(out)
+        return
     if '--thu' in sys.argv:
         diem = []
         for ten, a, b, _ in CANH:
@@ -1361,6 +1381,22 @@ def main():
         if i % 240 == 0:
             print(f'{i}/{n}', flush=True)
     ff.stdin.close(); ff.wait(); print(out, round(TONG, 1), 's')
+    loudnorm_2luot(out)
+
+
+def loudnorm_2luot(out, I=-14):
+    """loudnorm 1 lượt hụt ~2 LU → đo rồi áp lần 2 (chép hình, chỉ mã lại tiếng)."""
+    import json, re
+    r = subprocess.run(['ffmpeg', '-hide_banner', '-i', out, '-af', f'loudnorm=I={I}:TP=-1.5:LRA=11:print_format=json',
+                        '-f', 'null', '-'], capture_output=True, text=True, encoding='utf-8', errors='ignore')
+    m = json.loads(re.findall(r'\{[^{}]*\}', r.stderr)[-1])
+    af = (f"loudnorm=I={I}:TP=-1.5:LRA=11:measured_I={m['input_i']}:measured_TP={m['input_tp']}:"
+          f"measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true")
+    tam = out[:-4] + '-norm.mp4'
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', out, '-af', af, '-c:v', 'copy', '-c:a', 'aac',
+                    '-b:a', '192k', tam], check=True)
+    os.replace(tam, out)
+    print('loudnorm 2 lượt: đo', m['input_i'], 'LUFS → mục tiêu', I)
 
 
 if __name__ == '__main__':

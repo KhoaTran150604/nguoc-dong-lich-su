@@ -1,4 +1,4 @@
-# Đăng YouTube — Short Tây Du #3–#8 (đăng 28/11/2026, kênh Song Tử Kể Sử)
+# Đăng YouTube — Short Tây Du #3–#8 (đăng 28/11/2026, kênh Song Tử Kể Chuyện)
 
 | # | Tiêu đề | Lịch (GMT+7) | Link |
 |---|---|---|---|

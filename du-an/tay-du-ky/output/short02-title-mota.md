@@ -10,13 +10,13 @@ Ai cũng cười Trư Bát Giới tham ăn, mê ngủ, gặp yêu quái là đò
 
 Vậy Bát Giới là **kẻ ăn hại**, hay **người thật nhất đoàn**? 👇 Gõ phe bạn ở comment!
 
-— Kênh Song Tử Kể Sử · series Tây Du Ký chibi (#Du Ký 2)
+— Kênh Song Tử Kể Chuyện · series Tây Du Ký chibi (#Du Ký 2)
 
 #TrưBátGiới #TâyDuKý #ThiênBồngNguyênSoái #hoathinh #chibi #SongTửKểSử #Short
 
 ## Ghi chú đăng
 - Lên lịch, KHÔNG "Công khai ngay" (luật kênh).
-- Cùng kênh Song Tử Kể Sử. Playlist: hỏi người dùng (Tây Du Ký chibi).
+- Cùng kênh Song Tử Kể Chuyện. Playlist: hỏi người dùng (Tây Du Ký chibi).
 - File video: `du-an/tay-du-ky/output/short/short02-full.mp4`
 - Thumbnail: `du-an/tay-du-ky/output/banner/short02-thumbnail-doc.png`
 - Dùng skill `dang-short` (mục TÂY DU).

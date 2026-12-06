@@ -1,0 +1,15 @@
+# THỬ MÁY DỰNG – tập 06: Thanh bưng tô hứng dột, trèo ghế đặt lên nóc tivi (~10s)
+# "+0.2" = 0,2s sau khi động tác trước xong → chỉnh tốc độ động tác không làm vỡ kịch bản
+may 2290 1230 1.12
+dat ghe ghe_dau 2560 1480        # ghế đẩu kê trước góc phải tivi
+vat to to
+vao thanh bao 1990 1640 cam=to   # Thanh bưng tô đứng giữa nhà
+
+0.5   thanh bc so
+0.7   thanh di ghe.trai
++0.2  thanh len ghe
++0.15 thanh dat to tivi
++0.2  thanh xuong trai
++0.1  thanh bc vui
++0.3  thanh di 2200,1620
+het 10.5

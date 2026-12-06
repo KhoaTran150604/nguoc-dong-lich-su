@@ -41,6 +41,7 @@ TAP = {
     3: 'Má mà kiếm ra là biết tay Má!',
     4: '13 bậc thang',
     5: 'Mười con khô',
+    6: 'Mái tôn dột',
 }
 
 XANH_BIEN = 0xFF3C7A47

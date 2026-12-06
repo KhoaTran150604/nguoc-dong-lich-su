@@ -1,4 +1,4 @@
-"""5 phong cách avatar cho "Song Tử Kể Sử" (cùng cặp nhân vật trong song_tu.py).
+"""5 phong cách avatar cho "Song Tử Kể Chuyện" (cùng cặp nhân vật trong song_tu.py).
 
     python3 scripts/brand/avatar_5.py   → assets/brand/song-tu/5-phong-cach/*.png + bang-so-sanh.jpg
 """

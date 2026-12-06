@@ -28,4 +28,4 @@ Khuôn: `docs/02-doi-dep-cho-ma-dang-youtube.md`.
 - **Tiêu đề:** thời điểm/con số cụ thể + hành động + đồ vật + Má, 10–20 chữ, 1 emoji, đuôi `#shorts`. Không "và cái kết". Không tên/hashtag kênh khác. Đưa 3 phương án A/B/C, khuyến nghị 1.
 - **Mô tả:** 2–4 câu giọng miền Tây, treo ở chỗ hấp dẫn, không lộ kết + 1 câu hỏi mời bình luận + câu mời đăng ký + hashtag (`#shorts #giadinhmientay #hoathinhmientay #hoathinhvietnam` + 1–2 cái theo chủ đề).
 - **Tags:** 10–15 từ khoá người ta gõ thật.
-- Mặc định: Film & Animation · Không dành cho trẻ em · Nội dung AI: Không · Ngôn ngữ: Vietnamese · Playlist "Gia đình miền Tây" · Related video = tập trước.
+- Mặc định: Film & Animation · Không dành cho trẻ em · Nội dung AI: **Có** (luật kênh 03/12) · Ngôn ngữ: Vietnamese · Playlist "Gia đình miền Tây" · Related video = tập trước.

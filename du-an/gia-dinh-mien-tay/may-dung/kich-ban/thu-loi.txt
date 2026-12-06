@@ -1,0 +1,12 @@
+# CỐ TÌNH SAI để xem máy bắt lỗi
+may 2290 1230 1.12
+dat ghe ghe_dau 2560 1480
+dat thau thau 2620 1500          # SAI 1: thau đè lên ghế
+vat to to
+vao thanh bao 1990 1640 cam=to
+
+0.7   thanh di ghe.trai
++0.2  thanh dat to tivi          # SAI 2: đứng dưới sàn mà đòi đặt lên nóc tivi
+3.0   thanh len ghe              # SAI 3: chen vào khi đang đặt đồ
++0.2  thanh di 2700,1500         # SAI 4: đi thẳng xuyên qua cái thau
+het 8

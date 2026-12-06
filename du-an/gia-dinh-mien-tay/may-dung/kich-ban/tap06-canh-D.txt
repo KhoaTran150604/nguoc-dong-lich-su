@@ -1,0 +1,40 @@
+# TẬP 06 · cảnh D "Dột nóc tivi" – dựng lại bằng MÁY DỰNG
+# (bản cũ: hàm aD trong video/mai_ton_dot.py, viết tay riêng cho tập)
+
+# ---- góc máy, giọng, nhạc
+khung toan      2290 1230 1.12
+khung can_tivi  2400 1000 2.6
+khung can_thanh 1990 1330 2.3
+may toan
+thoai am-thanh/thoai-06
+nhac "happy/Silent Partner - Sugar Zone.mp3" 0.35
+
+# ---- bày phim trường
+dat ghe ghe_dau 2560 1480
+vat to to
+vao thanh bao 1990 1640 cam=to
+
+# ---- diễn
+0.2   sfx ram                       # gió giật, tôn rầm
++0    rung 0.6
++0    chu "RẦM!"
+0.45  thanh giat
+0.6   thanh icon !
+thanh+0.15 cat can_tivi             # cắt cận nóc tivi
++0.2  sfx tach
++0    sfx xet
++0    chu "tách–XẸT!" 540 760 96
++0    cat can_thanh                 # cắt cận Thanh
++0    dem "4/3"
++0.1  thanh bc so
++0    thanh noi 07_thanh "**Thôi xong…**"
++0.1  cat toan
++0.1  thanh di ghe.trai
++0.1  thanh len ghe
++0.15 thanh dat to tivi
++0    dem "4/4"
++0.2  thanh xuong trai
++0.1  thanh chong_nanh
++0    thanh bc vui
++0    thanh icon sao
+het 16

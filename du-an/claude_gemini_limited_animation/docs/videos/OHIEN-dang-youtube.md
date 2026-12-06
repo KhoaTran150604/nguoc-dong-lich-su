@@ -2,7 +2,7 @@
 
 - **File video:** `video/o-hien-v4/o-hien-v5.mp4` (18:02, 1280×720, 107 MB)
 - **Thumbnail:** `video/o-hien-v4/o-hien-v5-thumbnail.png` (phương án B, 1280×720)
-- **Kênh:** Song Tử Kể Sử (link tải lên trong skill dang-youtube)
+- **Kênh:** Song Tử Kể Chuyện (link tải lên trong skill dang-youtube)
 - **Lịch:** 12:00 thứ Bảy 28/11/2026 (GMT+7) – ĐÃ LÊN LỊCH
 - **Playlist:** "Văn học Việt Nam" (tạo mới nếu chưa có)
 - **Link:** https://youtu.be/zyDp2yTg6Fk (Scheduled 28/11 12:00, YouTube xác nhận "Video scheduled")
