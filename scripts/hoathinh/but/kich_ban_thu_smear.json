@@ -1,0 +1,31 @@
+{
+  "ten": "thu-smear",
+  "khung": [1280, 720],
+  "fps": 24,
+  "dat": 0.80,
+  "nhac": false,
+  "canh": [
+    {
+      "nen": {"kieu": "code", "ten": "chien", "cam": "kenburns", "zoom": 1.05, "pany": -10},
+      "dur": 1.6,
+      "nhan_vat": {
+        "ngo-khong": {"x": 0.30, "h": 212, "bc": "quyet", "mi": "mim"},
+        "bat-gioi":  {"x": 0.70, "h": 222, "bc": "quyet", "mi": "o", "flip": true}
+      },
+      "dong_tac": [{"lam": "idle", "nv": ["ngo-khong", "bat-gioi"], "lac": 5}]
+    },
+    {
+      "nen": {"kieu": "code", "ten": "chien"},
+      "dur": 3.4,
+      "vao": "mo",
+      "nhan_vat": {
+        "ngo-khong": {"x": 0.34, "h": 212, "bc": "quyet", "mi": "o"},
+        "bat-gioi":  {"x": 0.66, "h": 222, "bc": "ngac", "mi": "o", "flip": true}
+      },
+      "dong_tac": [
+        {"lam": "vung_bong", "nv": "ngo-khong", "goc": -54, "lay_da": 0.42, "cham": 1.25, "dx": 60, "chu": "BỐP!", "tai": 0.2, "dur": 1.5},
+        {"lam": "nga_ngua", "nv": "bat-gioi", "huong": "phai", "xa": 130, "goc": 76, "tai": 1.42, "dur": 1.8}
+      ]
+    }
+  ]
+}

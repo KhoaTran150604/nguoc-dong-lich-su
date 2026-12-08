@@ -1,6 +1,6 @@
 ---
 name: dang-youtube
-description: Đăng (lên lịch) video của kênh Song Tử Kể Sử lên YouTube bằng Claude in Chrome điều khiển YouTube Studio của người dùng – tải file, điền tiêu đề/mô tả/thẻ/playlist/đối tượng, lên lịch 18:00. Dùng khi video đã render xong và có file thông tin đăng docs/videos/<MÃ>-dang-youtube.md.
+description: Đăng (lên lịch) video của kênh Song Tử Kể Chuyện lên YouTube bằng Claude in Chrome điều khiển YouTube Studio của người dùng – tải file, điền tiêu đề/mô tả/thẻ/playlist/đối tượng, lên lịch 18:00. Dùng khi video đã render xong và có file thông tin đăng docs/videos/<MÃ>-dang-youtube.md.
 ---
 
 # Agent Đăng YouTube
@@ -16,7 +16,7 @@ Chốt 2 trường **Tiêu đề** và **Mô tả** trong `docs/videos/<MÃ>-dan
   - **Không ghi "Phần n"** trong tiêu đề (người lạ thấy "Phần 4" sẽ lướt qua; số phần đã có trên dải chữ trong video).
   - Cuối tiêu đề 1–2 hashtag (#lichsuvietnam, #bachdang, #ngoquyen…), số còn lại để trong mô tả. Tổng < ~70 ký tự.
   - Ví dụ E2: P1 `Một hàng cọc gỗ đánh chìm cả hạm đội? | Bạch Đằng 938 #lichsuvietnam` · P2 `Thắng giặc ngoài, chết vì người trong | Trước trận Bạch Đằng 938 #lichsuvietnam` · P3 `Một lời can bị bỏ ngoài tai | Nam Hán trước Bạch Đằng 938 #lichsuvietnam` · P4 `Giặc còn trên biển, Ngô Quyền đã làm gì? | Bạch Đằng 938 #ngoquyen` · P5 `Chỉ trong chốc lát, nước rút… | Trận Bạch Đằng 938 #lichsuvietnam` · P6 `Sau Bạch Đằng, Ngô Quyền làm gì? | Lịch sử Việt Nam 939 #ngoquyen`
-  - Mô tả Short: dùng chung mẫu kênh dưới đây (dòng tên video = tiêu đề Short). Thumbnail Short: `build/short/<mã>-p<n>/THUMB-<MÃ>-P<n>.jpg`.
+  - Mô tả Short: dùng chung mẫu kênh dưới đây (dòng tên video = tiêu đề Short). Thumbnail Short: `_luu-tru/su-viet/build/short/<mã>-p<n>/THUMB-<MÃ>-P<n>.jpg`.
   - **Playlist Short: `1-2p hay ho`** (chỉ playlist này, KHÔNG thêm "Ngược Dòng Sử Việt" – người dùng chốt 17/11/2026). Các mục còn lại của Short điền như bảng mặc định video dài; thẻ dùng bộ thẻ của tập.
   - Shorts remixing: Studio chỉ có "Allow video and audio" / "Allow only audio" → chọn **Allow only audio remixing**.
   - Sau khi bấm Schedule, Studio hay báo "We had trouble saving your video, retrying…" / hộp "Unsaved changes" – **bình thường, vẫn lưu** (người dùng xác nhận 17/11/2026). Không bấm "Discard changes"; chọn "Keep editing" nếu hộp hiện, rồi kiểm tra ở Content → Shorts (trạng thái Scheduled) và trang chi tiết video.
@@ -41,7 +41,7 @@ Mỗi video **chỉ tuỳ chỉnh 3 thứ: Tiêu đề, Thumbnail, Tags**. Mô t
 | Audience | **No, it's not made for kids** |
 | Age restriction | Không giới hạn (mặc định) |
 | Paid promotion | Để mặc định (không tick) |
-| AI use | **No** |
+| AI use | **Yes** (người dùng chốt 03/12: luôn gắn nhãn AI) |
 | Automatic chapters / places / concepts | Giữ bật (mặc định) |
 | Video language | **Vietnamese** |
 | Caption certification | None |
@@ -59,17 +59,23 @@ Thumbnail: đồ họa riêng (không lấy hình trong video), 1280×720, có n
 2. **File video nằm trên máy người dùng** (Chrome chỉ chọn được file trên máy đó). Thư mục chuẩn (17/11/2026): `video/<series>/<năm>-<Nhan-Vat>/` trong dự án (vd `video/nguoc-dong-su-viet/938-Ngo-Quyen/`, không commit – đã gitignore). Cũ: `[project-film] AI History/<năm> - <nhân vật>/`. Nguồn tải: tin nhắn gửi file, GitHub `assets/<mã>/`, hoặc Drive thư mục series.
 3. **Có file thông tin đăng** `docs/videos/<MÃ>-dang-youtube.md` (tiêu đề, mô tả có mục lục + nguồn, thẻ, playlist, giờ đăng). Chưa có thì soạn trước, cho người dùng duyệt.
 
+## Cách ưu tiên (28/11/2026): trình duyệt TRONG APP Claude desktop
+Người dùng muốn **xem thao tác trực tiếp** và đã đăng nhập kênh 1 lần trong khung trình duyệt của app (tools `mcp__Claude_Browser__*`) – app tự nhớ đăng nhập, **không chép token/cookie ra file**.
+- Mở: `preview_start {url: <link tải lên ở bước 1>}`. Gặp trang đăng nhập Google → để người dùng tự đăng nhập trong khung.
+- Khung này không có `file_upload`, và **chặn** trang YouTube `fetch` vào `127.0.0.1` (ERR_BLOCKED_BY_CLIENT); `window.open` thì thay luôn tab hiện tại → **đừng thử máy chủ tạm**. Cách chạy được: nhờ **người dùng tự bấm "Select files"** trong khung và chọn file video (đưa đường dẫn đầy đủ); thumbnail cũng vậy (bấm "Upload file" ở ô Thumbnail). Mọi bước còn lại Claude làm.
+- Claude in Chrome chỉ dùng khi người dùng yêu cầu.
+
 ## Quy trình (YouTube Studio)
 1. Mở trang tải lên của kênh (người dùng đưa, 17/11/2026):
    `https://studio.youtube.com/channel/UCov2XGUicGnDqyU9CcZwMNg/videos/upload?d=ud&filter=%5B%5D&sort=%7B%22columnType%22%3A%22date%22%2C%22sortOrder%22%3A%22DESCENDING%22%7D`
-   Kiểm tra đang đăng nhập đúng kênh **Song Tử Kể Sử** (avatar Văn – Võ). Sai kênh → dừng, hỏi.
+   Kiểm tra đang đăng nhập đúng kênh **Song Tử Kể Chuyện** (avatar Văn – Võ). Sai kênh → dừng, hỏi.
 2. Hộp "Tải video lên" → chọn file video. **Không bấm "Select files"** (hộp chọn file macOS nằm ngoài trang, Claude không điều khiển được; `file_upload` chỉ nhận < 10 MB/lần). Cách đã chạy được 17/11/2026:
    a. `split -b 9000000 <video> build/upload-chunks/part_` rồi đổi tên thành `part_xx.bin` (thư mục nằm trong `build/` nên git bỏ qua). Lưu ý: KHÔNG `cd` vào thư mục mảnh, để còn xoá được sau.
    b. `javascript_tool`: tạo `<input type=file id=claude-chunk aria-label="claude chunk input">`; khi `change` thì lưu `file.arrayBuffer()` vào `window.__chunks[file.name]`.
    c. `file_upload` từng mảnh vào ô đó, **mỗi lần một lệnh gọi riêng** (gộp nhiều mảnh trong browser_batch bị tính chung giới hạn 10 MB).
    d. Ghép theo tên đã sắp xếp → `new File([...], '<tên gốc>.mp4', {type:'video/mp4'})`; so SHA-256 (`crypto.subtle.digest`) với `shasum -a 256` của file gốc.
    e. Khớp mã → gán vào `input[type=file]` của YouTube bằng `DataTransfer`, phát sự kiện `change`; xoá ô tạm, đặt `window.__chunks=null`. Xong thì xoá `build/upload-chunks/`. Chờ tải lên xong (thanh tiến độ). Báo người dùng % tải lên ở các mốc.
-3. **Chi tiết**: tiêu đề, mô tả (dán nguyên văn từ file thông tin đăng – đã chốt ở Bước 0), thumbnail (nếu có file), playlist (tạo "Ngược Dòng Sử Việt" nếu chưa có), **Không dành cho trẻ em**. "Hiện thêm": thẻ, ngôn ngữ Tiếng Việt, danh mục Giáo dục. Mục **AI use** (trong "Show more"): luôn chọn **No** (người dùng chốt 17/11/2026). **Shorts remixing**: chọn **Don’t allow remixing**. Category: Education (các ô Type/Problems để trống). Ngôn ngữ: Vietnamese.
+3. **Chi tiết**: tiêu đề, mô tả (dán nguyên văn từ file thông tin đăng – đã chốt ở Bước 0), thumbnail (nếu có file), playlist (tạo "Ngược Dòng Sử Việt" nếu chưa có), **Không dành cho trẻ em**. "Hiện thêm": thẻ, ngôn ngữ Tiếng Việt, danh mục Giáo dục. Mục **AI use** (trong "Show more"): luôn chọn **Yes** (người dùng đổi 03/12/2026, thay quyết định "No" ngày 17/11). **Shorts remixing**: chọn **Don’t allow remixing**. Category: Education (các ô Type/Problems để trống). Ngôn ngữ: Vietnamese.
 4. **Yếu tố video**: thêm màn hình kết thúc (video gần nhất + nút đăng ký) nếu có tuỳ chọn – không bắt buộc.
 5. **Kiểm tra**: ghi lại kết quả kiểm tra bản quyền/ chính sách.
 6. **Chế độ hiển thị** → **Lên lịch** → ngày + **18:00**, múi giờ **GMT+7 (Việt Nam)**.

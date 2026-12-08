@@ -1,0 +1,111 @@
+{
+  "ten": "thien-dinh-combat",
+  "khung": [1280, 720],
+  "fps": 24,
+  "dat": 0.80,
+  "nhac": false,
+  "canh": [
+    {
+      "nen": {"kieu": "code", "ten": "thien", "cam": "kenburns", "zoom": 1.05, "pany": -8},
+      "dur": 3.4,
+      "loi": "Trên Thiên Đình — Ngộ Không chạm trán Bát Giới.",
+      "nhan_vat": {
+        "ngo-khong": {"x": 0.30, "h": 206, "bc": "quyet", "mi": "mim"},
+        "bat-gioi":  {"x": 0.70, "h": 216, "bc": "vui", "mi": "cuoi", "flip": true}
+      },
+      "dong_tac": [{"lam": "idle", "nv": ["ngo-khong", "bat-gioi"], "lac": 5}]
+    },
+    {
+      "nen": {"kieu": "code", "ten": "thien"},
+      "dur": 5.0,
+      "vao": "mo",
+      "loi": "Hỏa Nhãn Kim Tinh — soi rõ nguyên hình yêu quái!",
+      "nhan_vat": {
+        "ngo-khong":   {"x": 0.30, "h": 206, "bc": "quyet", "mi": "mim"},
+        "bat-gioi":    {"x": 0.70, "h": 216, "bc": "cuoi_nham", "mi": "cuoi", "flip": true},
+        "tieu-yeu-do": {"x": 0.70, "h": 216, "bc": "quyet", "mi": "o", "flip": true}
+      },
+      "dong_tac": [
+        {"lam": "idle", "nv": ["ngo-khong"], "lac": 3},
+        {"lam": "hoa_nhan", "nv": "ngo-khong", "gia": "bat-gioi", "that": "tieu-yeu-do", "dx": 150, "tai": 0.0, "dur": 5.0}
+      ]
+    },
+    {
+      "nen": {"kieu": "code", "ten": "thien"},
+      "dur": 4.0,
+      "vao": "mo",
+      "loi": "Biết là yêu — Lão Tôn cưỡi cân đẩu vân xông tới!",
+      "nhan_vat": {
+        "ngo-khong": {"x": 0.22, "h": 206, "bc": "quyet", "mi": "o"},
+        "bat-gioi":  {"x": 0.70, "h": 216, "bc": "ngac", "mi": "o", "flip": true}
+      },
+      "dao_cu": {
+        "may": {"kieu": "may", "w": 270, "theo": "ngo-khong", "lech": [0, 135], "truoc": false}
+      },
+      "dong_tac": [
+        {"lam": "theo_path", "nv": "ngo-khong", "diem": [[0.22, 0.70], [0.50, 0.62]], "nhun": 9, "toc": 11, "dur": 2.6},
+        {"lam": "do_don", "nv": "bat-gioi", "huong": "phai", "tai": 2.2, "dur": 0.8, "chu": "VÙ!"}
+      ]
+    },
+    {
+      "nen": {"kieu": "code", "ten": "thien"},
+      "dur": 4.0,
+      "vao": "mo",
+      "loi": "Thân ngoại hóa thân — năm Lão Tôn vây đánh!",
+      "nhan_vat": {
+        "ngo-khong": {"x": 0.28, "h": 206, "bc": "quyet", "mi": "o"},
+        "bat-gioi":  {"x": 0.72, "h": 216, "bc": "ngac", "mi": "o", "flip": true}
+      },
+      "dong_tac": [
+        {"lam": "phan_than", "nv": "ngo-khong", "so": 5, "moc": 0.5, "rong": 250, "dur": 4.0},
+        {"lam": "do_don", "nv": "bat-gioi", "huong": "phai", "tai": 2.6, "dur": 0.8, "chu": "BỐP!"}
+      ]
+    },
+    {
+      "nen": {"kieu": "code", "ten": "thien"},
+      "dur": 4.6,
+      "vao": "mo",
+      "loi": "Bát Giới hiện nguyên thân — Thiên Bồng Nguyên Soái!",
+      "nhan_vat": {
+        "ngo-khong":  {"x": 0.24, "h": 200, "bc": "ngac", "mi": "o"},
+        "bat-gioi":   {"x": 0.68, "h": 216, "bc": "quyet", "mi": "mim", "flip": true},
+        "thien-bong": {"x": 0.66, "h": 300, "bc": "quyet", "mi": "thang", "flip": true}
+      },
+      "dong_tac": [
+        {"lam": "idle", "nv": ["ngo-khong"], "lac": 3},
+        {"lam": "bien_hinh", "tu": "bat-gioi", "thanh": "thien-bong", "moc": 0.5, "r": 190, "tai": 0.0, "dur": 4.6}
+      ]
+    },
+    {
+      "nen": {"kieu": "code", "ten": "thien"},
+      "dur": 5.0,
+      "vao": "mo",
+      "loi": "Thiên Bồng vung đinh ba — Ngộ Không cưỡi mây né đòn!",
+      "nhan_vat": {
+        "thien-bong": {"x": 0.68, "h": 300, "bc": "quyet", "mi": "thang", "flip": true},
+        "ngo-khong":  {"x": 0.32, "h": 206, "bc": "quyet", "mi": "o"}
+      },
+      "dao_cu": {
+        "may": {"kieu": "may", "w": 270, "theo": "ngo-khong", "lech": [0, 135], "truoc": false}
+      },
+      "dong_tac": [
+        {"lam": "vung_vu_khi", "nv": "thien-bong", "goc": 22, "cham": 1.7, "dx": -40, "chu": "VÙ!", "tai": 0.5, "dur": 1.5},
+        {"lam": "theo_path", "nv": "ngo-khong", "diem": [[0.32, 0.70], [0.16, 0.46], [0.42, 0.66]], "nhun": 8, "toc": 9, "dur": 4.6}
+      ]
+    },
+    {
+      "nen": {"kieu": "code", "ten": "thien"},
+      "dur": 4.4,
+      "vao": "mo",
+      "loi": "Một gậy Như Ý — định thắng bại!",
+      "nhan_vat": {
+        "ngo-khong":  {"x": 0.36, "h": 212, "bc": "quyet", "mi": "o"},
+        "thien-bong": {"x": 0.66, "h": 300, "bc": "quyet", "mi": "thang", "flip": true}
+      },
+      "dong_tac": [
+        {"lam": "vung_bong", "nv": "ngo-khong", "goc": -54, "lay_da": 0.42, "cham": 1.3, "dx": 40, "chu": "BỐP!", "tai": 0.3, "dur": 1.6},
+        {"lam": "nga_ngua", "nv": "thien-bong", "huong": "phai", "xa": 120, "goc": 70, "tai": 1.45, "dur": 2.6}
+      ]
+    }
+  ]
+}

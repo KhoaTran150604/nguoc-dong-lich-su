@@ -1,0 +1,7 @@
+# Ảnh/video nặng: đồng bộ qua Google Drive, không qua git (dựng lại được bằng code)
+ref/
+video/**/*.mp4
+video/**/work/
+nhan-vat/bieu-cam/
+nhan-vat/tach-nen/
+__pycache__/

@@ -1,0 +1,9 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+ok 04_bao
+C:\Users\khoa.tran5\venvs\vieneu\Lib\site-packages\numba\np\ufunc\dufunc.py:303: RuntimeWarning: invalid value encountered in cast
+  return super().__call__(*args, **kws)
+ok 07_ti
+ok 07_mai
+ok 11_teo
+ok 11_cu
+ok 11_mai

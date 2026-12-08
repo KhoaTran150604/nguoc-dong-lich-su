@@ -1,6 +1,6 @@
 # Thử nghiệm hoạt họa 2D – nhật ký phiên 17–18/11/2026
 
-Tóm tắt cuộc trao đổi về làm cảnh hoạt họa 2D (nhân vật cử động) cho kênh Song Tử Kể Sử, để phiên sau (kể cả khi đổi model) làm tiếp đúng hướng.
+Tóm tắt cuộc trao đổi về làm cảnh hoạt họa 2D (nhân vật cử động) cho kênh Song Tử Kể Chuyện, để phiên sau (kể cả khi đổi model) làm tiếp đúng hướng.
 
 ## 1. Kết luận đã chốt (người dùng duyệt)
 - **Nhân vật hoạt họa do code tự vẽ.** Người dùng chấm khoảng **6–7/10**. Chấp nhận không đẹp bằng ảnh Google Flow vì **cử động không vỡ, không hở khớp**, đây là ưu tiên số 1.

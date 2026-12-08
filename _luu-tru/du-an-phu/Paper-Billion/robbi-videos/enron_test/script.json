@@ -1,0 +1,28 @@
+{
+ "title": "Enron: How America's Most Innovative Company Collapsed",
+ "sources": [
+  "https://www.sec.gov/news/press/2003-154.htm",
+  "https://www.britannica.com/event/Enron-scandal",
+  "https://www.justice.gov/archive/index-enron.html",
+  "https://news.bbc.co.uk/2/hi/business/3398913.stm"
+ ],
+ "note": "~1 minute test video. Numbers: peak share ~$90; Q3 2001 reported ~$618M loss; filed Chapter 11 on Dec 2, 2001 (~$63B assets, largest US bankruptcy at the time); ~20,000 employees; auditor Arthur Andersen collapsed.",
+ "lines": [
+  {"text": "This was named the most innovative company in America, six years in a row."},
+  {"text": "Enron. An energy giant from Houston, Texas."},
+  {"text": "At its peak, a single share cost about ninety dollars."},
+  {"text": "Wall Street loved it. Everybody wanted in."},
+  {"text": "But a secret was hiding inside the books."},
+  {"text": "Enron counted profits it had not actually earned yet."},
+  {"text": "And it buried its debt inside companies it secretly controlled."},
+  {"text": "On paper it looked golden. In truth, it was drowning."},
+  {"text": "In two thousand one, the truth finally leaked out."},
+  {"text": "In one quarter alone, a six hundred eighteen million dollar loss."},
+  {"text": "The stock collapsed from ninety dollars to under one dollar."},
+  {"text": "On December second, Enron filed for bankruptcy."},
+  {"text": "The biggest corporate collapse in American history at the time."},
+  {"text": "Around twenty thousand workers lost their jobs and their savings."},
+  {"text": "Even its auditor, Arthur Andersen, was destroyed."},
+  {"text": "The lesson? When profits look too perfect, read the footnotes."}
+ ]
+}

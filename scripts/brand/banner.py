@@ -1,4 +1,4 @@
-"""Banner YouTube "Song Tử Kể Sử" 2560×1440 (vùng an toàn 1546×423 ở giữa).
+"""Banner YouTube "Song Tử Kể Chuyện" 2560×1440 (vùng an toàn 1546×423 ở giữa).
 
     python3 scripts/brand/banner.py → assets/brand/song-tu/BANNER-YouTube-2560x1440.png (+ ảnh xem vùng an toàn)
 """

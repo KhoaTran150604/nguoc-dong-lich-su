@@ -1,0 +1,98 @@
+{
+  "ten": "giao-chien-batgioi",
+  "khung": [1280, 720],
+  "fps": 24,
+  "dat": 0.80,
+  "nhac": true,
+  "canh": [
+    {
+      "nen": {"kieu": "anh", "file": "du-an/tay-du-ky/_ref/nen_danh_nhau.png", "cam": "kenburns", "zoom": 1.06},
+      "dur": 2.2,
+      "loi": "Ngộ Không gặp lại Trư Bát Giới — phen này quyết phân thắng bại!",
+      "nguoi": "dan",
+      "nhan_vat": {
+        "ngo-khong": {"x": 0.32, "h": 196, "bc": "quyet", "mi": "o"},
+        "bat-gioi":  {"x": 0.68, "h": 210, "bc": "quyet", "mi": "o", "flip": true}
+      },
+      "dong_tac": [{"lam": "idle", "nv": ["ngo-khong", "bat-gioi"], "lac": 6}],
+      "tieng": [{"am": "whoosh", "tai": 0.1, "g": 0.3}]
+    },
+    {
+      "nen": {"kieu": "anh", "file": "du-an/tay-du-ky/_ref/nen_danh_nhau.png"},
+      "dur": 2.4,
+      "loi": "Chiêu một — Bổng đả thần tốc!",
+      "nguoi": "dan",
+      "vao": "mo",
+      "nhan_vat": {
+        "ngo-khong": {"x": 0.32, "h": 196, "bc": "quyet", "mi": "o"},
+        "bat-gioi":  {"x": 0.68, "h": 210, "bc": "quyet", "mi": "o", "flip": true}
+      },
+      "dong_tac": [
+        {"lam": "dash_clash", "a": "ngo-khong", "b": "bat-gioi", "tai": 0.3, "dur": 2.0, "chu": "BỐP!"},
+        {"lam": "do_don", "nv": "bat-gioi", "huong": "phai", "tai": 1.45, "dur": 0.7, "chu": "KENG!"}
+      ],
+      "tieng": [{"am": "whoosh", "tai": 0.4, "g": 0.4}, {"am": "clash", "tai": 1.45, "g": 0.5}]
+    },
+    {
+      "nen": {"kieu": "anh", "file": "du-an/tay-du-ky/_ref/nen_danh_nhau.png"},
+      "dur": 2.2,
+      "loi": "Khỉ già, nếm cào chín răng của lão Trư!",
+      "nguoi": "bat",
+      "vao": "mo",
+      "nhan_vat": {
+        "ngo-khong": {"x": 0.34, "h": 196, "bc": "ngac", "mi": "o"},
+        "bat-gioi":  {"x": 0.66, "h": 210, "bc": "quyet", "mi": "mim", "flip": true}
+      },
+      "dong_tac": [
+        {"lam": "noi", "nv": "bat-gioi"},
+        {"lam": "vung_vu_khi", "nv": "bat-gioi", "goc": 24, "cham": 1.6, "dx": -60, "chu": "VÙ!", "tai": 1.0, "dur": 1.0},
+        {"lam": "do_don", "nv": "ngo-khong", "huong": "trai", "tai": 1.55, "dur": 0.6, "chu": "KENG!"}
+      ],
+      "tieng": [{"am": "clash", "tai": 1.6, "g": 0.45}]
+    },
+    {
+      "nen": {"kieu": "anh", "file": "du-an/tay-du-ky/_ref/nen_danh_nhau.png"},
+      "dur": 3.0,
+      "loi": "Chiêu hai — phân thân, năm con vây đánh một!",
+      "nguoi": "dan",
+      "vao": "mo",
+      "nhan_vat": {
+        "ngo-khong": {"x": 0.28, "h": 196, "bc": "quyet", "mi": "o"},
+        "bat-gioi":  {"x": 0.72, "h": 210, "bc": "ngac", "mi": "o", "flip": true}
+      },
+      "dong_tac": [
+        {"lam": "phan_than", "nv": "ngo-khong", "so": 5, "moc": 0.6, "rong": 240, "dur": 3.0},
+        {"lam": "do_don", "nv": "bat-gioi", "huong": "phai", "tai": 2.0, "dur": 0.8, "chu": "KENG!"}
+      ],
+      "tieng": [{"am": "whoosh", "tai": 0.7, "g": 0.4}, {"am": "thud", "tai": 2.0, "g": 0.4}]
+    },
+    {
+      "nen": {"kieu": "anh", "file": "du-an/tay-du-ky/_ref/nen_danh_nhau.png"},
+      "dur": 3.2,
+      "loi": "Chiêu ba — Cân đẩu vân, giáng gậy Như Ý!",
+      "nguoi": "dan",
+      "vao": "mo",
+      "nhan_vat": {
+        "ngo-khong": {"x": 0.30, "h": 196, "bc": "quyet", "mi": "mim"},
+        "bat-gioi":  {"x": 0.66, "h": 210, "bc": "quyet", "mi": "o", "flip": true}
+      },
+      "dong_tac": [
+        {"lam": "nhao_giang", "nv": "ngo-khong", "dx": 110, "cao": 0.44, "dur": 3.2, "chu": "ẦM!"},
+        {"lam": "vang_ra", "nv": "bat-gioi", "huong": "phai", "xa": 120, "tai": 2.5, "dur": 0.7}
+      ],
+      "tieng": [{"am": "whoosh", "tai": 0.3, "g": 0.45}, {"am": "am", "tai": 2.5, "g": 0.6}]
+    },
+    {
+      "nen": {"kieu": "anh", "file": "du-an/tay-du-ky/_ref/nen_danh_nhau.png", "cam": "kenburns", "zoom": 1.05},
+      "dur": 2.0,
+      "loi": "Lão Trư, chịu thua chưa hả?",
+      "nguoi": "ngo",
+      "vao": "mo",
+      "nhan_vat": {
+        "ngo-khong": {"x": 0.42, "h": 210, "bc": "cuoi_nham", "mi": "mim"},
+        "bat-gioi":  {"x": 0.74, "h": 200, "bc": "buon", "mi": "mim", "flip": true, "dy": 8}
+      },
+      "dong_tac": [{"lam": "noi", "nv": "ngo-khong"}]
+    }
+  ]
+}

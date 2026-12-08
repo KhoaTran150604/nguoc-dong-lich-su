@@ -4,14 +4,28 @@ frames/
 clips/
 png/
 build/
-assets/bando/_cache/
-assets/nhanvat/_vector/
+_luu-tru/su-viet/assets/bando/_cache/
+_luu-tru/su-viet/assets/nhanvat/_vector/
+.render_cache/
 
 # Video thành phẩm để đăng (lưu bằng GitHub Releases, không commit)
-/video/
+/_luu-tru/su-viet/video/
 
 # Rác macOS
 .DS_Store
 
 # Khóa API (không commit)
 .env
+
+# Ảnh tạm của bàn soát khung (publish artifact)
+du-an/tay-du-ky/animation/_soat_tmp/
+
+# Video thành phẩm Tây Du (dựng lại từ code theo thanh-pham.json, không commit)
+du-an/tay-du-ky/output/**/*.mp4
+
+# Nhạc nền OST bên thứ ba (nặng, không commit)
+du-an/tay-du-ky/nhac-nen/
+
+# Video clip tham khao (nang, khong commit)
+du-an/tay-du-ky/_ref/*.mp4
+_luu-tru/memory-cu-*/

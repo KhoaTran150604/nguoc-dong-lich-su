@@ -1,0 +1,101 @@
+{
+ "duration": 60.57,
+ "lines": [
+  {
+   "i": 0,
+   "text": "This was named the most innovative company in America, six years in a row.",
+   "start": 0.09,
+   "end": 5.045
+  },
+  {
+   "i": 1,
+   "text": "Enron. An energy giant from Houston, Texas.",
+   "start": 5.045,
+   "end": 7.75
+  },
+  {
+   "i": 2,
+   "text": "At its peak, a single share cost about ninety dollars.",
+   "start": 7.75,
+   "end": 11.995
+  },
+  {
+   "i": 3,
+   "text": "Wall Street loved it. Everybody wanted in.",
+   "start": 11.995,
+   "end": 13.91
+  },
+  {
+   "i": 4,
+   "text": "But a secret was hiding inside the books.",
+   "start": 13.91,
+   "end": 17.875
+  },
+  {
+   "i": 5,
+   "text": "Enron counted profits it had not actually earned yet.",
+   "start": 17.875,
+   "end": 21.8
+  },
+  {
+   "i": 6,
+   "text": "And it buried its debt inside companies it secretly controlled.",
+   "start": 21.8,
+   "end": 25.93
+  },
+  {
+   "i": 7,
+   "text": "On paper it looked golden. In truth, it was drowning.",
+   "start": 25.93,
+   "end": 27.895
+  },
+  {
+   "i": 8,
+   "text": "In two thousand one, the truth finally leaked out.",
+   "start": 27.895,
+   "end": 32.915
+  },
+  {
+   "i": 9,
+   "text": "In one quarter alone, a six hundred eighteen million dollar loss.",
+   "start": 32.915,
+   "end": 37.155
+  },
+  {
+   "i": 10,
+   "text": "The stock collapsed from ninety dollars to under one dollar.",
+   "start": 37.155,
+   "end": 40.8
+  },
+  {
+   "i": 11,
+   "text": "On December second, Enron filed for bankruptcy.",
+   "start": 40.8,
+   "end": 44.26
+  },
+  {
+   "i": 12,
+   "text": "The biggest corporate collapse in American history at the time.",
+   "start": 44.26,
+   "end": 48.27
+  },
+  {
+   "i": 13,
+   "text": "Around twenty thousand workers lost their jobs and their savings.",
+   "start": 48.27,
+   "end": 52.43
+  },
+  {
+   "i": 14,
+   "text": "Even its auditor, Arthur Andersen, was destroyed.",
+   "start": 52.43,
+   "end": 56.115
+  },
+  {
+   "i": 15,
+   "text": "The lesson? When profits look too perfect, read the footnotes.",
+   "start": 56.115,
+   "end": 60.09
+  }
+ ]
+}

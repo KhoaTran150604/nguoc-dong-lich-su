@@ -1,0 +1,24 @@
+{
+ "lexicon": {
+  "Enron": "En ron",
+  "Arthur Andersen": "Arthur Anderson"
+ },
+ "lines": [
+  {"id": "s01", "text": "This was named the most innovative company in America, six years in a row.", "voice": "narrator"},
+  {"id": "s02", "text": "Enron. An energy giant from Houston, Texas.", "voice": "narrator"},
+  {"id": "s03", "text": "At its peak, a single share cost about ninety dollars.", "voice": "narrator"},
+  {"id": "s04", "text": "Wall Street loved it. Everybody rushed in.", "voice": "narrator"},
+  {"id": "s05", "text": "But a secret was hiding inside the books.", "voice": "narrator"},
+  {"id": "s06", "text": "Enron counted money it had not actually earned yet.", "voice": "narrator"},
+  {"id": "s07", "text": "And it buried its debt inside a company it secretly controlled.", "voice": "narrator"},
+  {"id": "s08", "text": "On paper it looked golden. In truth, it was drowning.", "voice": "narrator"},
+  {"id": "s09", "text": "In two thousand one, the truth finally leaked out.", "voice": "narrator"},
+  {"id": "s10", "text": "In one quarter alone, a six hundred eighteen million dollar loss.", "voice": "narrator"},
+  {"id": "s11", "text": "The stock collapsed from ninety dollars to under one dollar.", "voice": "narrator"},
+  {"id": "s12", "text": "On December second, Enron filed for bankruptcy.", "voice": "narrator"},
+  {"id": "s13", "text": "The biggest corporate collapse in American history at the time.", "voice": "narrator"},
+  {"id": "s14", "text": "Around twenty thousand workers lost their jobs and their savings.", "voice": "narrator"},
+  {"id": "s15", "text": "Even its auditor, Arthur Andersen, was wiped out.", "voice": "narrator"},
+  {"id": "s16", "text": "The lesson? When the numbers look too clean, read the fine print.", "voice": "narrator"}
+ ]
+}

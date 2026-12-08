@@ -1,0 +1,69 @@
+{
+  "ten": "giat-cao-cuoi-may",
+  "khung": [1280, 720],
+  "fps": 24,
+  "dat": 0.80,
+  "nhac": true,
+  "canh": [
+    {
+      "nen": {"kieu": "anh", "file": "du-an/tay-du-ky/_ref/nen_danh_nhau.png", "cam": "kenburns", "zoom": 1.05},
+      "dur": 2.8,
+      "loi": "Ngộ Không giật phăng cây bồ cào của Bát Giới!",
+      "nguoi": "dan",
+      "nhan_vat": {
+        "ngo-khong": {"x": 0.40, "h": 200, "bc": "quyet", "mi": "o"},
+        "bat-gioi":  {"x": 0.63, "h": 210, "bc": "ngac", "mi": "o", "flip": true, "drop": ["vu_khi"]}
+      },
+      "dao_cu": {
+        "bo_cao": {"kieu": "tach", "ma": "bat-gioi", "khoa": "vu_khi", "h": 215, "theo": "bat-gioi", "lech": [58, -6]}
+      },
+      "dong_tac": [
+        {"lam": "theo_path", "nv": "ngo-khong", "diem": [[0.40, 0.87], [0.50, 0.87], [0.41, 0.87]], "dur": 1.8},
+        {"lam": "trao_dao_cu", "vat": "bo_cao", "den": "ngo-khong", "lech": [52, -6], "tai": 0.85, "dur": 1.9},
+        {"lam": "do_don", "nv": "bat-gioi", "huong": "trai", "tai": 0.9, "dur": 0.7, "chu": "Ấy!"}
+      ],
+      "tieng": [{"am": "whoosh", "tai": 0.8, "g": 0.4}]
+    },
+    {
+      "nen": {"kieu": "anh", "file": "du-an/tay-du-ky/_ref/nen_danh_nhau.png"},
+      "dur": 3.0,
+      "loi": "Rồi cưỡi mây vút bay đi mất!",
+      "nguoi": "dan",
+      "vao": "mo",
+      "nhan_vat": {
+        "ngo-khong": {"x": 0.40, "h": 200, "bc": "cuoi_nham", "mi": "mim"},
+        "bat-gioi":  {"x": 0.24, "h": 205, "bc": "buon", "mi": "o", "drop": ["vu_khi"]}
+      },
+      "dao_cu": {
+        "may":    {"kieu": "may", "w": 255, "theo": "ngo-khong", "lech": [0, 120], "truoc": true},
+        "bo_cao": {"kieu": "tach", "ma": "bat-gioi", "khoa": "vu_khi", "h": 215, "theo": "ngo-khong", "lech": [52, -6]}
+      },
+      "dong_tac": [
+        {"lam": "theo_path", "nv": "ngo-khong", "diem": [[0.40, 0.86], [0.58, 0.55], [0.76, 0.33]], "dur": 3.0},
+        {"lam": "idle", "nv": "bat-gioi", "lac": 4}
+      ],
+      "tieng": [{"am": "whoosh", "tai": 0.3, "g": 0.45}]
+    },
+    {
+      "nen": {"kieu": "anh", "file": "du-an/tay-du-ky/_ref/nen_danh_nhau.png"},
+      "dur": 3.4,
+      "loi": "Khỉ kia! Trả bồ cào cho lão Trư mau!",
+      "nguoi": "bat",
+      "vao": "mo",
+      "nhan_vat": {
+        "ngo-khong": {"x": 0.72, "h": 190, "bc": "cuoi_nham", "mi": "mim", "dy": -170},
+        "bat-gioi":  {"x": 0.12, "h": 205, "bc": "quyet", "mi": "o", "drop": ["vu_khi"]}
+      },
+      "dao_cu": {
+        "may":    {"kieu": "may", "w": 235, "theo": "ngo-khong", "lech": [0, 112], "truoc": true},
+        "bo_cao": {"kieu": "tach", "ma": "bat-gioi", "khoa": "vu_khi", "h": 200, "theo": "ngo-khong", "lech": [48, -6]}
+      },
+      "dong_tac": [
+        {"lam": "idle", "nv": "ngo-khong", "lac": 4, "bob": 4},
+        {"lam": "noi", "nv": "bat-gioi"},
+        {"lam": "theo_path", "nv": "bat-gioi", "diem": [[0.10, 0.87], [0.30, 0.87], [0.50, 0.87]], "dur": 3.4, "nhun": 12, "toc": 12, "nghieng": 7}
+      ],
+      "tieng": [{"am": "whoosh", "tai": 0.2, "g": 0.3}]
+    }
+  ]
+}

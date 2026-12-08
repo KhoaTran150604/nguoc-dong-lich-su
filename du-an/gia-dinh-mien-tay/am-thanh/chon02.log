@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "G:\My Drive\Key Project\[project-ai-film]2d-cartoon-master-file\du-an\gia-dinh-mien-tay\am-thanh\chon_thoai.py", line 42, in <module>
+    print('\n'.join(bao_cao))
+  File "C:\Users\khoa.tran5\AppData\Local\Programs\Python\Python312\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u1ec5' in position 31: character maps to <undefined>

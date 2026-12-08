@@ -1,10 +1,231 @@
 {
   "_ghi_chu": "Danh sách video ĐÃ DUYỆT mà máy nào cũng phải có. Cloud thêm vào đây khi người dùng duyệt; scripts/dong_bo.py tự dựng lại phần máy còn thiếu.",
   "dai": [
-    {"tap": "e2", "file": "assets/e2/E2-BachDang938-1080p60.mp4", "ghi_chu": "bản cuối 1080p60"}
+    {
+      "tap": "e2",
+      "file": "assets/e2/E2-BachDang938-1080p60.mp4",
+      "ghi_chu": "bản cuối 1080p60"
+    }
   ],
   "short": [
-    {"tap": "e2", "phan": 1, "ghi_chu": "khung gần full + thumbnail mũi tên/X, duyệt 17/11",
-     "phu_thuoc": ["docs/videos/E2-loi-doc.txt", "assets/e2/E2-GiaHuy-v2.json"]}
+    {
+      "tap": "e2",
+      "phan": 1,
+      "ghi_chu": "khung gần full + thumbnail mũi tên/X, duyệt 17/11",
+      "phu_thuoc": [
+        "docs/videos/E2-loi-doc.txt",
+        "assets/e2/E2-GiaHuy-v2.json"
+      ]
+    }
+  ],
+  "_ghi_chu_hoathinh": "Short hoạt hình Tây Du (Bộ Bút + ZeroTTS). dong_bo.py hiện CHƯA auto dựng mục này (sẽ nối ở GĐ2); dựng lại thủ công bằng trường 'lenh'. Giọng cache ở build/thu-hoathinh/<tap>/voices.npz, xoá đi sẽ tự tạo lại.",
+  "short_hoathinh": [
+    {
+      "tap": "short-01",
+      "du_an": "tay-du-ky",
+      "ten": "Đường Tăng: lãnh đạo hay gánh nặng?",
+      "file": "du-an/tay-du-ky/output/short/short01-full.mp4",
+      "thoi_luong": "~84s",
+      "duyet": "21/11/2026",
+      "lenh": "PYTHONUTF8=1 HF_HUB_DISABLE_XET=1 python scripts/hoathinh/but/short01.py",
+      "thumbnail": {
+        "file": "du-an/tay-du-ky/output/banner/short01-thumbnail-doc.png",
+        "ti_le": "9:16 1080x1920",
+        "lenh": "PYTHONUTF8=1 python scripts/hoathinh/but/thumb_short01.py",
+        "ghi_chu": "Đường Tăng chia đôi BẤT TÀI/CHỈ HUY, dấu ?, keyword ĐƯỜNG TĂNG + #Du Ký 1"
+      },
+      "banner": {
+        "file": "du-an/tay-du-ky/output/banner/short01-doan-16x9.png",
+        "ti_le": "16:9",
+        "lenh": "PYTHONUTF8=1 python scripts/hoathinh/but/banner_doan.py"
+      },
+      "phu_thuoc": [
+        "scripts/hoathinh/but/short01.py",
+        "scripts/hoathinh/but/thumb_short01.py",
+        "scripts/hoathinh/but/banner_doan.py",
+        "du-an/tay-du-ky/kich-ban/short-01-duong-tang-lanh-dao-hay-ganh-nang.md"
+      ],
+      "ghi_chu": "17 cảnh, dọc 9:16 720x1280 @24fps; KHÔNG phụ đề đen; đội hình Sa Tăng·ngựa·Đường Tăng·Bát Giới·Ngộ Không; giọng dẫn=giahuy, Đường Tăng=tiendat, Bát Giới=quangminh, Sa Tăng=huuduc. ĐÂY LÀ TẬP 1 — CHUẨN cho các tập sau."
+    },
+    {
+      "tap": "short-02",
+      "du_an": "tay-du-ky",
+      "ten": "Trư Bát Giới: Nguyên soái nhà Trời hay kẻ ăn hại?",
+      "file": "du-an/tay-du-ky/output/short/short02-full.mp4",
+      "thoi_luong": "~69s",
+      "duyet": "21/11/2026",
+      "lenh": "PYTHONUTF8=1 HF_HUB_DISABLE_XET=1 python scripts/hoathinh/but/short02.py",
+      "thumbnail": {
+        "file": "du-an/tay-du-ky/output/banner/short02-thumbnail-doc.png",
+        "ti_le": "9:16 1080x1920",
+        "lenh": "PYTHONUTF8=1 python scripts/hoathinh/but/thumb_short02.py",
+        "ghi_chu": "HÀO QUANG ĐỔ BÓNG: Bát Giới màu + bóng Thiên Bồng oai phong; band KẺ ĂN HẠI vs TƯỚNG TRỜI; #Du Ký 2. KHÁC khuôn tập 1 (không chia đôi + dấu ?)."
+      },
+      "nhan_vat_moi": {
+        "ma": "thien-bong",
+        "ten": "Thiên Bồng Nguyên Soái",
+        "diem": 81,
+        "spec": "scripts/hoathinh/but/nv/thien_bong.py",
+        "anh": "assets/nhan-vat/but/thien-bong.png"
+      },
+      "phu_thuoc": [
+        "scripts/hoathinh/but/short02.py",
+        "scripts/hoathinh/but/storyboard02.py",
+        "scripts/hoathinh/but/thumb_short02.py",
+        "scripts/hoathinh/but/nv/thien_bong.py",
+        "du-an/tay-du-ky/kich-ban/short-02-bat-gioi.md"
+      ],
+      "ghi_chu": "13 cảnh, dọc 9:16 720x1280 @24fps; cú lật Thiên Bồng 8 vạn thủy quân → ghẹo Hằng Nga bị đày → dưới nước thắng Ngộ Không → Tịnh Đàn Sứ Giả; giọng dẫn=giahuy, Bát Giới=quangminh, Thiên Bồng=huuduc, Ngộ Không=tiendat; Hằng Nga tái dùng sprite nu-vuong; nền mới: thiên đình/dưới nước/điện thờ; hào quang FLAT. Kịch bản hội đồng chấm: chính xác 93, sức hút ~90, nhịp ~86."
+    },
+    {
+      "tap": "short-03",
+      "du_an": "tay-du-ky",
+      "ten": "Tề Thiên Đại Thánh: anh hùng tự do hay con khỉ bị thuần hoá?",
+      "file": "du-an/tay-du-ky/output/short/short03-full.mp4",
+      "thoi_luong": "~75s",
+      "duyet": "28/11/2026 (chờ người dùng xem)",
+      "lenh": "PYTHONUTF8=1 HF_HUB_DISABLE_XET=1 python scripts/hoathinh/but/short03.py",
+      "thumbnail": {
+        "file": "du-an/tay-du-ky/output/banner/short03-thumbnail-doc.png",
+        "ti_le": "9:16 1080x1920",
+        "lenh": "PYTHONUTF8=1 python scripts/hoathinh/but/thumb_short03.py",
+        "ghi_chu": "BÀN TAY PHẬT: Ngộ Không nhỏ xíu giữa lòng bàn tay, THOÁT ĐƯỢC KHÔNG?"
+      },
+      "phu_thuoc": [
+        "scripts/hoathinh/but/short03.py",
+        "scripts/hoathinh/but/short02.py",
+        "scripts/hoathinh/but/thumb_short03.py",
+        "du-an/tay-du-ky/background/chot/06-ngu-hanh-son.png",
+        "du-an/tay-du-ky/kich-ban/short-03-ngo-khong.md",
+        "scripts/hoathinh/but/nhac_tay_du.py"
+      ],
+      "ghi_chu": "14 cảnh; giọng dẫn=Đức Trí (VieNeu), Ngộ Không=Hải Đăng (VieNeu), Đường Tăng=tiendat, Bát Giới=quangminh; nền Ngũ Hành Sơn gen bằng Google Flow (đã xoá logo Gemini); Phật chỉ vẽ bàn tay. Kịch bản TB 84 (90/82/80). Nhạc nền CHỐT bản F 'Tây Hành 3 – tằng' (tự tổng hợp, scripts/hoathinh/but/nhac_tay_du.py, không bản quyền); đã bỏ whoosh + clash xì."
+    },
+    {
+      "tap": "short-04",
+      "du_an": "tay-du-ky",
+      "ten": "Sa Tăng: hiền nhất hay đáng sợ nhất đoàn thỉnh kinh?",
+      "file": "du-an/tay-du-ky/output/short/short04-full.mp4",
+      "thoi_luong": "~76s",
+      "duyet": "28/11/2026 (chờ người dùng xem)",
+      "lenh": "PYTHONUTF8=1 HF_HUB_DISABLE_XET=1 python scripts/hoathinh/but/short_dl.py 4",
+      "thumbnail": {
+        "file": "du-an/tay-du-ky/output/banner/short04-thumbnail-doc.png",
+        "ti_le": "9:16 1080x1920",
+        "lenh": "PYTHONUTF8=1 python scripts/hoathinh/but/thumb_short04_08.py 4",
+        "ghi_chu": "VÒNG 9 ĐẦU LÂU vây Sa Tăng, \"9 CÁI ĐẦU LÂU?\""
+      },
+      "phu_thuoc": [
+        "scripts/hoathinh/but/short_dl.py",
+        "scripts/hoathinh/but/shorts_tay_du.py",
+        "scripts/hoathinh/but/short02.py",
+        "scripts/hoathinh/but/short03.py",
+        "scripts/hoathinh/but/nhac_tay_du.py",
+        "scripts/hoathinh/but/thumb_short04_08.py",
+        "du-an/tay-du-ky/kich-ban/short-04-sa-tang.md"
+      ],
+      "ghi_chu": "Du Ký #4; engine dữ liệu short_dl.py; 14 cảnh; CTA HIỀN NHẤT / ĐÁNG SỢ NHẤT; kịch bản TB 83 (1 agent chấm cả lô); nhạc nền bản F; không whoosh/clash."
+    },
+    {
+      "tap": "short-05",
+      "du_an": "tay-du-ky",
+      "ten": "Bạch Long Mã: chỉ là con ngựa hay người hi sinh nhất?",
+      "file": "du-an/tay-du-ky/output/short/short05-full.mp4",
+      "thoi_luong": "~76s",
+      "duyet": "28/11/2026 (chờ người dùng xem)",
+      "lenh": "PYTHONUTF8=1 HF_HUB_DISABLE_XET=1 python scripts/hoathinh/but/short_dl.py 5",
+      "thumbnail": {
+        "file": "du-an/tay-du-ky/output/banner/short05-thumbnail-doc.png",
+        "ti_le": "9:16 1080x1920",
+        "lenh": "PYTHONUTF8=1 python scripts/hoathinh/but/thumb_short04_08.py 5",
+        "ghi_chu": "Ngựa trắng + bóng RỒNG phía sau, \"THÁI TỬ RỒNG?\""
+      },
+      "phu_thuoc": [
+        "scripts/hoathinh/but/short_dl.py",
+        "scripts/hoathinh/but/shorts_tay_du.py",
+        "scripts/hoathinh/but/short02.py",
+        "scripts/hoathinh/but/short03.py",
+        "scripts/hoathinh/but/nhac_tay_du.py",
+        "scripts/hoathinh/but/thumb_short04_08.py",
+        "du-an/tay-du-ky/kich-ban/short-05-bach-long-ma.md"
+      ],
+      "ghi_chu": "Du Ký #5; engine dữ liệu short_dl.py; 14 cảnh; CTA CHỈ LÀ CON NGỰA / ANH HÙNG THẦM LẶNG; kịch bản TB 81 (1 agent chấm cả lô); nhạc nền bản F; không whoosh/clash."
+    },
+    {
+      "tap": "short-06",
+      "du_an": "tay-du-ky",
+      "ten": "Đông Hải Long Vương: vua biển cả hay kẻ bị bắt nạt nhất Tây Du?",
+      "file": "du-an/tay-du-ky/output/short/short06-full.mp4",
+      "thoi_luong": "~76s",
+      "duyet": "28/11/2026 (chờ người dùng xem)",
+      "lenh": "PYTHONUTF8=1 HF_HUB_DISABLE_XET=1 python scripts/hoathinh/but/short_dl.py 6",
+      "thumbnail": {
+        "file": "du-an/tay-du-ky/output/banner/short06-thumbnail-doc.png",
+        "ti_le": "9:16 1080x1920",
+        "lenh": "PYTHONUTF8=1 python scripts/hoathinh/but/thumb_short04_08.py 6",
+        "ghi_chu": "Poster đối đầu VS Long Vương ⟷ Ngộ Không, \"VUA BIỂN CẢ BỊ BẮT NẠT?\""
+      },
+      "phu_thuoc": [
+        "scripts/hoathinh/but/short_dl.py",
+        "scripts/hoathinh/but/shorts_tay_du.py",
+        "scripts/hoathinh/but/short02.py",
+        "scripts/hoathinh/but/short03.py",
+        "scripts/hoathinh/but/nhac_tay_du.py",
+        "scripts/hoathinh/but/thumb_short04_08.py",
+        "du-an/tay-du-ky/kich-ban/short-06-long-vuong.md",
+        "scripts/hoathinh/but/nv/long_vuong.py"
+      ],
+      "ghi_chu": "Du Ký #6; engine dữ liệu short_dl.py; 14 cảnh; CTA VUA BIỂN CẢ / BỊ BẮT NẠT; kịch bản TB 81 (1 agent chấm cả lô); nhạc nền bản F; không whoosh/clash."
+    },
+    {
+      "tap": "short-07",
+      "du_an": "tay-du-ky",
+      "ten": "Bạch Cốt Tinh: con yêu khôn nhất Tây Du Ký?",
+      "file": "du-an/tay-du-ky/output/short/short07-full.mp4",
+      "thoi_luong": "~76s",
+      "duyet": "28/11/2026 (chờ người dùng xem)",
+      "lenh": "PYTHONUTF8=1 HF_HUB_DISABLE_XET=1 python scripts/hoathinh/but/short_dl.py 7",
+      "thumbnail": {
+        "file": "du-an/tay-du-ky/output/banner/short07-thumbnail-doc.png",
+        "ti_le": "9:16 1080x1920",
+        "lenh": "PYTHONUTF8=1 python scripts/hoathinh/but/thumb_short04_08.py 7",
+        "ghi_chu": "Ba bóng biến hình 1-2-3 (cô gái/bà lão/ông lão), \"3 LẦN LỪA\""
+      },
+      "phu_thuoc": [
+        "scripts/hoathinh/but/short_dl.py",
+        "scripts/hoathinh/but/shorts_tay_du.py",
+        "scripts/hoathinh/but/short02.py",
+        "scripts/hoathinh/but/short03.py",
+        "scripts/hoathinh/but/nhac_tay_du.py",
+        "scripts/hoathinh/but/thumb_short04_08.py",
+        "du-an/tay-du-ky/kich-ban/short-07-bach-cot-tinh.md"
+      ],
+      "ghi_chu": "Du Ký #7; engine dữ liệu short_dl.py; 14 cảnh; CTA YÊU KHÔN NHẤT / THẦY QUÁ KHỜ; kịch bản TB 80 (1 agent chấm cả lô); nhạc nền bản F; không whoosh/clash."
+    },
+    {
+      "tap": "short-08",
+      "du_an": "tay-du-ky",
+      "ten": "Nữ Vương Tây Lương: người duy nhất làm Đường Tăng động lòng?",
+      "file": "du-an/tay-du-ky/output/short/short08-full.mp4",
+      "thoi_luong": "~76s",
+      "duyet": "28/11/2026 (chờ người dùng xem)",
+      "lenh": "PYTHONUTF8=1 HF_HUB_DISABLE_XET=1 python scripts/hoathinh/but/short_dl.py 8",
+      "thumbnail": {
+        "file": "du-an/tay-du-ky/output/banner/short08-thumbnail-doc.png",
+        "ti_le": "9:16 1080x1920",
+        "lenh": "PYTHONUTF8=1 python scripts/hoathinh/but/thumb_short04_08.py 8",
+        "ghi_chu": "Trái tim vỡ giữa Nữ Vương và Đường Tăng quay đi, \"CÓ ĐỘNG LÒNG?\""
+      },
+      "phu_thuoc": [
+        "scripts/hoathinh/but/short_dl.py",
+        "scripts/hoathinh/but/shorts_tay_du.py",
+        "scripts/hoathinh/but/short02.py",
+        "scripts/hoathinh/but/short03.py",
+        "scripts/hoathinh/but/nhac_tay_du.py",
+        "scripts/hoathinh/but/thumb_short04_08.py",
+        "du-an/tay-du-ky/kich-ban/short-08-nu-vuong.md"
+      ],
+      "ghi_chu": "Du Ký #8; engine dữ liệu short_dl.py; 14 cảnh; CTA ĐÃ ĐỘNG LÒNG / SẮT ĐÁ; kịch bản TB 81 (1 agent chấm cả lô); nhạc nền bản F; không whoosh/clash."
+    }
   ]
 }
